@@ -1,9 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Law Firm — BizNav industry app</title><meta name="description" content="Law Firm on Odoo, delivered the BizNav way: analysis first, then a phased implementation.">
+<title>Law Firm Management — BizNav industry app</title><meta name="description" content="Law firm software on Odoo: website inquiries, exact-match conflict checks, gated matter stages, hearings and deadlines, hourly billing and a client portal.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
 :root{--bg:#0A101B;--bg2:#0D1420;--navy:#141E2D;--card:#111a28;--ink:#EAF0F7;--mut:#9AA8BA;--line:rgba(255,255,255,.09);
 --teal:#00C2BE;--sky:#7FB2D6;--coral:#FF6F67;--amber:#F5B04C;--green:#3FC97C;--violet:#A585D1;--slate:#6F93AF;
@@ -302,67 +303,724 @@ nav .links .mega .allrow a{display:inline-flex;font-weight:700;color:#54768E}
 .appgrid .ico{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(84,118,142,.1);color:#54768E;border-radius:9px;margin-bottom:14px}
 .devrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .devrow span{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#575757}
-</style></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
-<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
-<style>/* APPDETAIL v1 */
-.factrow .card{padding:22px 22px}
-.factrow h3{margin:0 0 6px;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:#54768E}
-.factrow p{margin:0;font-size:15px}
-.fgrid .card h3{margin:0 0 8px;font-size:17px}
-.fgrid .card p{margin:0 0 10px;font-size:14.5px}
-.wfsteps{max-width:660px;margin:0 auto;display:grid;gap:0;text-align:left}
-.wfstep{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.wfstep:last-child{border-bottom:none}
-.wfn{flex:0 0 32px;height:32px;border-radius:50%;background:#141E2D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.wfstep h4{margin:2px 0 4px;font-size:16px}
-.wfstep p{margin:0;color:var(--mut);font-size:14.5px}
-.qa{max-width:720px;margin:0 auto;text-align:left}
-.qa .qaq{border-top:1px solid var(--line);padding:18px 0}
-.qa .qaq:first-child{border-top:none}
-.qa h4{margin:0 0 6px;font-size:16.5px}
-.qa p{margin:0;color:var(--mut);font-size:14.5px}
-.otherapps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.otherapps a{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#141E2D}
-.otherapps a:hover{border-color:#54768E;color:#54768E}
+
+/* GREN v10 — neutralise the BizNav shell's element rules inside the app content
+   (equal specificity, later in the cascade; every page rule carries a class so still wins) */
+.gren{padding-top:70px;background:#fff;color:#141E2D;font-family:'Work Sans',system-ui,sans-serif;line-height:1.5;font-size:16px}
+:where(.gren) section{padding:0;position:revert}
+:where(.gren) h1,:where(.gren) h2,:where(.gren) h3,:where(.gren) h4,:where(.gren) h5,:where(.gren) h6{margin:0 0 .5rem;font-weight:500;line-height:1.2;letter-spacing:normal;color:inherit}
+:where(.gren) p{margin:0 0 1rem;color:inherit}
+:where(.gren) ul,:where(.gren) ol{padding-left:2rem;margin:0 0 1rem}
+:where(.gren) dl{margin:0 0 1rem}:where(.gren) dd{margin:0 0 .5rem}
+:where(.gren) img,:where(.gren) svg{display:revert;vertical-align:middle}
+:where(.gren) img{max-width:100%}
+:where(.gren) a{color:#54768E;text-decoration:none}
+:where(.gren) label{display:inline-block;font-size:inherit;font-weight:inherit;color:inherit;margin:0}
+:where(.gren) summary{display:list-item;padding:0;font-size:inherit;font-weight:inherit;justify-content:normal}
+:where(.gren) summary::after{content:none}
+:where(.gren) details p{padding:0;font-size:inherit}
+:where(.gren) input,:where(.gren) select,:where(.gren) textarea,:where(.gren) button{font:inherit;margin:0}
+:where(.gren) button{cursor:pointer}
+:where(.gren) .btn{display:inline-block;padding:.5rem 1rem;border-radius:9px;font-weight:600;line-height:1.5;text-align:center;border:1px solid transparent;cursor:pointer;gap:normal;box-shadow:none}
+:where(.gren) .btn-lg{padding:.75rem 1.5rem;font-size:1.1rem}
+.gren .container{width:100%;max-width:1320px;margin:0 auto;padding:0 12px}
+.gren .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 </style>
-<section class="hero" style="min-height:58vh"><div class="wrap"><div>
-<div class="chip sky" data-rv>Industry app · Law Firm</div>
-<h1 class="h1" data-rv>Matters, hearings,<br><span class='gx'>hours — billed.</span></h1>
-<p class="lead" data-rv style="font-size:18px;margin:24px 0 32px;max-width:580px">Matters, court dates, time entries, documents and billing for legal practices — every billable hour captured, every deadline visible.</p>
-<div class="btns" data-rv><a class="btn primary" href="contact.html">Book a free consultation</a><a class="btn ghost" href="apps.html">All apps</a></div>
-</div></div></section>
+<link rel="stylesheet" href="assets/gren/css/lawfirm.css"></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
+<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html" class="on">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
+<div class="gren">
+                    
+            <div id="wrap" class="blf" data-bsx-premium="">
 
-<section><div class="wrap"><div class="grid g3 factrow appgrid"><div class="card" data-rv><h3>Access</h3><p>Browser-based; each lawyer sees their matters and diary.</p></div><div class="card" data-rv><h3>Used by</h3><p>Partners, associates, clerks and accounts.</p></div><div class="card" data-rv><h3>Accounting</h3><p>Invoices and client money post to the books with a clean trail.</p></div></div></div></section>
+                
+                <section id="law-hero" class="blf-stage" data-blf-hero="" data-law3d-url="assets/gren/lib/bsi_law3d/law3d.js" aria-labelledby="blf-h1">
+                    <div class="blf-stage__sticky">
+                        <p class="visually-hidden">Animation: a floating miniature of a law office and a courthouse. A website inquiry flies into reception and becomes matter MAT/2026/0001, Faizal vs. Tan. A scan runs along the matter records for the conflict check and the matter is cleared. The case file moves to the Responsible Lawyer's desk and the paralegal joins. The lawyer and the client walk to the Sessions Court, where the first hearing is marked held and one billable hour is logged; a deadline three days away gets its reminder. Back at the office a draft invoice and the client portal appear, and the file is closed and shelved.</p>
+                        <div class="blf-stage__poster" aria-hidden="true"></div>
+                        <div class="blf-stage__canvas" data-blf-canvas="" aria-hidden="true"></div>
+                        <div class="blf-stage__scrim" aria-hidden="true"></div>
+                        <div class="blf-chips" aria-hidden="true">
+                            <div class="blf-chip" data-chip="inquiry"><span class="blf-chip__pill"><b>Website inquiry</b><span>CRM lead · Ahmad Faizal</span></span><i class="blf-chip__stem"></i><i class="blf-chip__dot"></i></div>
+                            <div class="blf-chip" data-chip="conflict"><span class="blf-chip__pill"><b>Conflict check</b><span><em data-chip-v="cc">0</em> of 4 searches · 0 matches</span></span><i class="blf-chip__stem"></i><i class="blf-chip__dot"></i></div>
+                            <div class="blf-chip" data-chip="handoff"><span class="blf-chip__pill"><b>Responsible Lawyer: Leo</b><span>Stage <em data-chip-v="stage">Intake</em></span></span><i class="blf-chip__stem"></i><i class="blf-chip__dot"></i></div>
+                            <div class="blf-chip" data-chip="hearing"><span class="blf-chip__pill"><b>First Hearing · <em data-chip-v="hs">Scheduled</em></b><span data-chip-v="hl">Sessions Court</span></span><i class="blf-chip__stem"></i><i class="blf-chip__dot"></i></div>
+                            <div class="blf-chip" data-chip="billing"><span class="blf-chip__pill"><b data-chip-v="bt">Draft invoice</b><span data-chip-v="bl">3.00 h × 400.00 = RM1,200.00</span></span><i class="blf-chip__stem"></i><i class="blf-chip__dot"></i></div>
+                        </div>
+                        <div class="blf-stage__layer">
+                            <div class="blf-wrap">
+                                <div class="blf-stage__intro">
+                                    <ul class="blf-tags" aria-label="Built for">
+                                        <li class="is-main"><span class="blf-tags__seal" aria-hidden="true"><i class="fa fa-balance-scale"></i></span><span>Law firm management</span></li>
+                                        <li>Law firms</li><li>Advocates & solicitors</li><li>Legal teams</li>
+                                    </ul>
+                                    <h1 id="blf-h1">Every matter, from <em>first call to Closed</em></h1>
+                                    <p class="blf-lead">BizNav Law Firm Management is law firm practice management software on Odoo 19: website inquiries, conflict checks, matters with real stage gates, hearings and deadlines, hourly billing into Odoo invoices, a retainer ledger, versioned documents and a client portal, in one system.</p>
+                                    <div class="blf-stage__ctas">
+                                        <a class="blf-btn blf-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                                        <a class="blf-btn blf-btn--line" href="#matter-pipeline">Try the stage gates <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                                    </div>
+                                    <ul class="blf-stage__stats" aria-label="At a glance">
+                                        <li><strong>8</strong><span>apps in one suite</span></li>
+                                        <li><strong>7</strong><span>matter stages, two of them gated</span></li>
+                                        <li><strong>3 days</strong><span>the deadline reminder window</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="blf-stage__layer blf-stage__layer--caps">
+                            <div class="blf-wrap">
+                                <h2 class="visually-hidden">One matter, from inquiry to closed</h2>
+                                <div class="blf-caps">
+                                    <article class="blf-cap"><div class="blf-cap__meta"><span>Inquiry</span><span>01 / 05</span></div><h3>A website inquiry becomes a matter</h3><p>The contact form on your firm's site creates a CRM lead, Website inquiry - Ahmad Faizal. The Intake Officer opens the matter: it starts at Inquiry with its own reference, MAT/2026/0001.</p></article>
+                                    <article class="blf-cap"><div class="blf-cap__meta"><span>Conflict check</span><span>02 / 05</span></div><h3>Four exact searches, then Cleared</h3><p>The client and the opposing party are looked up on either side of every other matter. Nothing found: Confirm & Close is logged in the chatter and the matter wears a green Conflict Cleared ribbon.</p></article>
+                                    <article class="blf-cap"><div class="blf-cap__meta"><span>Handoff</span><span>03 / 05</span></div><h3>No lawyer, no Active</h3><p>The matter cannot move to Active until it has a Responsible Lawyer. Leo Lawyer takes it and Priya Paralegal joins the Matter Team; from now on, both of them can see it.</p></article>
+                                    <article class="blf-cap"><div class="blf-cap__meta"><span>Hearing</span><span>04 / 05</span></div><h3>Court day, logged as it happens</h3><p>First Hearing at the Sessions Court, Kuala Lumpur. Mark Held logs 1.00 billable hour on its own, once. The statement of defence is due in 3 days, so the daily run puts a reminder on Leo's To-Do list.</p></article>
+                                    <article class="blf-cap"><div class="blf-cap__meta"><span>Billed and closed</span><span>05 / 05</span></div><h3>Invoiced, visible, Closed</h3><p>3.00 h at 400.00 becomes a draft invoice dated to the latest entry; the retainer ledger shows RM5,000 received. The client follows it on the portal, and Closed stamps the date.</p></article>
+                                </div>
+                            </div>
+                        </div>
+                        <ol class="blf-crumbs" aria-label="Matter stages in the story">
+                            <li>Inquiry</li>
+                            <li>Conflict check</li>
+                            <li>Handoff</li>
+                            <li>Hearing</li>
+                            <li>Billed and closed</li>
+                        </ol>
+                        <div class="blf-ticker" aria-hidden="true">
+                            <div class="blf-ticker__live"><i></i><span>Live</span><small>MAT/2026/0001</small></div>
+                            <strong data-tick-n="">0.00 h</strong>
+                            <span class="blf-ticker__txt">billable on this matter so far, and every hour of it reaches the invoice</span>
+                            <a class="blf-ticker__cta" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                        <div class="blf-stage__hint" aria-hidden="true"><span class="blf-mouse"><span></span></span>Scroll to follow the matter</div>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip" data-rv>Everyday features</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">What the team uses daily</h2>
-<p data-rv style="margin:0;color:var(--mut)">The registers and records the team touches every day — in one database instead of separate spreadsheets.</p></div>
-<div class="grid g3 fgrid"><div class="card" data-rv><h3>Matter management</h3><p>Every engagement as a matter with client, team, status and documents.</p><p class="cap" style="margin:0">Used by: Whole firm</p></div><div class="card" data-rv><h3>Court diary</h3><p>Hearings and deadlines per matter on one calendar the firm shares.</p><p class="cap" style="margin:0">Used by: Clerks, lawyers</p></div><div class="card" data-rv><h3>Time entries</h3><p>Billable time recorded against the matter as the work happens.</p><p class="cap" style="margin:0">Used by: Lawyers</p></div><div class="card" data-rv><h3>Billing</h3><p>Time and disbursements become draft bills — hourly, capped or fixed-fee.</p><p class="cap" style="margin:0">Used by: Partners, accounts</p></div><div class="card" data-rv><h3>Documents</h3><p>Pleadings and correspondence filed on the matter, versioned.</p><p class="cap" style="margin:0">Used by: Whole firm</p></div><div class="card" data-rv><h3>Conflict check</h3><p>New clients and parties checked against existing matters before intake.</p><p class="cap" style="margin:0">Used by: Partners</p></div></div></div></section>
+                
+                <section id="what-is-biznav-law-firm-management" class="bsx-ans" aria-labelledby="blf-what-h">
+                    <div class="bsx-wrap bsx-ans__grid">
+                        <div class="bsx-ans__copy" data-reveal="">
+                            <p class="bsx-ans__tag"><b><i class="fa fa-check" aria-hidden="true"></i></b>Software for law firms, advocates and solicitors</p>
+                            <p class="bsx-eyebrow">Practice management, on one system</p>
+                            <h2 id="blf-what-h" class="bsx-h2">What is BizNav <em>Law Firm Management</em>?</h2>
+                            <p class="bsx-ans__lead">BizNav Law Firm Management is law firm practice management software for small and mid-size firms, built on Odoo 19 Community by BizNav. It takes a matter from the first inquiry, through the conflict check and intake, its hearings and deadlines, to hourly billing and the day it is closed.</p>
+                            <p>Intake officers open matters, paralegals and lawyers work the matters they are assigned to, administrators see the whole firm on one dashboard, and clients follow their own matters on a read-only portal.</p>
+                            <a class="bsx-ans__link" href="#faq">The questions partners ask first <i class="fa fa-arrow-down" aria-hidden="true"></i></a>
+                        </div>
+                        <dl class="bsx-bento">
+                            <div class="bsx-tile bsx-tile--hero" data-spot="" data-reveal=""><i class="fa fa-cubes" aria-hidden="true"></i><dt>Runs on</dt><dd>Odoo 19 Community, with Contacts, Calendar, CRM, Timesheets and Invoicing</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-folder-open" aria-hidden="true"></i><dt>Matters</dt><dd>Seven stages from Inquiry to Closed, with two hard gates</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-gavel" aria-hidden="true"></i><dt>Court</dt><dd>Hearings, deadlines, courts, judges and opposing parties</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-clock-o" aria-hidden="true"></i><dt>Billing</dt><dd>Hourly time into real Odoo invoices, plus a retainer ledger</dd></div>
+                            <div class="bsx-tile bsx-tile--wide" data-spot="" data-reveal=""><i class="fa fa-user-circle-o" aria-hidden="true"></i><dt>Clients</dt><dd>A firm website with an inquiry form, and a portal for their own matters</dd></div>
+                        </dl>
+                    </div>
+                </section>
 
-<section><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip sky" data-rv>Connected, not separate</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">Where departments meet</h2>
-<p data-rv style="margin:0;color:var(--mut)">The capabilities that link operations to accounting and management, instead of leaving each as its own island.</p></div>
-<div class="grid g3 appgrid"><div class="card" data-rv><div class="ico">§</div><h3 style="margin:0 0 8px;font-size:17px">Deadline safety</h3><p style="margin:0;font-size:14.5px">Court dates and limitation deadlines live on the matter — surfacing before they bite.</p></div><div class="card" data-rv><div class="ico">§</div><h3 style="margin:0 0 8px;font-size:17px">Unbilled time visible</h3><p style="margin:0;font-size:14.5px">Work-in-progress per matter and per lawyer, so hours stop leaking.</p></div><div class="card" data-rv><div class="ico">§</div><h3 style="margin:0 0 8px;font-size:17px">Client money discipline</h3><p style="margin:0;font-size:14.5px">Client funds tracked separately from firm fees, with a clean audit trail.</p></div></div></div></section>
+                
+                <section id="matter-pipeline" class="blf-kb" data-blf-kb="" aria-labelledby="blf-kb-h">
+                    <div class="blf-wrap">
+                        <div class="blf-head blf-head--light" data-reveal="">
+                            <div><p class="blf-eyebrow blf-eyebrow--light">Matters and stage gates</p><h2 id="blf-kb-h" class="blf-h2 blf-h2--light">Seven stages, <em>two hard gates</em></h2></div>
+                            <p class="blf-head__lead">Every move goes through the same rules, whether you drag the card, click the status bar or press Move to Next Stage. Try to skip a step: the matter answers in the module's own words.</p>
+                        </div>
+                        <div class="blf-kb__form">
+                            <div class="blf-kb__bar">
+                                <div class="blf-kb__btns">
+                                    <button type="button" class="blf-btn blf-btn--sm blf-btn--ghost" data-kb-cc="">Run Conflict Check</button>
+                                    <button type="button" class="blf-btn blf-btn--sm blf-btn--primary" data-kb-next="">Move to Next Stage</button>
+                                </div>
+                                <ol class="blf-kb__status" data-kb-status="" aria-label="Stage, click to move"></ol>
+                            </div>
+                            <div class="blf-kb__fields">
+                                <div><span>Reference</span><b>MAT/2026/0001</b></div>
+                                <div><span>Conflict Check</span><b data-kb-ccv="">Not Started</b></div>
+                                <label class="blf-kb__sel"><span>Responsible Lawyer</span>
+                                    <select data-kb-lawyer="" aria-label="Responsible Lawyer"><option value="">(not set)</option><option value="Leo Lawyer">Leo Lawyer</option><option value="Adam Admin">Adam Admin</option></select>
+                                </label>
+                                <div><span>Date Opened</span><b data-kb-opened="">-</b></div>
+                                <div><span>Date Closed</span><b data-kb-closed="">-</b></div>
+                                <button type="button" class="blf-kb__reset" data-kb-reset=""><i class="fa fa-undo" aria-hidden="true"></i> Reset</button>
+                            </div>
+                        </div>
+                        <div class="blf-kb__board" data-kb-board="" role="group" aria-label="Matters kanban: drag the case card, or use a column&#39;s Move here button"></div>
+                        <div class="blf-kb__foot">
+                            <div class="blf-kb__err" data-kb-err="" role="alert" aria-live="assertive" hidden="hidden">
+                                <i class="fa fa-ban" aria-hidden="true"></i>
+                                <div><b>Move blocked</b><p data-kb-errt=""></p></div>
+                                <button type="button" data-kb-errx="" aria-label="Dismiss">OK</button>
+                            </div>
+                            <ol class="blf-log blf-log--dark" data-kb-log="" aria-live="polite" aria-label="Chatter"></ol>
+                        </div>
+                        <p class="blf-note blf-note--light">The rules are the module's: past Conflict Check needs the check run (Cleared or Overridden); Active, Hearing / Discovery, Billing and Closed need a Responsible Lawyer. Entering Closed stamps Date Closed, leaving it clears the date. Closed is a folded column.</p>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>How it works</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Intake to payment</h2>
-<div class="wfsteps"><div class="wfstep" data-rv><div class="wfn">1</div><div><h4>Intake</h4><p>Conflict check passes; the matter opens with client and team.</p></div></div><div class="wfstep" data-rv><div class="wfn">2</div><div><h4>Work</h4><p>Time entries and documents accumulate on the matter.</p></div></div><div class="wfstep" data-rv><div class="wfn">3</div><div><h4>Hearings</h4><p>Court dates tracked with outcomes noted per hearing.</p></div></div><div class="wfstep" data-rv><div class="wfn">4</div><div><h4>Bill</h4><p>WIP becomes a draft bill; the partner approves and it posts.</p></div></div><div class="wfstep" data-rv><div class="wfn">5</div><div><h4>Collect</h4><p>Payments reconcile; client-money movements stay separated.</p></div></div></div></div></section>
+                
+                <section id="conflict-check" class="blf-cc" data-blf-cc="" aria-labelledby="blf-cc-h">
+                    <div class="blf-wrap">
+                        <div class="blf-head" data-reveal="">
+                            <div><p class="blf-eyebrow">Conflict check</p><h2 id="blf-cc-h" class="blf-h2">Exact matches, <em>no guesswork</em></h2></div>
+                            <p class="blf-head__lead">Run Conflict Check searches your matter records four ways for the new client and the opposing party. It compares records, not spellings: a namesake is not a match, the same contact is. Pick a new matter and run it.</p>
+                        </div>
+                        <div class="blf-cc__presets" role="radiogroup" aria-label="New matter to check">
+                            <button type="button" role="radio" aria-checked="true" class="blf-cc__pre is-on" data-cc-pre="0"><b>Tan Mei Ling</b><span>v. Bersatu Insurance Berhad</span></button>
+                            <button type="button" role="radio" aria-checked="false" class="blf-cc__pre" data-cc-pre="1"><b>Tan Chee Keong</b><span>a new client, no opposing party</span></button>
+                            <button type="button" role="radio" aria-checked="false" class="blf-cc__pre" data-cc-pre="2"><b>Chan Siew Lan</b><span>v. Lee Kah Seng, again</span></button>
+                            <button type="button" role="radio" aria-checked="false" class="blf-cc__pre" data-cc-pre="3"><b>Lee Kah Seng</b><span>v. Chan Siew Lan</span></button>
+                        </div>
+                        <div class="blf-cc__grid">
+                            <div class="blf-cc__reg">
+                                <div class="blf-cc__regh"><b>Matter records</b><span>what the search runs over</span></div>
+                                <div class="blf-cc__tbl" role="table" aria-label="Existing matters">
+                                    <div class="blf-cc__tr blf-cc__tr--h" role="row"><span role="columnheader">Reference</span><span role="columnheader">Matter</span><span role="columnheader">Client</span><span role="columnheader">Opposing party</span></div>
+                                    <div data-cc-rows="" role="rowgroup"></div>
+                                </div>
+                                <p class="blf-cc__key"><i class="fa fa-link" aria-hidden="true"></i> an opposing party linked to a contact</p>
+                            </div>
+                            <div class="blf-cc__wiz" aria-live="polite">
+                                <div class="blf-cc__wizh"><b>Run Conflict Check</b><i class="blf-cc__ribbon" data-cc-ribbon="" hidden="hidden"></i></div>
+                                <div class="blf-cc__in">
+                                    <label><span>New Client</span><select data-cc-client="" aria-label="New Client"></select></label>
+                                    <label><span>Opposing Party</span><select data-cc-opp="" aria-label="Opposing Party"></select></label>
+                                </div>
+                                <ol class="blf-cc__conds" data-cc-conds="" aria-label="The four searches"></ol>
+                                <div class="blf-cc__alert" data-cc-alert="">No conflicts found.</div>
+                                <ul class="blf-cc__hits" data-cc-hits="" aria-label="Potential Conflicts"></ul>
+                                <div class="blf-cc__foot">
+                                    <button type="button" class="blf-btn blf-btn--sm blf-btn--primary" data-cc-ok="">Confirm & Close</button>
+                                    <button type="button" class="blf-btn blf-btn--sm blf-btn--warn" data-cc-ovr="" hidden="hidden">Override & Proceed</button>
+                                </div>
+                                <div class="blf-cc__confirm" data-cc-confirm="" hidden="hidden" role="alertdialog" aria-label="Confirm the override">
+                                    <p>Potential conflicts were found. Proceed anyway?</p>
+                                    <div><button type="button" class="blf-btn blf-btn--sm blf-btn--line" data-cc-no="">Cancel</button><button type="button" class="blf-btn blf-btn--sm blf-btn--warn" data-cc-yes="">OK</button></div>
+                                </div>
+                                <div class="blf-cc__chatter"><span>Chatter</span><p data-cc-chat="">Nothing logged yet.</p></div>
+                            </div>
+                        </div>
+                        <p class="blf-note">The search runs over the matters the person running it is allowed to see. Opposing parties can be linked to a contact, which is how the second and fourth searches find someone on the other side.</p>
+                    </div>
+                </section>
 
-<section><div class="wrap" style="text-align:center">
-<div class="chip sky" data-rv>Questions owners ask first</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Frequently asked</h2>
-<div class="qa"><div class="qaq" data-rv><h4>Trust/client accounting?</h4><p>Client money is tracked separately from fees, structured to your bar's rules in the analysis phase.</p></div><div class="qaq" data-rv><h4>Fixed fees?</h4><p>Matters can bill hourly, capped or fixed — time is still captured for profitability.</p></div><div class="qaq" data-rv><h4>Client portal?</h4><p>A portal for clients to see status and invoices is scoped per firm.</p></div></div></div></section>
+                
+                <section id="who-sees-what" class="blf-rl" data-blf-rl="" aria-labelledby="blf-rl-h">
+                    <div class="blf-wrap">
+                        <div class="blf-head" data-reveal="">
+                            <div><p class="blf-eyebrow">Roles and record rules</p><h2 id="blf-rl-h" class="blf-h2">Everyone sees <em>their own desk</em></h2></div>
+                            <p class="blf-head__lead">Four firm roles that build on each other, and the client. Pick a role: the matter list filters exactly as the record rules do, and the menu shows what that role can open.</p>
+                        </div>
+                        <div class="blf-rl__tabs" role="tablist" aria-label="Role">
+                            <button type="button" role="tab" class="blf-rl__tab is-on" aria-selected="true" data-rl="intake"><i class="fa fa-inbox" aria-hidden="true"></i><b>Intake Officer</b><span>Ilana Intake</span></button>
+                            <button type="button" role="tab" class="blf-rl__tab" aria-selected="false" tabindex="-1" data-rl="paralegal"><i class="fa fa-pencil-square-o" aria-hidden="true"></i><b>Paralegal</b><span>Priya Paralegal</span></button>
+                            <button type="button" role="tab" class="blf-rl__tab" aria-selected="false" tabindex="-1" data-rl="lawyer"><i class="fa fa-briefcase" aria-hidden="true"></i><b>Lawyer</b><span>Leo Lawyer</span></button>
+                            <button type="button" role="tab" class="blf-rl__tab" aria-selected="false" tabindex="-1" data-rl="admin"><i class="fa fa-university" aria-hidden="true"></i><b>Administrator</b><span>Adam Admin</span></button>
+                            <button type="button" role="tab" class="blf-rl__tab" aria-selected="false" tabindex="-1" data-rl="portal"><i class="fa fa-user" aria-hidden="true"></i><b>Portal client</b><span>Ahmad Faizal</span></button>
+                        </div>
+                        <div class="blf-rl__grid" role="tabpanel" aria-label="What this role sees">
+                            <div class="blf-rl__list">
+                                <div class="blf-rl__lh"><b data-rl-count="">3 of 8 matters</b><span data-rl-where="">Law Firm › Matters</span></div>
+                                <ul class="blf-rl__rows" data-rl-rows=""></ul>
+                            </div>
+                            <aside class="blf-rl__side">
+                                <p class="blf-rl__rule" data-rl-rule=""></p>
+                                <ul class="blf-rl__menu" data-rl-menu="" aria-label="Menus and actions"></ul>
+                            </aside>
+                        </div>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>More industries</div>
-<h2 class="h2" data-rv style="margin:14px 0 26px">Other apps, built the same way</h2>
-<div class="otherapps" data-rv><a href="app-school.html">✎&nbsp; School Management</a><a href="app-hotel.html">⌂&nbsp; Hotel Management</a><a href="app-salon.html">✣&nbsp; Salon &amp; Spa</a><a href="app-attendance.html">◷&nbsp; Smart Attendance</a><a href="app-gym.html">◎&nbsp; Gym Management</a><a href="app-storeops.html">▣&nbsp; StoreOps — C-store &amp; Fuel</a><a href="app-carwash.html">⇄&nbsp; Car Wash</a><a href="app-travel.html">➤&nbsp; Tour &amp; Travel</a><a href="app-construction.html">⚒&nbsp; Construction</a><a href="app-carloan.html">€&nbsp; Car Loan</a><a href="app-restaurant.html">♨&nbsp; Restaurant</a></div>
-<p class="cap" style="margin:26px auto 0;max-width:560px">Example portfolio for this concept — the final BizNav app list and each app's scope are agreed together.</p></div></section>
-<section class="cta">
-<div class="ov"><div class="wrap"><img class="mark" src="assets/logo-white.svg" alt="BizNav" data-rv><h2 data-rv>Question not here?</h2><p data-rv style="max-width:540px;margin:16px auto 34px">Ask us directly — the intro consultation is free and without obligation.</p><div data-rv><a class="btn primary" href="contact.html">Book a free consultation</a></div></div></div></section>
+                
+                <section id="hearings-and-deadlines" class="blf-hd" data-blf-hd="" aria-labelledby="blf-hd-h">
+                    <div class="blf-wrap">
+                        <div class="blf-head blf-head--light" data-reveal="">
+                            <div><p class="blf-eyebrow blf-eyebrow--light">Hearings, deadlines, the daily reminder</p><h2 id="blf-hd-h" class="blf-h2 blf-h2--light">Nothing due <em>slips past</em></h2></div>
+                            <p class="blf-head__lead">Once a day a scheduled action looks at every open deadline due within 3 days, or already overdue, and puts a To-Do on the matter for the person responsible, or else the matter's lawyer. Move the day, run it, then run it again.</p>
+                        </div>
+                        <div class="blf-hd__grid">
+                            <div class="blf-hd__diary">
+                                <div class="blf-hd__dtop">
+                                    <label for="blf-hd-day">Today is <b data-hd-today="">Tue 1 Dec</b></label>
+                                    <input id="blf-hd-day" class="blf-range" type="range" min="0" max="12" step="1" value="0" data-hd-day=""/>
+                                </div>
+                                <div class="blf-hd__strip" data-hd-strip="" aria-hidden="true"></div>
+                                <ul class="blf-hd__dls" data-hd-dls="" aria-label="Open deadlines"></ul>
+                                <div class="blf-hd__run">
+                                    <button type="button" class="blf-btn blf-btn--sm blf-btn--primary" data-hd-run=""><i class="fa fa-refresh" aria-hidden="true"></i> Run the daily reminder</button>
+                                    <p data-hd-runlog="" aria-live="polite">Law Firm: Deadline Reminders, once a day.</p>
+                                </div>
+                            </div>
+                            <div class="blf-hd__side">
+                                <div class="blf-hd__todo">
+                                    <p class="blf-hd__t"><i class="fa fa-check-square-o" aria-hidden="true"></i> To-Do activities</p>
+                                    <ul data-hd-todo="" aria-live="polite"><li class="is-empty">None yet. Run the reminder.</li></ul>
+                                </div>
+                                <article class="blf-hd__hear" data-hd-hear="">
+                                    <div class="blf-hd__hh"><span><i class="fa fa-gavel" aria-hidden="true"></i> Hearing</span><em data-hd-hstate="">Scheduled</em></div>
+                                    <h3>First Hearing</h3>
+                                    <p>Faizal vs. Tan · Sessions Court · <span data-hd-hdate="">Fri 11 Dec</span></p>
+                                    <div class="blf-hd__hbtns">
+                                        <button type="button" class="blf-btn blf-btn--sm blf-btn--primary" data-hd-held="">Mark Held</button>
+                                        <label class="blf-hd__nx"><input type="checkbox" data-hd-nextset=""/><span>Next hearing date set</span></label>
+                                        <button type="button" class="blf-btn blf-btn--sm blf-btn--line" data-hd-next="" hidden="hidden">Schedule Next Hearing</button>
+                                    </div>
+                                    <div class="blf-hd__ts" data-hd-ts="" hidden="hidden">
+                                        <span>Time entry, logged on its own</span>
+                                        <b>Hearing attendance: First Hearing</b>
+                                        <div class="blf-hd__tsrow"><button type="button" data-hd-hrs="-0.5" aria-label="Half an hour less">-</button><output data-hd-hv="">1.00 h</output><button type="button" data-hd-hrs="0.5" aria-label="Half an hour more">+</button><em>Billable</em></div>
+                                    </div>
+                                    <ol class="blf-hd__nexts" data-hd-nexts=""></ol>
+                                </article>
+                            </div>
+                        </div>
+                        <p class="blf-note blf-note--light">Reminders are one To-Do per deadline, matter and person: a second run adds nothing already there. A deadline with no responsible user and no lawyer on its matter is skipped. Mark Done and Mark Missed work from Open only.</p>
+                    </div>
+                </section>
+
+                
+                <section id="time-to-invoice" class="blf-ti" data-blf-ti="" aria-labelledby="blf-ti-h">
+                    <div class="blf-wrap">
+                        <div class="blf-head" data-reveal="">
+                            <div><p class="blf-eyebrow">Hourly billing</p><h2 id="blf-ti-h" class="blf-h2">From hours to <em>a real invoice</em></h2></div>
+                            <p class="blf-head__lead">Time is logged against the matter. Billable hours not yet invoiced, times the matter's hourly rate, is the WIP. Generate Invoice turns it into one line on a draft Odoo invoice, dated to the last day of work billed.</p>
+                        </div>
+                        <div class="blf-ti__grid">
+                            <div class="blf-ti__sheet">
+                                <div class="blf-ti__sh"><b>Time Entries</b><span>Faizal vs. Tan - Boundary Wall Dispute</span></div>
+                                <div class="blf-ti__rows" data-ti-rows="" role="table" aria-label="Time entries"></div>
+                                <div class="blf-ti__add">
+                                    <button type="button" class="blf-btn blf-btn--sm blf-btn--line" data-ti-add=""><i class="fa fa-plus" aria-hidden="true"></i> Log 1.50 h research</button>
+                                    <label class="blf-ti__rate"><span>Hourly Rate</span><span class="blf-ti__rin"><i>RM</i><input type="number" min="0" step="25" value="400" data-ti-rate="" aria-label="Hourly rate"/></span></label>
+                                </div>
+                                <div class="blf-ti__kpis">
+                                    <div><span>Unbilled Hours</span><b data-ti-uh="">3.00</b></div>
+                                    <div><span>Unbilled Amount</span><b data-ti-ua="">RM1,200.00</b></div>
+                                    <div><span>Invoiced, posted</span><b data-ti-inv="">RM0.00</b></div>
+                                </div>
+                                <div class="blf-ti__go">
+                                    <button type="button" class="blf-btn blf-btn--primary" data-ti-gen="">Generate Invoice <i class="fa fa-file-text-o" aria-hidden="true"></i></button>
+                                    <p class="blf-ti__err" data-ti-err="" role="alert" hidden="hidden"></p>
+                                </div>
+                            </div>
+                            <div class="blf-ti__paper" data-ti-paper="">
+                                <div class="blf-ti__empty" data-ti-empty=""><i class="fa fa-file-o" aria-hidden="true"></i><p>No invoice yet. Generate one from the unbilled time.</p></div>
+                                <div class="blf-ti__doc" data-ti-doc="" hidden="hidden">
+                                    <div class="blf-ti__dh"><div><span>Customer Invoice</span><b data-ti-name="">Draft</b></div><em data-ti-st="">Draft</em></div>
+                                    <dl class="blf-ti__meta">
+                                        <div><dt>Customer</dt><dd>Ahmad Faizal</dd></div>
+                                        <div><dt>Invoice Date</dt><dd data-ti-date="">-</dd></div>
+                                        <div><dt>Matter</dt><dd>MAT/2026/0001</dd></div>
+                                    </dl>
+                                    <div class="blf-ti__line">
+                                        <p data-ti-text="">-</p>
+                                        <div><span>Quantity <b data-ti-q="">-</b></span><span>Price <b data-ti-p="">-</b></span><span>Amount <b data-ti-a="">-</b></span></div>
+                                    </div>
+                                    <div class="blf-ti__tot"><span>Untaxed Amount</span><b data-ti-t="">-</b></div>
+                                    <button type="button" class="blf-btn blf-btn--sm blf-btn--primary" data-ti-post="">Confirm</button>
+                                    <i class="blf-ti__wm" aria-hidden="true" data-ti-wm="">DRAFT</i>
+                                </div>
+                                <ol class="blf-log" data-ti-log="" aria-live="polite"></ol>
+                            </div>
+                        </div>
+                        <p class="blf-note">One hourly rate per matter, in the company currency. Generate Invoice shows only while there are unbilled hours, and stops if the rate is zero. Invoiced counts posted invoices only. Taxes follow your Odoo accounting setup.</p>
+                    </div>
+                </section>
+
+                
+                <section id="retainer-ledger" class="blf-rt" data-blf-rt="" aria-labelledby="blf-rt-h">
+                    <div class="blf-wrap">
+                        <div class="blf-rt__grid">
+                            <div class="blf-rt__copy" data-reveal="">
+                                <p class="blf-eyebrow blf-eyebrow--light">Retainer ledger</p>
+                                <h2 id="blf-rt-h" class="blf-h2 blf-h2--light">Funds received, <em>kept straight</em></h2>
+                                <p class="blf-rt__lead">A ledger of retainer deposits per matter, with the balance as their sum. It refuses anything that is not a positive amount. It records funds received; nothing is drawn down against invoices.</p>
+                                <form class="blf-rt__form" data-rt-form="" novalidate="novalidate">
+                                    <label><span>Date</span><input type="date" data-rt-date="" aria-label="Date"/></label>
+                                    <label><span>Amount, RM</span><input type="number" step="100" value="3000" data-rt-amt="" aria-label="Amount"/></label>
+                                    <label class="blf-rt__wide"><span>Notes</span><input type="text" value="Second instalment of the retainer" maxlength="60" data-rt-notes="" aria-label="Notes"/></label>
+                                    <button type="submit" class="blf-btn blf-btn--sm blf-btn--primary" data-rt-add="">Add entry</button>
+                                </form>
+                                <div class="blf-rt__try"><span>Try</span><button type="button" data-rt-try="-500">-500</button><button type="button" data-rt-try="0">0</button><button type="button" data-rt-try="2500">2,500</button></div>
+                                <p class="blf-rt__err" data-rt-err="" role="alert" hidden="hidden"></p>
+                            </div>
+                            <div class="blf-rt__book" aria-live="polite">
+                                <div class="blf-rt__bh"><span>Retainer Ledger</span><b>MAT/2026/0001</b></div>
+                                <div class="blf-rt__tbl" role="table" aria-label="Retainer ledger">
+                                    <div class="blf-rt__tr blf-rt__tr--h" role="row"><span role="columnheader">Date</span><span role="columnheader">Notes</span><span role="columnheader">Amount</span></div>
+                                    <div data-rt-rows="" role="rowgroup"></div>
+                                </div>
+                                <div class="blf-rt__bal"><span>Retainer Balance</span><b data-rt-bal="">RM5,000.00</b></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="document-versions" class="blf-dv" data-blf-dv="" aria-labelledby="blf-dv-h">
+                    <div class="blf-wrap">
+                        <div class="blf-head" data-reveal="">
+                            <div><p class="blf-eyebrow">Documents and versions</p><h2 id="blf-dv-h" class="blf-h2">Every version kept, <em>the latest in front</em></h2></div>
+                            <p class="blf-head__lead">Documents live on the matter. New Version copies the record as the next version, links it to the one before, clears the file for the new upload and marks the old one as no longer latest. Nothing is deleted.</p>
+                        </div>
+                        <div class="blf-dv__grid">
+                            <div class="blf-dv__stage" data-dv-stack="" aria-live="polite"></div>
+                            <div class="blf-dv__ctl">
+                                <div class="blf-dv__btns">
+                                    <button type="button" class="blf-btn blf-btn--sm blf-btn--primary" data-dv-new="">New Version</button>
+                                    <button type="button" class="blf-btn blf-btn--sm blf-btn--line" data-dv-file="">Attach the file</button>
+                                </div>
+                                <div class="blf-dv__filter" role="radiogroup" aria-label="Filter">
+                                    <button type="button" role="radio" aria-checked="true" class="is-on" data-dv-f="latest">Latest Version</button>
+                                    <button type="button" role="radio" aria-checked="false" data-dv-f="all">All versions</button>
+                                </div>
+                                <ul class="blf-dv__list" data-dv-list="" aria-label="Documents on the matter"></ul>
+                                <div class="blf-dv__tpl">
+                                    <p><b>New Document From Template</b><span>creates a document with the template's name and category</span></p>
+                                    <div class="blf-dv__tpls">
+                                        <button type="button" data-dv-tpl="Legal Notice|correspondence">Legal Notice</button>
+                                        <button type="button" data-dv-tpl="Statement of Defence|pleading">Statement of Defence</button>
+                                        <button type="button" data-dv-tpl="Site Survey Report|evidence">Site Survey Report</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="blf-note">Categories: Pleading, Contract, Evidence, Correspondence and Other. Paralegals and lawyers work with documents on their own matters; only an Administrator can delete one.</p>
+                    </div>
+                </section>
+
+                
+                <section id="client-portal" class="blf-pt" data-blf-pt="" aria-labelledby="blf-pt-h">
+                    <div class="blf-wrap">
+                        <div class="blf-pt__grid">
+                            <div class="blf-pt__copy" data-reveal="">
+                                <p class="blf-eyebrow blf-eyebrow--light">Client portal</p>
+                                <h2 id="blf-pt-h" class="blf-h2 blf-h2--light">Clients check in, <em>without calling</em></h2>
+                                <p class="blf-pt__lead">Give a client portal access and they see their own matters: the stage, hearings, deadlines, the latest documents and their invoices. Read-only, and only theirs: ask for another client's matter and you are sent back to the list.</p>
+                                <div class="blf-pt__nav" role="tablist" aria-label="Portal pages">
+                                    <button type="button" role="tab" aria-selected="true" class="is-on" data-pt="home"><code>/my</code><span>Welcome back</span></button>
+                                    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-pt="list"><code>/my/matters</code><span>Your matters</span></button>
+                                    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-pt="detail"><code>/my/matters/1</code><span>One matter</span></button>
+                                    <button type="button" role="tab" aria-selected="false" tabindex="-1" data-pt="other"><code>/my/matters/7</code><span>Someone else's</span></button>
+                                </div>
+                            </div>
+                            <div class="blf-pt__device">
+                                <div class="blf-pt__url"><i class="fa fa-lock" aria-hidden="true"></i><span data-pt-url="">/my</span></div>
+                                <div class="blf-pt__screen" data-pt-screen="" role="tabpanel" aria-live="polite">
+                                    <div class="blf-pt__view is-on" data-ptv="home">
+                                        <div class="blf-pt__hero"><span>Client Portal</span><b>Welcome back, Ahmad</b><small>Track your matters, hearings, deadlines and documents in one place.</small></div>
+                                        <button type="button" class="blf-pt__card" data-pt-go="list"><i class="fa fa-folder-open" aria-hidden="true"></i><span>Your Matters</span><b>1</b></button>
+                                    </div>
+                                    <div class="blf-pt__view" data-ptv="list">
+                                        <p class="blf-pt__h">Matters</p>
+                                        <button type="button" class="blf-pt__matter" data-pt-go="detail"><span>MAT/2026/0001</span><b>Faizal vs. Tan - Boundary Wall Dispute</b><em>Billing</em><small>Opened 03/11/2026</small></button>
+                                    </div>
+                                    <div class="blf-pt__view" data-ptv="detail">
+                                        <div class="blf-pt__dh"><div><span>MAT/2026/0001</span><b>Faizal vs. Tan - Boundary Wall Dispute</b><em>Billing</em></div><small>Opened<br/>03/11/2026</small></div>
+                                        <div class="blf-pt__panel"><p><i class="fa fa-gavel" aria-hidden="true"></i> Hearings</p><table><tbody><tr><td>11/12/2026</td><td>First Hearing</td><td><i class="blf-pt__pill">held</i></td></tr></tbody></table></div>
+                                        <div class="blf-pt__panel"><p><i class="fa fa-clock-o" aria-hidden="true"></i> Deadlines</p><table><tbody><tr><td>08/12/2026</td><td>File Statement of Defence</td><td><i class="blf-pt__pill">done</i></td></tr></tbody></table></div>
+                                        <div class="blf-pt__panel"><p><i class="fa fa-file-text-o" aria-hidden="true"></i> Documents</p><table><tbody><tr><td>Engagement Letter</td><td>contract</td></tr></tbody></table></div>
+                                        <div class="blf-pt__panel"><p><i class="fa fa-university" aria-hidden="true"></i> Invoices</p><table><tbody><tr><td><u>INV/2026/00001</u></td><td><i class="blf-pt__pill">posted</i></td><td>1,200.00</td></tr></tbody></table></div>
+                                    </div>
+                                    <div class="blf-pt__toast" data-pt-toast="" hidden="hidden"><i class="fa fa-shield" aria-hidden="true"></i><b>Not your matter</b><span>/my/matters/7 redirected to /my/matters</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="ai-assistant" class="blf-ai" data-blf-ai="" aria-labelledby="blf-ai-h">
+                    <div class="blf-wrap">
+                        <div class="blf-head" data-reveal="">
+                            <div><p class="blf-eyebrow">Optional AI add-on</p><h2 id="blf-ai-h" class="blf-h2">An assistant that <em>suggests, not decides</em></h2></div>
+                            <p class="blf-head__lead">With the AI add-on, an administrator picks OpenAI or Anthropic and enters an API key. A paralegal or lawyer can then summarize a plain-text document in 3 to 5 bullets, or pull its dates out as deadlines flagged AI-Suggested for a person to confirm.</p>
+                        </div>
+                        <div class="blf-ai__grid">
+                            <div class="blf-ai__doc">
+                                <div class="blf-ai__dh"><i class="fa fa-file-text-o" aria-hidden="true"></i><b data-ai-fname="">Order_20-11-2026.txt</b><span>Evidence · v1</span></div>
+                                <pre class="blf-ai__txt" data-ai-txt="">IN THE SESSIONS COURT AT KUALA LUMPUR
+Faizal vs. Tan, MAT/2026/0001
+
+ORDER, 20/11/2026
+
+1. The defendant shall file the statement
+   of defence on or before 08/12/2026.
+2. The plaintiff shall produce the survey
+   report of the boundary on or before
+   18/12/2026.
+3. List the matter for hearing on
+   11/12/2026.</pre>
+                                <div class="blf-ai__meter"><span>Sent to the provider</span><b data-ai-chars="">313 of 313 characters</b><i><i data-ai-bar=""></i></i><small>Never more than the first 12,000.</small></div>
+                            </div>
+                            <div class="blf-ai__panel">
+                                <div class="blf-ai__set">
+                                    <div class="blf-ai__seg" role="radiogroup" aria-label="AI Provider"><span>AI Provider</span>
+                                        <button type="button" role="radio" aria-checked="true" class="is-on" data-ai-prov="openai">OpenAI</button><button type="button" role="radio" aria-checked="false" data-ai-prov="anthropic">Anthropic</button></div>
+                                    <div class="blf-ai__seg" role="radiogroup" aria-label="API key"><span>AI API Key</span>
+                                        <button type="button" role="radio" aria-checked="true" class="is-on" data-ai-key="1">Set</button><button type="button" role="radio" aria-checked="false" data-ai-key="0">Not set</button></div>
+                                    <div class="blf-ai__seg" role="radiogroup" aria-label="File type"><span>File</span>
+                                        <button type="button" role="radio" aria-checked="true" class="is-on" data-ai-ft="txt">.txt</button><button type="button" role="radio" aria-checked="false" data-ai-ft="pdf">.pdf</button></div>
+                                    <p class="blf-ai__model">Default model: <b data-ai-model="">gpt-4o-mini</b></p>
+                                </div>
+                                <div class="blf-ai__acts">
+                                    <button type="button" class="blf-btn blf-btn--sm blf-btn--primary" data-ai-sum=""><i class="fa fa-magic" aria-hidden="true"></i> AI Summarize</button>
+                                    <button type="button" class="blf-btn blf-btn--sm blf-btn--line" data-ai-ext=""><i class="fa fa-calendar-plus-o" aria-hidden="true"></i> AI: Extract Deadlines</button>
+                                </div>
+                                <div class="blf-ai__out" data-ai-out="" aria-live="polite"><p class="blf-ai__idle">Pick an action. Nothing is sent until you do.</p></div>
+                            </div>
+                        </div>
+                        <p class="blf-note">The responses shown are examples. Calls go out to the provider you choose, with a 30 second timeout and up to 800 tokens back. Deadlines from the assistant are created Open, Internal and AI-Suggested, for a lawyer to confirm.</p>
+                    </div>
+                </section>
+
+                
+                <section id="case-command-centre" class="blf-db" data-blf-db="" aria-labelledby="blf-db-h">
+                    <div class="blf-wrap">
+                        <div class="blf-head" data-reveal="">
+                            <div><p class="blf-eyebrow">The administrator's view</p><h2 id="blf-db-h" class="blf-h2">What happened. What's due. <em>What's risky.</em></h2></div>
+                            <p class="blf-head__lead">The Case Command Centre: activity in the period you pick, the firm's health right now, matters by stage, the at-risk list, twelve months of invoiced revenue against retainer received, and each lawyer's workload. Every tile opens its own records.</p>
+                        </div>
+                        <div class="blf-db__app" data-db-app="">
+                            <div class="blf-db__top">
+                                <div><span>Case Command Centre</span><b>What happened. What's due. What's risky.</b></div>
+                                <div class="blf-db__period"><span>From <b>01/01/2026</b></span><span>To <b>31/12/2026</b></span></div>
+                            </div>
+                            <p class="blf-db__grp">In Period <small>Activity from 01/01/2026 to 31/12/2026</small></p>
+                            <div class="blf-db__tiles blf-db__tiles--5">
+                                <button type="button" class="blf-db__tile" data-drill="Matters with a Date Opened inside the period"><span>Matters Opened</span><b data-count="22" data-fmt="int">0</b><small>New this period</small></button>
+                                <button type="button" class="blf-db__tile" data-drill="Hearings marked Held, dated inside the period"><span>Hearings Held</span><b data-count="41" data-fmt="int">0</b><small>Completed this period</small></button>
+                                <button type="button" class="blf-db__tile" data-drill="Timesheet lines on a matter, billable or not, dated inside the period"><span>Time Logged</span><b data-count="386.5" data-fmt="h">0</b><small>Logged this period</small></button>
+                                <button type="button" class="blf-db__tile" data-drill="Posted customer invoices dated inside the period"><span>Invoices Issued</span><b data-count="165120" data-fmt="inr">0</b><small>38 invoices</small></button>
+                                <button type="button" class="blf-db__tile" data-drill="Retainer ledger entries dated inside the period"><span>Retainer Received</span><b data-count="118000" data-fmt="inr">0</b><small>Deposited this period</small></button>
+                            </div>
+                            <p class="blf-db__grp">Current Status <small>Point-in-time portfolio health, right now.</small></p>
+                            <div class="blf-db__tiles blf-db__tiles--6">
+                                <button type="button" class="blf-db__tile" data-drill="Matters whose stage is not Closed"><span>Active Matters</span><b data-count="19" data-fmt="int">0</b><small>Currently open</small></button>
+                                <button type="button" class="blf-db__tile is-warn" data-drill="Open matters with the At Risk flag"><span>At Risk</span><b data-count="7" data-fmt="int">0</b><small>Needs attention</small></button>
+                                <button type="button" class="blf-db__tile is-bad" data-drill="Open deadlines due from today to today + 7"><span>Deadlines (7 days)</span><b data-count="6" data-fmt="int">0</b><small class="is-bad">2 overdue</small></button>
+                                <button type="button" class="blf-db__tile" data-drill="Billable, not yet invoiced hours × hourly rate on open matters"><span>Unbilled WIP</span><b data-count="19440" data-fmt="inr">0</b><small>Not yet invoiced</small></button>
+                                <button type="button" class="blf-db__tile" data-drill="Amount still due on posted customer invoices"><span>Receivables</span><b data-count="38500" data-fmt="inr">0</b><small>Awaiting payment</small></button>
+                                <button type="button" class="blf-db__tile" data-drill="Funds received across every matter&#39;s retainer ledger"><span>Retainer Balance</span><b data-count="136000" data-fmt="inr">0</b><small>Funds on deposit</small></button>
+                            </div>
+                            <p class="blf-db__drill" data-db-drill="" aria-live="polite"><i class="fa fa-hand-pointer-o" aria-hidden="true"></i> Click a tile: it opens the records behind the number.</p>
+                            <div class="blf-db__row">
+                                <div class="blf-db__panel"><p class="blf-db__pt">Matters by Stage</p>
+                                    <ul class="blf-db__bars" data-db-bars="">
+                                        <li style="--w:75%"><span>Inquiry</span><i></i><b>3</b></li>
+                                        <li style="--w:75%"><span>Conflict Check</span><i></i><b>3</b></li>
+                                        <li style="--w:100%"><span>Intake</span><i></i><b>4</b></li>
+                                        <li style="--w:75%"><span>Active</span><i></i><b>3</b></li>
+                                        <li style="--w:75%"><span>Hearing / Discovery</span><i></i><b>3</b></li>
+                                        <li style="--w:75%"><span>Billing</span><i></i><b>3</b></li>
+                                    </ul>
+                                </div>
+                                <div class="blf-db__panel"><p class="blf-db__pt">What's Risky</p>
+                                    <ul class="blf-db__risk">
+                                        <li><b>MAT/2026/0001</b><div><span>Faizal vs. Tan - Boundary Wall Dispute</span><small>Ahmad Faizal</small></div><em>Intake</em></li>
+                                        <li><b>MAT/2026/0003</b><div><span>Chan vs. Lee - Contested Divorce</span><small>Chan Siew Lan</small></div><em>Hearing / Discovery</em></li>
+                                        <li><b>MAT/2026/0009</b><div><span>Ganesan & Sons - Partnership Dissolution</span><small>Lakshmi Ganesan</small></div><em>Active</em></li>
+                                        <li><b>MAT/2026/0013</b><div><span>Hafiz vs. Harbour Bank - Loan Recovery Defence</span><small>Mohd Hafiz</small></div><em>Inquiry</em></li>
+                                        <li><b>MAT/2026/0018</b><div><span>PP vs. Muhammad Irfan - Bail Application</span><small>Muhammad Irfan</small></div><em>Billing</em></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="blf-db__row">
+                                <div class="blf-db__panel blf-db__panel--chart"><div class="blf-db__ch"><div><span>Financial Performance</span><p class="blf-db__pt">Revenue & Retainer Trend</p></div>
+                                    <div class="blf-db__series" role="radiogroup" aria-label="Series">
+                                        <button type="button" role="radio" aria-checked="true" class="is-on" data-db-s="both">Revenue & Retainer</button><button type="button" role="radio" aria-checked="false" data-db-s="amount">Invoiced Revenue</button><button type="button" role="radio" aria-checked="false" data-db-s="retainer">Retainer Received</button></div></div>
+                                    <svg class="blf-db__svg" viewBox="0 0 640 220" preserveAspectRatio="none" data-db-svg="" aria-hidden="true"></svg>
+                                    <ol class="blf-db__months" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mar</li><li>Apr</li><li>May</li><li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li>Oct</li><li>Nov</li><li>Dec</li></ol>
+                                </div>
+                                <div class="blf-db__panel"><div><span class="blf-db__ey">Team Performance</span><p class="blf-db__pt">Lawyer Workload</p></div>
+                                    <table class="blf-db__tbl"><thead><tr><th>Lawyer</th><th>Matters</th><th>At Risk</th><th>Unbilled</th></tr></thead>
+                                        <tbody><tr><td>Leo Lawyer</td><td>11</td><td>4</td><td>RM12,500</td></tr><tr><td>Adam Admin</td><td>8</td><td>3</td><td>RM6,940</td></tr></tbody></table>
+                                    <p class="blf-db__sm">Top 8 lawyers by unbilled WIP, open matters only.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="blf-note">Illustrative figures for a mid-size firm; the stage bars follow the suite's 22 curated demo matters. The dashboard is for Administrators, and amounts follow the company currency.</p>
+                    </div>
+                </section>
+
+                
+                <section id="modules" class="blf-mods" aria-labelledby="blf-mods-h">
+                    <div class="blf-wrap">
+                        <div class="blf-mods__head" data-reveal="">
+                            <p class="blf-eyebrow blf-eyebrow--light">What is inside</p>
+                            <h2 id="blf-mods-h" class="blf-h2 blf-h2--light">Eight apps, <em>one practice</em></h2>
+                            <p class="blf-mods__lead">The core matters app, billing, documents, the client portal, the firm website, the dashboard, the optional AI assistant and demo data to try it all.</p>
+                        </div>
+                        <div class="bsx-ring" data-bsx-ring="" tabindex="0" aria-roledescription="carousel" aria-label="Modules, use the arrow keys to turn">
+                            <div class="bsx-ring__stage">
+                                <div class="bsx-ring__wheel">
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">01</span><h3>Matters</h3><p>Matter references by year, seven stages from Inquiry to Closed with two hard gates, the conflict check, courts, judges, opposing parties, hearings, deadlines with a daily reminder and four firm roles.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">02</span><h3>Billing</h3><p>Billable time on timesheets, one hourly rate per matter, unbilled WIP, Generate Invoice into a draft Odoo invoice, a retainer ledger and one hour logged when a hearing is marked Held.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">03</span><h3>Documents</h3><p>Matter documents in five categories, New Version with the chain kept, a Latest Version filter and document templates.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">04</span><h3>Client portal</h3><p>My Matters for clients with the stage, hearings, deadlines, latest documents and invoices, read-only and only their own.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">05</span><h3>Firm website</h3><p>A public site with practice areas, the process and a contact form that creates a CRM lead, with a branded client login.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">06</span><h3>Dashboard</h3><p>The Case Command Centre for administrators: period activity, current status, matters by stage, the risk list, a twelve-month trend and lawyer workload.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">07</span><h3>AI assistant</h3><p>Optional OpenAI or Anthropic connection with your own API key: summaries and AI-Suggested deadlines from plain-text documents.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">08</span><h3>Demo data</h3><p>One-click demo data: courts, judges, clients, curated matters, hearings, deadlines, documents and billing.</p></article>
+                                </div>
+                                <i class="bsx-ring__floor" aria-hidden="true"></i>
+                            </div>
+                            <div class="bsx-ring__ctl">
+                                <button type="button" class="bsx-ring__btn" data-ring-prev="" aria-label="Previous module"><i class="fa fa-arrow-left" aria-hidden="true"></i></button>
+                                <span class="bsx-ring__idx" data-ring-idx=""><b>01</b> / 08</span>
+                                <button type="button" class="bsx-ring__btn" data-ring-next="" aria-label="Next module"><i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+                            </div>
+                            <div class="bsx-ring__dots" aria-hidden="true"></div>
+                            <p class="visually-hidden" data-ring-live="" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="faq" class="blf-fq" data-blf-fq="" aria-labelledby="blf-fq-h">
+                    <div class="blf-wrap">
+                        <div class="blf-head" data-reveal="">
+                            <div><p class="blf-eyebrow">What partners ask first</p><h2 id="blf-fq-h" class="blf-h2">Frequently asked <em>questions</em></h2></div>
+                            <p class="blf-head__lead">The case binder. Pull an index tab and the answer is filed on the page.</p>
+                        </div>
+                        <div class="blf-fq__binder">
+                            <ol class="blf-fq__tabs" role="tablist" aria-label="Questions" aria-orientation="vertical">
+                                <li><button type="button" role="tab" id="blf-fq-q1" aria-controls="blf-fq-a1" aria-selected="true" tabindex="0" class="blf-fq__tab is-on" data-f="0"><em>A</em><b>Inquiries</b><span>How does a website inquiry become a matter?</span></button></li>
+                                <li><button type="button" role="tab" id="blf-fq-q2" aria-controls="blf-fq-a2" aria-selected="false" tabindex="-1" class="blf-fq__tab" data-f="1"><em>B</em><b>Conflicts</b><span>How does the conflict check work?</span></button></li>
+                                <li><button type="button" role="tab" id="blf-fq-q3" aria-controls="blf-fq-a3" aria-selected="false" tabindex="-1" class="blf-fq__tab" data-f="2"><em>C</em><b>Stages</b><span>Can a matter skip a step?</span></button></li>
+                                <li><button type="button" role="tab" id="blf-fq-q4" aria-controls="blf-fq-a4" aria-selected="false" tabindex="-1" class="blf-fq__tab" data-f="3"><em>D</em><b>Court</b><span>How are hearings and deadlines tracked?</span></button></li>
+                                <li><button type="button" role="tab" id="blf-fq-q5" aria-controls="blf-fq-a5" aria-selected="false" tabindex="-1" class="blf-fq__tab" data-f="4"><em>E</em><b>Billing</b><span>How does billing work?</span></button></li>
+                                <li><button type="button" role="tab" id="blf-fq-q6" aria-controls="blf-fq-a6" aria-selected="false" tabindex="-1" class="blf-fq__tab" data-f="5"><em>F</em><b>Clients</b><span>What can clients see?</span></button></li>
+                                <li><button type="button" role="tab" id="blf-fq-q7" aria-controls="blf-fq-a7" aria-selected="false" tabindex="-1" class="blf-fq__tab" data-f="6"><em>G</em><b>AI</b><span>Is the AI required, and where does the text go?</span></button></li>
+                            </ol>
+                            <div class="blf-fq__page">
+                                <div class="blf-fq__cap" aria-hidden="true"><span>In the matter of: your firm</span><span data-f-no="">Tab A · Page 1</span></div>
+                                <div class="blf-fq__lines" aria-hidden="true"></div>
+                                <div class="blf-fq__panel is-on" role="tabpanel" id="blf-fq-a1" aria-labelledby="blf-fq-q1"><h3>How does a website inquiry become a matter?</h3><p>Through the contact form on your firm's website, which creates a CRM lead named Website inquiry with the person's name; it needs a name and an email or phone. Your intake team then opens the matter, which starts at Inquiry and gets its own reference such as MAT/2026/0001.</p></div>
+                                <div class="blf-fq__panel" role="tabpanel" id="blf-fq-a2" aria-labelledby="blf-fq-q2"><h3>How does the conflict check work?</h3><p>With four exact record matches. Run Conflict Check looks in your matters for the new client as a client or as the contact behind an opposing party, and the opposing party on another matter or as a client. Cleared or Overridden is recorded on the matter, and an override is logged with the conflicting references and who proceeded.</p></div>
+                                <div class="blf-fq__panel" role="tabpanel" id="blf-fq-a3" aria-labelledby="blf-fq-q3"><h3>Can a matter skip a step?</h3><p>No. A matter cannot pass the Conflict Check stage until the check has been run, and cannot move to Active or later without a Responsible Lawyer. The rules hold for the button, the status bar and a kanban drag alike. Moving to Closed stamps the closing date.</p></div>
+                                <div class="blf-fq__panel" role="tabpanel" id="blf-fq-a4" aria-labelledby="blf-fq-q4"><h3>How are hearings and deadlines tracked?</h3><p>On the matter itself. Each matter has its hearings, with court, judge and status, and its deadlines, typed Statutory, Court-Ordered or Internal. A daily scheduled action puts a To-Do on the matter for every open deadline due within 3 days or overdue, without repeating one that is already there.</p></div>
+                                <div class="blf-fq__panel" role="tabpanel" id="blf-fq-a5" aria-labelledby="blf-fq-q5"><h3>How does billing work?</h3><p>Hourly. Time is logged against the matter, and each matter has one hourly rate. Generate Invoice turns the billable hours not yet invoiced into a draft Odoo invoice dated to the latest entry. Marking a hearing Held logs one billable hour on its own.</p></div>
+                                <div class="blf-fq__panel" role="tabpanel" id="blf-fq-a6" aria-labelledby="blf-fq-q6"><h3>What can clients see?</h3><p>With portal access, a client sees only their own matters: the stage, hearings, deadlines, the latest version of each document by name, and invoices. It is read-only, and opening another client's matter sends them back to their list.</p></div>
+                                <div class="blf-fq__panel" role="tabpanel" id="blf-fq-a7" aria-labelledby="blf-fq-q7"><h3>Is the AI required, and where does the text go?</h3><p>No, the AI add-on is optional. If you use it, an administrator chooses OpenAI or Anthropic and enters an API key, and the first 12,000 characters of a plain-text document are sent to that provider. Deadlines it finds come in flagged AI-Suggested for a person to review.</p></div>
+                                <div class="blf-fq__stamp" data-f-stamp="" aria-hidden="true"><span>Exhibit</span><b data-f-code="">A</b><small>Answered</small></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+        <section class="bsx-more" aria-labelledby="bsx-more-h">
+            <div class="bsx-wrap">
+                <div class="bsx-more__head">
+                    <p class="bsx-eyebrow">More from BizNav</p>
+                    <h2 id="bsx-more-h" class="bsx-h2">Other industries we run <em>on Odoo</em></h2>
+                    <p class="bsx-more__lead">Each one is built the same way: one system for the whole business, made for how that industry really works.</p>
+                </div>
+                <ul class="bsx-more__grid">
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-school.html">
+                                <i aria-hidden="true" class="fa fa-graduation-cap bsx-more__ic"></i>
+                                <b>School Management</b>
+                                <span>Admissions, fees, exams and hostels</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-hotel.html">
+                                <i aria-hidden="true" class="fa fa-bed bsx-more__ic"></i>
+                                <b>Hotel Management</b>
+                                <span>Reservations, front desk and guest folios</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-salon.html">
+                                <i aria-hidden="true" class="fa fa-scissors bsx-more__ic"></i>
+                                <b>Salon Management</b>
+                                <span>Bookings, stylists and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-attendance.html">
+                                <i aria-hidden="true" class="fa fa-id-badge bsx-more__ic"></i>
+                                <b>Smart Attendance</b>
+                                <span>Face scan and NFC check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-gym.html">
+                                <i aria-hidden="true" class="fa fa-heartbeat bsx-more__ic"></i>
+                                <b>Gym Management</b>
+                                <span>Members, classes and QR check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-storeops.html">
+                                <i aria-hidden="true" class="fa fa-shopping-basket bsx-more__ic"></i>
+                                <b>StoreOps</b>
+                                <span>Petrol stations and convenience stores</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carwash.html">
+                                <i aria-hidden="true" class="fa fa-car bsx-more__ic"></i>
+                                <b>Car Wash Management</b>
+                                <span>Bays, live queue, QC and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-travel.html">
+                                <i aria-hidden="true" class="fa fa-plane bsx-more__ic"></i>
+                                <b>Tour and Travel</b>
+                                <span>Departures, suppliers and agencies</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-construction.html">
+                                <i aria-hidden="true" class="fa fa-building bsx-more__ic"></i>
+                                <b>Construction Management</b>
+                                <span>BOQ, tenders, site progress and progress claims</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carloan.html">
+                                <i aria-hidden="true" class="fa fa-credit-card bsx-more__ic"></i>
+                                <b>Car Loan Management</b>
+                                <span>Applications, credit checks, approval and instalments</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-restaurant.html">
+                                <i aria-hidden="true" class="fa fa-cutlery bsx-more__ic"></i>
+                                <b>Restaurant Management</b>
+                                <span>Tables, kitchen display and recipe stock</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                </ul>
+            </div>
+        </section>
+
+                
+                <section id="contact" class="blf-cta">
+                    <div class="blf-wrap">
+                        <h2>See it running with your own matters</h2>
+                        <p>We set it up with your stages, courts, rates and roles, and walk your intake team, lawyers and partners through a real matter, from the inquiry to the invoice.</p>
+                        <div class="blf-cta__row">
+                            <a class="blf-btn blf-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                            <a class="blf-btn blf-btn--ghost" href="#matter-pipeline">Try the stage gates</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </div>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-white.svg" alt="BizNav"><p style="font-size:14px;max-width:280px">Business &amp; digital navigation. We help organisations find direction in digital chaos — business logic leads, technology follows.</p></div>
 <div><h6>Services</h6><a href="erp.html">ERP — Odoo</a><a href="osapp.html">OsApp</a><a href="apps.html">Industry apps</a><a href="services.html">AI &amp; Automation</a></div>
@@ -410,4 +1068,4 @@ if(sw){const msgs={sl:'Slovenska različica bo pripravljena v polni izvedbi — 
 document.querySelectorAll('.sched').forEach(s=>{const rows=s.querySelectorAll('.row');let i=0;
  setInterval(()=>{if(i<rows.length){rows[i++].classList.add('ok')}else{rows.forEach(r=>r.classList.remove('ok'));i=0}},1400)});
 });
-</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script></body></html>
+</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script><script src="assets/gren/js/gren_runtime.js"></script><script src="assets/gren/js/bsi_page_cursors.js"></script><script src="assets/gren/js/bsx_premium.js"></script><script src="assets/gren/js/bsi_law_web_page.js"></script><script>GrenRuntime.mount()</script></body></html>

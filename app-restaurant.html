@@ -1,9 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Restaurant — BizNav industry app</title><meta name="description" content="Restaurant on Odoo, delivered the BizNav way: analysis first, then a phased implementation.">
+<title>Restaurant Management — BizNav industry app</title><meta name="description" content="Restaurant software on Odoo Community: reservations without double booking, live tables, a kitchen display with allergen checks, recipe stock, tips and Halal.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
 :root{--bg:#0A101B;--bg2:#0D1420;--navy:#141E2D;--card:#111a28;--ink:#EAF0F7;--mut:#9AA8BA;--line:rgba(255,255,255,.09);
 --teal:#00C2BE;--sky:#7FB2D6;--coral:#FF6F67;--amber:#F5B04C;--green:#3FC97C;--violet:#A585D1;--slate:#6F93AF;
@@ -302,67 +303,710 @@ nav .links .mega .allrow a{display:inline-flex;font-weight:700;color:#54768E}
 .appgrid .ico{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(84,118,142,.1);color:#54768E;border-radius:9px;margin-bottom:14px}
 .devrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .devrow span{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#575757}
-</style></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
-<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
-<style>/* APPDETAIL v1 */
-.factrow .card{padding:22px 22px}
-.factrow h3{margin:0 0 6px;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:#54768E}
-.factrow p{margin:0;font-size:15px}
-.fgrid .card h3{margin:0 0 8px;font-size:17px}
-.fgrid .card p{margin:0 0 10px;font-size:14.5px}
-.wfsteps{max-width:660px;margin:0 auto;display:grid;gap:0;text-align:left}
-.wfstep{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.wfstep:last-child{border-bottom:none}
-.wfn{flex:0 0 32px;height:32px;border-radius:50%;background:#141E2D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.wfstep h4{margin:2px 0 4px;font-size:16px}
-.wfstep p{margin:0;color:var(--mut);font-size:14.5px}
-.qa{max-width:720px;margin:0 auto;text-align:left}
-.qa .qaq{border-top:1px solid var(--line);padding:18px 0}
-.qa .qaq:first-child{border-top:none}
-.qa h4{margin:0 0 6px;font-size:16.5px}
-.qa p{margin:0;color:var(--mut);font-size:14.5px}
-.otherapps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.otherapps a{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#141E2D}
-.otherapps a:hover{border-color:#54768E;color:#54768E}
+
+/* GREN v10 — neutralise the BizNav shell's element rules inside the app content
+   (equal specificity, later in the cascade; every page rule carries a class so still wins) */
+.gren{padding-top:70px;background:#fff;color:#141E2D;font-family:'Work Sans',system-ui,sans-serif;line-height:1.5;font-size:16px}
+:where(.gren) section{padding:0;position:revert}
+:where(.gren) h1,:where(.gren) h2,:where(.gren) h3,:where(.gren) h4,:where(.gren) h5,:where(.gren) h6{margin:0 0 .5rem;font-weight:500;line-height:1.2;letter-spacing:normal;color:inherit}
+:where(.gren) p{margin:0 0 1rem;color:inherit}
+:where(.gren) ul,:where(.gren) ol{padding-left:2rem;margin:0 0 1rem}
+:where(.gren) dl{margin:0 0 1rem}:where(.gren) dd{margin:0 0 .5rem}
+:where(.gren) img,:where(.gren) svg{display:revert;vertical-align:middle}
+:where(.gren) img{max-width:100%}
+:where(.gren) a{color:#54768E;text-decoration:none}
+:where(.gren) label{display:inline-block;font-size:inherit;font-weight:inherit;color:inherit;margin:0}
+:where(.gren) summary{display:list-item;padding:0;font-size:inherit;font-weight:inherit;justify-content:normal}
+:where(.gren) summary::after{content:none}
+:where(.gren) details p{padding:0;font-size:inherit}
+:where(.gren) input,:where(.gren) select,:where(.gren) textarea,:where(.gren) button{font:inherit;margin:0}
+:where(.gren) button{cursor:pointer}
+:where(.gren) .btn{display:inline-block;padding:.5rem 1rem;border-radius:9px;font-weight:600;line-height:1.5;text-align:center;border:1px solid transparent;cursor:pointer;gap:normal;box-shadow:none}
+:where(.gren) .btn-lg{padding:.75rem 1.5rem;font-size:1.1rem}
+.gren .container{width:100%;max-width:1320px;margin:0 auto;padding:0 12px}
+.gren .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 </style>
-<section class="hero" style="min-height:58vh"><div class="wrap"><div>
-<div class="chip sky" data-rv>Industry app · Restaurant</div>
-<h1 class="h1" data-rv>Tables, kitchen,<br><span class='gx'>food cost — connected.</span></h1>
-<p class="lead" data-rv style="font-size:18px;margin:24px 0 32px;max-width:580px">POS, tables, kitchen display, recipes and stock in one system — every dish sold counts its ingredients out of inventory.</p>
-<div class="btns" data-rv><a class="btn primary" href="contact.html">Book a free consultation</a><a class="btn ghost" href="apps.html">All apps</a></div>
-</div></div></section>
+<link rel="stylesheet" href="assets/gren/css/restaurant.css"></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
+<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html" class="on">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
+<div class="gren">
+                    
+            <div id="wrap" class="brs" data-bsx-premium="">
 
-<section><div class="wrap"><div class="grid g3 factrow appgrid"><div class="card" data-rv><h3>Access</h3><p>POS at front of house, kitchen display in the back, browser in the office.</p></div><div class="card" data-rv><h3>Used by</h3><p>Waiters, kitchen, cashiers and the owner.</p></div><div class="card" data-rv><h3>Accounting</h3><p>Daily sales post to accounting; purchases land as supplier bills.</p></div></div></div></section>
+                
+                <section id="restaurant-hero" class="brs-stage" data-brs-hero="" data-restaurant3d-url="assets/gren/lib/bsi_restaurant3d/restaurant3d.js" aria-labelledby="brs-h1">
+                    <div class="brs-stage__sticky">
+                        <p class="visually-hidden">Animation: a cutaway restaurant floating over the page, with a bar, a dining hall, an open kitchen and a patio under string lights, from golden hour into the night. A party of four books the Patio at 19:30 and table P1 is suggested and held as Reserved. The guests are seated, the waiter takes the order and fires it to the kitchen display, where a nut-allergy line has to be acknowledged before the ticket goes Ready. The plates go out, the bill is requested, paid in cash and invoiced, loyalty points are earned and the recipe stock is drawn. Then P1 turns to Cleaning, the host works the cleaning checklist and the table is Free again.</p>
+                        <div class="brs-stage__poster" aria-hidden="true"></div>
+                        <div class="brs-stage__canvas" data-brs-canvas="" aria-hidden="true"></div>
+                        <div class="brs-stage__scrim" aria-hidden="true"></div>
+                        <div class="brs-chips" aria-hidden="true">
+                            <div class="brs-chip" data-chip="booking"><span class="brs-chip__pill"><b>P1 · Patio · 4 seats</b><span>Reserved for <em>Morgan Blake</em>, 19:30</span></span><i class="brs-chip__stem"></i><i class="brs-chip__dot"></i></div>
+                            <div class="brs-chip" data-chip="fire"><span class="brs-chip__pill"><b>Fired to the kitchen</b><span>Table P1 · <em>6</em> items, one ticket</span></span><i class="brs-chip__stem"></i><i class="brs-chip__dot"></i></div>
+                            <div class="brs-chip" data-chip="kds"><span class="brs-chip__pill"><b>Ticket P1 · <em data-chip-v="stage">New</em></b><span data-chip-v="ack">Nut allergy: waiting for a cook</span></span><i class="brs-chip__stem"></i><i class="brs-chip__dot"></i></div>
+                            <div class="brs-chip" data-chip="bill"><span class="brs-chip__pill"><b>Paid · RM 89.00</b><span>Invoiced · <em>+8.9</em> loyalty points</span></span><i class="brs-chip__stem"></i><i class="brs-chip__dot"></i></div>
+                            <div class="brs-chip" data-chip="clean"><span class="brs-chip__pill"><b>Clean Table P1</b><span><em data-chip-v="steps">0</em> of 4 done · <em data-chip-v="p1">Cleaning</em></span></span><i class="brs-chip__stem"></i><i class="brs-chip__dot"></i></div>
+                        </div>
+                        <div class="brs-stage__layer">
+                            <div class="brs-wrap">
+                                <div class="brs-stage__intro">
+                                    <ul class="brs-tags" aria-label="Built for">
+                                        <li class="is-main"><span class="brs-cloche-ic" aria-hidden="true"></span><span>Restaurant management</span></li>
+                                        <li>Dine-in</li><li>Takeaway</li><li>Kitchen</li>
+                                    </ul>
+                                    <h1 id="brs-h1">Every table, from <em>booking to reset</em></h1>
+                                    <p class="brs-lead">BizNav Restaurant Management runs service end to end on Odoo Community: reservations that can't double-book, floors and tables with live status, orders fired to a kitchen display with allergen checks, recipe stock, tips and Malaysian compliance.</p>
+                                    <div class="brs-stage__ctas">
+                                        <a class="brs-btn brs-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                                        <a class="brs-btn brs-btn--line" href="#reservations">Try the booking desk <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                                    </div>
+                                    <ul class="brs-stage__stats" aria-label="At a glance">
+                                        <li><strong>5</strong><span>live table statuses, on every floor</span></li>
+                                        <li><strong>1.5 h</strong><span>booking window, checked for overlaps</span></li>
+                                        <li><strong>0</strong><span>Odoo Enterprise apps needed</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="brs-stage__layer brs-stage__layer--caps">
+                            <div class="brs-wrap">
+                                <h2 class="visually-hidden">One table through an evening of service</h2>
+                                <div class="brs-caps">
+                                    <article class="brs-cap"><div class="brs-cap__meta"><span>Reserve</span><span>01 / 05</span></div><h3>The smallest table that fits</h3><p>Party of 4 on the Patio at 19:30. BizNav suggests P1 (4 seats), checks it against every confirmed and seated booking, and holds it as Reserved from 19:00.</p></article>
+                                    <article class="brs-cap"><div class="brs-cap__meta"><span>Seat and fire</span><span>02 / 05</span></div><h3>Seated, ordered, fired</h3><p>P1 turns Occupied. Sam opens the table's one live order and fires it: only the quantity not yet sent goes to the kitchen, as one ticket.</p></article>
+                                    <article class="brs-cap"><div class="brs-cap__meta"><span>Kitchen</span><span>03 / 05</span></div><h3>No allergen slips through</h3><p>The ticket moves New, In Progress, Ready. The nut-allergy line is critical, so the ticket cannot go Ready until a cook acknowledges it, with name and time.</p></article>
+                                    <article class="brs-cap"><div class="brs-cap__meta"><span>Bill</span><span>04 / 05</span></div><h3>Paid, invoiced, stock drawn</h3><p>Request Bill sets P1 to Awaiting Payment. Cash pays the RM 89.00, the invoice goes to Morgan Blake, 8.9 points are earned and each recipe draws its ingredients from the Kitchen.</p></article>
+                                    <article class="brs-cap"><div class="brs-cap__meta"><span>Reset</span><span>05 / 05</span></div><h3>Clean before it's reseated</h3><p>Payment sends P1 to Cleaning and creates Clean Table P1 for Taylor, with an 8-minute target. Until it is done, nobody seats P1 without a logged manager override.</p></article>
+                                </div>
+                            </div>
+                        </div>
+                        <ol class="brs-crumbs" aria-label="Service stages">
+                            <li>Reserve</li>
+                            <li>Seat and fire</li>
+                            <li>Kitchen</li>
+                            <li>Bill</li>
+                            <li>Reset</li>
+                        </ol>
+                        <div class="brs-ticker" aria-hidden="true">
+                            <div class="brs-ticker__live"><i></i><span>Live</span><small>tonight</small></div>
+                            <strong data-tick-n="">214</strong>
+                            <span class="brs-ticker__txt">covers seated across 16 tables, and no table reseated before it was cleaned</span>
+                            <a class="brs-ticker__cta" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                        <div class="brs-stage__hint" aria-hidden="true"><span class="brs-mouse"><span></span></span>Scroll through the evening</div>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip" data-rv>Everyday features</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">What the team uses daily</h2>
-<p data-rv style="margin:0;color:var(--mut)">The registers and records the team touches every day — in one database instead of separate spreadsheets.</p></div>
-<div class="grid g3 fgrid"><div class="card" data-rv><h3>Table POS</h3><p>Orders by table and course, split bills, and transfers between tables.</p><p class="cap" style="margin:0">Used by: Waiters</p></div><div class="card" data-rv><h3>Kitchen display</h3><p>Orders appear in the kitchen the moment they're taken, by station.</p><p class="cap" style="margin:0">Used by: Kitchen</p></div><div class="card" data-rv><h3>Menu &amp; recipes</h3><p>Each dish carries its recipe — ingredients and quantities per portion.</p><p class="cap" style="margin:0">Used by: Chef, owner</p></div><div class="card" data-rv><h3>Stock &amp; purchasing</h3><p>Ingredient stock counts down per dish sold; purchases replenish it.</p><p class="cap" style="margin:0">Used by: Back office</p></div><div class="card" data-rv><h3>Takeaway &amp; delivery</h3><p>Counter and delivery orders in the same flow as tables.</p><p class="cap" style="margin:0">Used by: Cashiers</p></div><div class="card" data-rv><h3>Daily close</h3><p>The day's sales, by payment method, reconciled and posted.</p><p class="cap" style="margin:0">Used by: Owner</p></div></div></div></section>
+                
+                <section id="what-is-biznav-restaurant-management" class="bsx-ans" aria-labelledby="brs-what-h">
+                    <div class="bsx-wrap bsx-ans__grid">
+                        <div class="bsx-ans__copy" data-reveal="">
+                            <p class="bsx-ans__tag"><b><i class="fa fa-check" aria-hidden="true"></i></b>Software for dine-in restaurants</p>
+                            <p class="bsx-eyebrow">Front of house to kitchen, on one system</p>
+                            <h2 id="brs-what-h" class="bsx-h2">What is BizNav <em>Restaurant Management</em>?</h2>
+                            <p class="bsx-ans__lead">BizNav Restaurant Management is restaurant POS and management software for dine-in restaurants, built on Odoo 19 Community by BizNav. It runs service from the reservation through floors and tables, waiter orders, the kitchen display and the bill, to recipe stock, tips and the owner's dashboard, with no Odoo Enterprise app.</p>
+                            <p>It is made for dine-in restaurants that also sell takeaway and kiosk orders. Hosts seat guests, waiters order by table, cooks work the kitchen display, managers run stock, tips and exceptions, and a Malaysia pack adds Halal, PDPA and a compliance cockpit.</p>
+                            <a class="bsx-ans__link" href="#faq">The questions owners ask first <i class="fa fa-arrow-down" aria-hidden="true"></i></a>
+                        </div>
+                        <dl class="bsx-bento">
+                            <div class="bsx-tile bsx-tile--hero" data-spot="" data-reveal=""><i class="fa fa-cubes" aria-hidden="true"></i><dt>Runs on</dt><dd>Odoo 19 Community, with Point of Sale, Sales, Inventory, Purchase, Accounting, HR, Project and Website</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-th-large" aria-hidden="true"></i><dt>Tables</dt><dd>Floors, seats and five live statuses, cleaned before reseating</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-fire" aria-hidden="true"></i><dt>Kitchen</dt><dd>A kitchen display with Bump, Priority and allergen acknowledgement</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-cutlery" aria-hidden="true"></i><dt>Stock</dt><dd>Recipes that draw ingredients from the Kitchen when an order is paid</dd></div>
+                            <div class="bsx-tile bsx-tile--wide" data-spot="" data-reveal=""><i class="fa fa-certificate" aria-hidden="true"></i><dt>Malaysia</dt><dd>Halal certificates, PDPA consent, MyInvois and DuitNow on one Compliance Cockpit</dd></div>
+                        </dl>
+                    </div>
+                </section>
 
-<section><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip sky" data-rv>Connected, not separate</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">Where departments meet</h2>
-<p data-rv style="margin:0;color:var(--mut)">The capabilities that link operations to accounting and management, instead of leaving each as its own island.</p></div>
-<div class="grid g3 appgrid"><div class="card" data-rv><div class="ico">♨</div><h3 style="margin:0 0 8px;font-size:17px">Recipe-level food cost</h3><p style="margin:0;font-size:14.5px">Every sale consumes its recipe, so theoretical vs actual stock exposes waste and leakage.</p></div><div class="card" data-rv><div class="ico">♨</div><h3 style="margin:0 0 8px;font-size:17px">Kitchen without paper</h3><p style="margin:0;font-size:14.5px">Tickets go straight to stations; bumped orders time the kitchen honestly.</p></div><div class="card" data-rv><div class="ico">♨</div><h3 style="margin:0 0 8px;font-size:17px">Menu profitability</h3><p style="margin:0;font-size:14.5px">Margin per dish from real ingredient costs — the menu stops guessing.</p></div></div></div></section>
+                
+                <section id="reservations" class="brs-rsv" data-brs-rsv="" aria-labelledby="brs-rsv-h">
+                    <div class="brs-wrap">
+                        <div class="brs-head" data-reveal="">
+                            <div><p class="brs-eyebrow">Reservations</p><h2 id="brs-rsv-h" class="brs-h2">The smallest table that fits, <em>never double-booked</em></h2></div>
+                            <p class="brs-head__lead">Pick a party, a floor and a time. BizNav tries the tables that seat the party, smallest first, skips any with a confirmed or seated booking in the 1.5 hour window, and holds the winner as Reserved 30 minutes before arrival.</p>
+                        </div>
+                        <div class="brs-rsv__desk" data-reveal="">
+                            <div class="brs-rsv__form">
+                                <p class="brs-rsv__cap">New reservation · draft</p>
+                                <div class="brs-field">
+                                    <span class="brs-field__l" id="brs-rsv-party-l">Party size</span>
+                                    <div class="brs-step" role="group" aria-labelledby="brs-rsv-party-l">
+                                        <button type="button" class="brs-step__b" data-rsv-party="-1" aria-label="Fewer guests">−</button>
+                                        <output class="brs-step__v" data-rsv-party-v="" aria-live="polite">4</output>
+                                        <button type="button" class="brs-step__b" data-rsv-party="1" aria-label="More guests">+</button>
+                                    </div>
+                                </div>
+                                <div class="brs-field">
+                                    <span class="brs-field__l" id="brs-rsv-floor-l">Floor</span>
+                                    <div class="brs-seg" role="radiogroup" aria-labelledby="brs-rsv-floor-l" data-rsv-floors="">
+                                        <button type="button" role="radio" aria-checked="true" class="brs-seg__b is-on" data-floor="">Any floor</button>
+                                        <button type="button" role="radio" aria-checked="false" class="brs-seg__b" data-floor="Main Hall">Main Hall</button>
+                                        <button type="button" role="radio" aria-checked="false" class="brs-seg__b" data-floor="Patio">Patio</button>
+                                        <button type="button" role="radio" aria-checked="false" class="brs-seg__b" data-floor="Rooftop">Rooftop</button>
+                                    </div>
+                                </div>
+                                <div class="brs-field">
+                                    <span class="brs-field__l" id="brs-rsv-time-l">Time</span>
+                                    <div class="brs-seg brs-seg--times" role="radiogroup" aria-labelledby="brs-rsv-time-l" data-rsv-times=""></div>
+                                </div>
+                                <div class="brs-field">
+                                    <label class="brs-field__l" for="brs-rsv-table">Table</label>
+                                    <select id="brs-rsv-table" class="brs-select" data-rsv-table="">
+                                        <option value="">Let BizNav suggest</option>
+                                    </select>
+                                </div>
+                                <div class="brs-rsv__note" data-rsv-note="" aria-live="polite"></div>
+                                <div class="brs-rsv__acts">
+                                    <button type="button" class="brs-btn brs-btn--primary brs-btn--sm" data-rsv-confirm="">Confirm</button>
+                                    <button type="button" class="brs-btn brs-btn--soft brs-btn--sm" data-rsv-act="seat" disabled="disabled">Seat</button>
+                                    <button type="button" class="brs-btn brs-btn--soft brs-btn--sm" data-rsv-act="done" disabled="disabled">Done</button>
+                                    <button type="button" class="brs-btn brs-btn--soft brs-btn--sm" data-rsv-act="no_show" disabled="disabled">No show</button>
+                                    <button type="button" class="brs-btn brs-btn--soft brs-btn--sm" data-rsv-act="reset">New booking</button>
+                                </div>
+                                <ol class="brs-states" data-rsv-states="" aria-label="Reservation status">
+                                    <li data-st="draft" class="is-on">Draft</li><li data-st="confirmed">Confirmed</li><li data-st="seated">Seated</li><li data-st="done">Done</li><li data-st="no_show">No show</li>
+                                </ol>
+                                <p class="brs-rsv__table" data-rsv-tstate="" aria-live="polite">Table status appears here once the booking is confirmed.</p>
+                            </div>
+                            <div class="brs-rsv__book">
+                                <div class="brs-rsv__bookhead"><b>Tonight's book</b><span>Confirmed and seated bookings block their table for 1.5 h</span></div>
+                                <div class="brs-rsv__axis" aria-hidden="true"><span>17:00</span><span>18:00</span><span>19:00</span><span>20:00</span><span>21:00</span><span>22:00</span><span>23:00</span></div>
+                                <ul class="brs-rsv__rows" data-rsv-rows="" aria-label="Tables that seat the party, smallest first"></ul>
+                                <p class="brs-note">Sample evening. The suggestion, the overlap rule and the messages are the module's own.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>How it works</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Order to posted day</h2>
-<div class="wfsteps"><div class="wfstep" data-rv><div class="wfn">1</div><div><h4>Order</h4><p>The waiter takes the order at the table; it hits the kitchen display.</p></div></div><div class="wfstep" data-rv><div class="wfn">2</div><div><h4>Prepare</h4><p>Stations bump items as they go out.</p></div></div><div class="wfstep" data-rv><div class="wfn">3</div><div><h4>Bill</h4><p>The table settles — split, merged or transferred as needed.</p></div></div><div class="wfstep" data-rv><div class="wfn">4</div><div><h4>Stock</h4><p>Sold dishes consume their recipe ingredients automatically.</p></div></div><div class="wfstep" data-rv><div class="wfn">5</div><div><h4>Day close</h4><p>Sales post to accounting; purchases and stock already agree.</p></div></div></div></div></section>
+                
+                <section id="floor-and-tables" class="brs-fl" data-brs-fl="" aria-labelledby="brs-fl-h">
+                    <div class="brs-wrap">
+                        <div class="brs-head brs-head--light" data-reveal="">
+                            <div><p class="brs-eyebrow brs-eyebrow--light">Floors and tables</p><h2 id="brs-fl-h" class="brs-h2 brs-h2--light">Five statuses, and a table <em>that must be cleaned</em></h2></div>
+                            <p class="brs-head__lead">Tap a table and run it through service. Each button is the module's own action, with its own checks: one live order per table, a bill before payment, and a cleaning task that blocks the next seating.</p>
+                        </div>
+                        <div class="brs-fl__room" data-reveal="">
+                            <div class="brs-fl__plan">
+                                <div class="brs-fl__tabs" role="tablist" aria-label="Floors" data-fl-floors="">
+                                    <button type="button" role="tab" aria-selected="true" class="brs-fl__tab is-on" data-floor="Main Hall">Main Hall</button>
+                                    <button type="button" role="tab" aria-selected="false" class="brs-fl__tab" data-floor="Patio">Patio</button>
+                                    <button type="button" role="tab" aria-selected="false" class="brs-fl__tab" data-floor="Rooftop">Rooftop</button>
+                                </div>
+                                <div class="brs-fl__grid" data-fl-grid="" role="group" aria-label="Tables on this floor"></div>
+                                <ul class="brs-fl__legend" aria-label="Status colours">
+                                    <li class="s-free">Free</li><li class="s-occupied">Occupied</li><li class="s-reserved">Reserved</li><li class="s-awaiting_payment">Awaiting payment</li><li class="s-cleaning">Cleaning</li>
+                                </ul>
+                            </div>
+                            <div class="brs-fl__side">
+                                <div class="brs-fl__who" role="radiogroup" aria-label="Signed in as" data-fl-role="">
+                                    <button type="button" role="radio" aria-checked="true" class="brs-fl__role is-on" data-role="waiter">Waiter · Sam Rivera</button>
+                                    <button type="button" role="radio" aria-checked="false" class="brs-fl__role" data-role="manager">Manager · Alex Morgan</button>
+                                </div>
+                                <div class="brs-fl__card" data-fl-card="" aria-live="polite"></div>
+                                <div class="brs-fl__acts" data-fl-acts="">
+                                    <button type="button" class="brs-fl__a" data-fl-act="order"><i class="fa fa-cutlery" aria-hidden="true"></i>Create / open order</button>
+                                    <button type="button" class="brs-fl__a" data-fl-act="dish"><i class="fa fa-plus" aria-hidden="true"></i>Add a dish</button>
+                                    <button type="button" class="brs-fl__a" data-fl-act="bill"><i class="fa fa-file-text-o" aria-hidden="true"></i>Request bill</button>
+                                    <button type="button" class="brs-fl__a" data-fl-act="pay"><i class="fa fa-money" aria-hidden="true"></i>Take cash payment</button>
+                                    <button type="button" class="brs-fl__a" data-fl-act="clean"><i class="fa fa-check-square-o" aria-hidden="true"></i>Cleaning task done</button>
+                                    <button type="button" class="brs-fl__a" data-fl-act="override"><i class="fa fa-unlock-alt" aria-hidden="true"></i>Override and seat</button>
+                                </div>
+                                <ol class="brs-fl__log" data-fl-log="" aria-live="polite" aria-label="What happened"></ol>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-<section><div class="wrap" style="text-align:center">
-<div class="chip sky" data-rv>Questions owners ask first</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Frequently asked</h2>
-<div class="qa"><div class="qaq" data-rv><h4>Does it work offline?</h4><p>The POS is resilient to connection drops; specifics are confirmed per site in the analysis phase.</p></div><div class="qaq" data-rv><h4>Delivery platforms?</h4><p>Platform integrations are scoped per restaurant; in-house delivery works out of the box.</p></div><div class="qaq" data-rv><h4>Multiple outlets?</h4><p>Each outlet runs its own POS and stock with consolidated reporting.</p></div></div></div></section>
+                
+                <section id="kitchen-display" class="brs-kd" data-brs-kd="" aria-labelledby="brs-kd-h">
+                    <div class="brs-wrap">
+                        <div class="brs-head" data-reveal="">
+                            <div><p class="brs-eyebrow">Orders and the kitchen display</p><h2 id="brs-kd-h" class="brs-h2">Fire what's new, <em>bump what's cooked</em></h2></div>
+                            <p class="brs-head__lead">Fire sends only the quantity not yet on a ticket, so extras become a second ticket. The order's status follows its slowest ticket, and a ticket with an allergen note cannot go Ready until a cook acknowledges it.</p>
+                        </div>
+                        <div class="brs-kd__bench" data-reveal="">
+                            <div class="brs-kd__order">
+                                <div class="brs-kd__ohead"><b>Order · Table P1</b><span class="brs-pill" data-kd-status="">Placed</span></div>
+                                <ul class="brs-kd__lines" data-kd-lines="" aria-label="Order lines"></ul>
+                                <label class="brs-kd__note"><span>Guest allergen note on Grilled Chicken</span><input type="text" class="brs-input" value="Nut allergy" maxlength="40" data-kd-note=""/></label>
+                                <button type="button" class="brs-btn brs-btn--primary brs-btn--sm brs-kd__fire" data-kd-fire=""><i class="fa fa-fire" aria-hidden="true"></i> Fire to kitchen</button>
+                                <p class="brs-kd__msg" data-kd-msg="" aria-live="polite"></p>
+                            </div>
+                            <div class="brs-kd__screen">
+                                <div class="brs-kd__bar"><span class="brs-kd__dot"></span><b>Kitchen Display</b><small>Grill</small><span class="brs-kd__clock" data-kd-clock="">19:41</span></div>
+                                <div class="brs-kd__cols" data-kd-cols="">
+                                    <div class="brs-kd__col" data-stage="new"><p>New</p><div class="brs-kd__stack"></div></div>
+                                    <div class="brs-kd__col" data-stage="in_progress"><p>In Progress</p><div class="brs-kd__stack"></div></div>
+                                    <div class="brs-kd__col" data-stage="ready"><p>Ready</p><div class="brs-kd__stack"></div></div>
+                                    <div class="brs-kd__col" data-stage="served"><p>Served</p><div class="brs-kd__stack"></div></div>
+                                </div>
+                                <p class="brs-kd__toast" data-kd-toast="" role="alert"></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>More industries</div>
-<h2 class="h2" data-rv style="margin:14px 0 26px">Other apps, built the same way</h2>
-<div class="otherapps" data-rv><a href="app-school.html">✎&nbsp; School Management</a><a href="app-hotel.html">⌂&nbsp; Hotel Management</a><a href="app-salon.html">✣&nbsp; Salon &amp; Spa</a><a href="app-attendance.html">◷&nbsp; Smart Attendance</a><a href="app-gym.html">◎&nbsp; Gym Management</a><a href="app-storeops.html">▣&nbsp; StoreOps — C-store &amp; Fuel</a><a href="app-carwash.html">⇄&nbsp; Car Wash</a><a href="app-travel.html">➤&nbsp; Tour &amp; Travel</a><a href="app-construction.html">⚒&nbsp; Construction</a><a href="app-lawfirm.html">§&nbsp; Law Firm</a><a href="app-carloan.html">€&nbsp; Car Loan</a></div>
-<p class="cap" style="margin:26px auto 0;max-width:560px">Example portfolio for this concept — the final BizNav app list and each app's scope are agreed together.</p></div></section>
-<section class="cta">
-<div class="ov"><div class="wrap"><img class="mark" src="assets/logo-white.svg" alt="BizNav" data-rv><h2 data-rv>Question not here?</h2><p data-rv style="max-width:540px;margin:16px auto 34px">Ask us directly — the intro consultation is free and without obligation.</p><div data-rv><a class="btn primary" href="contact.html">Book a free consultation</a></div></div></div></section>
+                
+                <section id="recipes-and-stock" class="brs-rc" data-brs-rc="" aria-labelledby="brs-rc-h">
+                    <div class="brs-wrap">
+                        <div class="brs-head" data-reveal="">
+                            <div><p class="brs-eyebrow">Recipes, food cost and stock</p><h2 id="brs-rc-h" class="brs-h2">Sell a pizza, <em>watch the Kitchen drain</em></h2></div>
+                            <p class="brs-head__lead">A recipe prices a dish from its ingredients. When an order is paid, each recipe line draws from the Kitchen location; when any ingredient there reaches zero, the dish is switched off on the daily menu.</p>
+                        </div>
+                        <div class="brs-rc__lab" data-reveal="">
+                            <div class="brs-rc__card">
+                                <div class="brs-rc__title"><span class="brs-rc__ic" aria-hidden="true"><i class="fa fa-cutlery" aria-hidden="true"></i></span><div><b>Margherita Pizza</b><small>Mains · 820 kcal · Gluten, Dairy · Vegetarian</small></div></div>
+                                <table class="brs-rc__tbl">
+                                    <thead><tr><th scope="col">Ingredient</th><th scope="col">Qty</th><th scope="col">Cost</th><th scope="col">Line</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>Pizza Dough</td><td>1.00</td><td>1.20</td><td>1.20</td></tr>
+                                        <tr><td>Mozzarella</td><td>0.20</td><td>2.50</td><td>0.50</td></tr>
+                                        <tr><td>Tomato Sauce</td><td>0.15</td><td>0.80</td><td>0.12</td></tr>
+                                        <tr><td>Fresh Basil</td><td>0.02</td><td>0.50</td><td>0.01</td></tr>
+                                    </tbody>
+                                    <tfoot><tr><th scope="row" colspan="3">Food cost</th><td>RM 1.83</td></tr></tfoot>
+                                </table>
+                                <label class="brs-rc__price" for="brs-rc-price"><span>Menu price <b data-rc-price-v="">RM 18.00</b></span><input id="brs-rc-price" type="range" class="brs-range" min="8" max="30" step="0.5" value="18" data-rc-price=""/></label>
+                                <div class="brs-rc__gauge"><div class="brs-rc__ring" data-rc-ring=""><b data-rc-pct="">10.17%</b><span>food cost</span></div><p>Food cost % = recipe cost ÷ the dish's list price. The demo Margherita costs RM 1.83 against RM 18.00.</p></div>
+                            </div>
+                            <div class="brs-rc__store">
+                                <div class="brs-rc__shead"><b>Kitchen stock</b><span>Food Store holds the rest until it is issued</span></div>
+                                <ul class="brs-rc__jars" data-rc-jars="" aria-label="Ingredients in the Kitchen and the Food Store"></ul>
+                                <div class="brs-rc__sell">
+                                    <button type="button" class="brs-btn brs-btn--primary brs-btn--sm" data-rc-sell="margherita">Sell a Margherita</button>
+                                    <button type="button" class="brs-btn brs-btn--soft brs-btn--sm" data-rc-sell="burger">Sell a Veggie Burger</button>
+                                    <button type="button" class="brs-btn brs-btn--soft brs-btn--sm" data-rc-sell="bruschetta">Sell a Bruschetta</button>
+                                    <button type="button" class="brs-btn brs-btn--soft brs-btn--sm" data-rc-rush="">Sell 10 Margheritas</button>
+                                    <button type="button" class="brs-btn brs-btn--line-dark brs-btn--sm" data-rc-issue=""><i class="fa fa-exchange" aria-hidden="true"></i> Issue to Kitchen</button>
+                                </div>
+                                <ul class="brs-rc__menu" data-rc-menu="" aria-live="polite" aria-label="Today&#39;s daily menu"></ul>
+                                <p class="brs-note">Starting stock is the demo's: the Food Store received 50 dough, 20 mozzarella, 15 tomato sauce and 5 basil, and half was issued to the Kitchen.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="daily-menu" class="brs-dm" data-brs-dm="" aria-labelledby="brs-dm-h">
+                    <div class="brs-wrap">
+                        <div class="brs-head brs-head--light" data-reveal="">
+                            <div><p class="brs-eyebrow brs-eyebrow--light">Daily menus</p><h2 id="brs-dm-h" class="brs-h2 brs-h2--light">Menus by the hour, <em>never overlapping</em></h2></div>
+                            <p class="brs-head__lead">A daily menu covers dates and hours, and can run past midnight. Two active menus may never overlap. Every minute, POS availability follows the menu that covers now: anything not on it shows Not Available.</p>
+                        </div>
+                        <div class="brs-dm__clock" data-reveal="">
+                            <div class="brs-dm__rails" data-dm-rails="" aria-label="Menus on three days"></div>
+                            <div class="brs-dm__form">
+                                <p class="brs-dm__cap">Add a menu</p>
+                                <div class="brs-dm__row">
+                                    <label><span>Start date</span><select class="brs-select brs-select--dark" data-dm-start=""><option value="0">Yesterday</option><option value="1" selected="selected">Today</option><option value="2">Tomorrow</option></select></label>
+                                    <label><span>End date</span><select class="brs-select brs-select--dark" data-dm-end=""><option value="0">Yesterday</option><option value="1" selected="selected">Today</option><option value="2">Tomorrow</option></select></label>
+                                </div>
+                                <div class="brs-dm__row">
+                                    <label><span>Start time</span><select class="brs-select brs-select--dark" data-dm-from=""></select></label>
+                                    <label><span>End time</span><select class="brs-select brs-select--dark" data-dm-to=""></select></label>
+                                </div>
+                                <div class="brs-dm__tags" role="group" aria-label="Meal">
+                                    <button type="button" class="brs-chipbtn" aria-pressed="false" data-dm-tag="Breakfast">Breakfast</button>
+                                    <button type="button" class="brs-chipbtn" aria-pressed="false" data-dm-tag="Lunch">Lunch</button>
+                                    <button type="button" class="brs-chipbtn is-on" aria-pressed="true" data-dm-tag="Dinner">Dinner</button>
+                                </div>
+                                <button type="button" class="brs-btn brs-btn--primary brs-btn--sm" data-dm-save="">Save menu</button>
+                                <p class="brs-dm__msg" data-dm-msg="" aria-live="polite"></p>
+                                <div class="brs-dm__probe">
+                                    <label for="brs-dm-probe"><span>What does POS show at</span> <b data-dm-probe-v="">Today 07:30 PM</b></label>
+                                    <input id="brs-dm-probe" type="range" class="brs-range brs-range--dark" min="0" max="143" step="1" value="87" data-dm-probe=""/>
+                                    <p data-dm-probe-out="" aria-live="polite"></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="happy-hour-and-loyalty" class="brs-hh" data-brs-hh="" aria-labelledby="brs-hh-h">
+                    <div class="brs-wrap">
+                        <div class="brs-head" data-reveal="">
+                            <div><p class="brs-eyebrow">Happy hours and loyalty</p><h2 id="brs-hh-h" class="brs-h2">The right discount, <em>at the right hour</em></h2></div>
+                            <p class="brs-head__lead">A happy-hour rule names a weekday, a start and end time, and the products or POS categories it covers. Each line takes the larger of its own discount and the rule's. A paid order then earns 0.1 point per ringgit for a Regulars Rewards member.</p>
+                        </div>
+                        <div class="brs-hh__counter" data-reveal="">
+                            <div class="brs-hh__when">
+                                <p class="brs-hh__cap">When is the order rung up?</p>
+                                <div class="brs-hh__days" role="radiogroup" aria-label="Weekday" data-hh-days=""></div>
+                                <label class="brs-hh__time" for="brs-hh-time"><span>Time <b data-hh-time-v="">15:30</b></span><input id="brs-hh-time" type="range" class="brs-range" min="44" max="92" step="1" value="62" data-hh-time=""/></label>
+                                <ul class="brs-hh__rules" data-hh-rules="" aria-label="Happy-hour rules"></ul>
+                            </div>
+                            <div class="brs-hh__receipt">
+                                <div class="brs-hh__paper">
+                                    <p class="brs-hh__rh">ORDER · TABLE M5</p>
+                                    <ul class="brs-hh__lines" data-hh-lines="" aria-live="polite"></ul>
+                                    <div class="brs-hh__tot"><span>Before taxes</span><b data-hh-total="">RM 0.00</b></div>
+                                    <p class="brs-hh__save" data-hh-save=""></p>
+                                </div>
+                            </div>
+                            <div class="brs-hh__loyal">
+                                <p class="brs-hh__cap">Regulars Rewards</p>
+                                <label class="brs-hh__bal" for="brs-hh-bal"><span>Points before this order <b data-hh-bal-v="">495</b></span><input id="brs-hh-bal" type="range" class="brs-range" min="0" max="1800" step="5" value="495" data-hh-bal=""/></label>
+                                <div class="brs-hh__earn"><b data-hh-earn="">+0.0</b><span>points earned, 0.1 per ringgit spent</span></div>
+                                <div class="brs-hh__tiers" data-hh-tiers="">
+                                    <div class="brs-hh__track"><i data-hh-fill=""></i><span style="left:0%">Bronze 0</span><span style="left:33.33%">Silver 500</span><span style="left:100%">Gold 1,500</span></div>
+                                </div>
+                                <p class="brs-hh__tier" data-hh-tier="" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="tip-pooling" class="brs-tp" data-brs-tp="" aria-labelledby="brs-tp-h">
+                    <div class="brs-wrap">
+                        <div class="brs-head brs-head--light" data-reveal="">
+                            <div><p class="brs-eyebrow brs-eyebrow--light">Tips pooling and payout</p><h2 id="brs-tp-h" class="brs-h2 brs-h2--light">Every ringgit of tips, <em>split by the rules</em></h2></div>
+                            <p class="brs-head__lead">A tip shift takes the day's tips from paid orders, gives each role its tip-out percentage, then splits each role's share by hours worked. A role with nobody on shift gets nothing allocated. Posting writes the ledger, and a posted shift can't go back to draft.</p>
+                        </div>
+                        <div class="brs-tp__room" data-reveal="">
+                            <div class="brs-tp__setup">
+                                <label class="brs-tp__total" for="brs-tp-total"><span>Tips from paid orders today <b data-tp-total-v="">RM 320.00</b></span><input id="brs-tp-total" type="range" class="brs-range brs-range--dark" min="0" max="800" step="5" value="320" data-tp-total=""/></label>
+                                <div class="brs-tp__models" role="radiogroup" aria-label="Pooling model" data-tp-models="">
+                                    <button type="button" role="radio" aria-checked="true" class="brs-tp__model is-on" data-model="0">Standard FOH Pool</button>
+                                    <button type="button" role="radio" aria-checked="false" class="brs-tp__model" data-model="1">Bar-Only Pool</button>
+                                    <button type="button" role="radio" aria-checked="false" class="brs-tp__model" data-model="2">Weekend Split</button>
+                                </div>
+                                <div class="brs-tp__rules" data-tp-rules="" aria-label="Tip-out rules"></div>
+                                <ul class="brs-tp__people" data-tp-people="" aria-label="Participants and hours"></ul>
+                                <label class="brs-tp__bus"><input type="checkbox" data-tp-busser=""/><span>Add Priya Nair as Busser, 5 h</span></label>
+                            </div>
+                            <div class="brs-tp__out">
+                                <div class="brs-tp__state"><span class="brs-tp__ref">TPS/2026/0001</span><ol class="brs-states brs-states--dark" data-tp-states=""><li data-st="draft" class="is-on">Draft</li><li data-st="distributed">Distributed</li><li data-st="posted">Posted</li></ol></div>
+                                <div class="brs-tp__bar" data-tp-bar="" aria-hidden="true"></div>
+                                <ul class="brs-tp__alloc" data-tp-alloc="" aria-live="polite" aria-label="Allocations"></ul>
+                                <div class="brs-tp__acts">
+                                    <button type="button" class="brs-btn brs-btn--primary brs-btn--sm" data-tp-act="distribute">Distribute</button>
+                                    <button type="button" class="brs-btn brs-btn--line brs-btn--sm" data-tp-act="post">Post to ledger</button>
+                                    <button type="button" class="brs-btn brs-btn--line brs-btn--sm" data-tp-act="reset">Reset to draft</button>
+                                    <button type="button" class="brs-btn brs-btn--line brs-btn--sm" data-tp-act="next" hidden="hidden">Next day's shift</button>
+                                </div>
+                                <p class="brs-tp__msg" data-tp-msg="" role="status"></p>
+                                <table class="brs-tp__ledger" data-tp-ledger="" hidden="hidden"><thead><tr><th scope="col">Ledger line</th><th scope="col">Amount</th><th scope="col">Running balance</th></tr></thead><tbody></tbody></table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="waste-to-margin" class="brs-ws" data-brs-ws="" aria-labelledby="brs-ws-h">
+                    <div class="brs-wrap">
+                        <div class="brs-head" data-reveal="">
+                            <div><p class="brs-eyebrow">Waste and margin</p><h2 id="brs-ws-h" class="brs-h2">Waste that <em>shows up in money</em></h2></div>
+                            <p class="brs-head__lead">Weigh the waste, give a reason and confirm. It's booked as a stock scrap from the Kitchen. If it's more than the recipes expected, a Waste-to-Margin alert opens with the variance in ringgit and a recommendation only a manager can approve.</p>
+                        </div>
+                        <div class="brs-ws__bench" data-reveal="">
+                            <div class="brs-ws__scale">
+                                <div class="brs-ws__dial" aria-hidden="true"><svg viewBox="0 0 200 120"><path d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" opacity=".15"></path><path class="brs-ws__arc" data-ws-arc="" d="M20 110 A80 80 0 0 1 180 110" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"></path><line class="brs-ws__needle" data-ws-needle="" x1="100" y1="110" x2="100" y2="40" stroke-width="4" stroke-linecap="round"></line><circle cx="100" cy="110" r="8"></circle></svg><b data-ws-read="">3.00</b><span data-ws-unit="">units</span></div>
+                                <label class="brs-field__l" for="brs-ws-ing">Ingredient</label>
+                                <select id="brs-ws-ing" class="brs-select" data-ws-ing=""><option value="0">Pizza Dough · RM 1.20</option><option value="1">Mozzarella · RM 2.50</option><option value="2">Tomato Sauce · RM 0.80</option><option value="3">Fresh Basil · RM 0.50</option></select>
+                                <div class="brs-ws__nums">
+                                    <label><span>Waste qty</span><input type="number" class="brs-input" min="-5" max="50" step="0.5" value="3" data-ws-qty=""/></label>
+                                    <label><span>Theoretical qty</span><input type="number" class="brs-input" min="0" max="50" step="0.5" value="1" data-ws-theo=""/></label>
+                                </div>
+                                <label class="brs-field__l" for="brs-ws-reason">Reason</label>
+                                <select id="brs-ws-reason" class="brs-select" data-ws-reason=""><option value="spoilage">Spoilage</option><option value="prep_waste" selected="selected">Prep Waste</option><option value="overcooked">Overcooked</option><option value="expired">Expired</option><option value="other">Other</option></select>
+                                <button type="button" class="brs-btn brs-btn--primary brs-btn--sm" data-ws-confirm="">Confirm waste</button>
+                                <p class="brs-ws__err" data-ws-err="" role="alert"></p>
+                            </div>
+                            <div class="brs-ws__alerts">
+                                <div class="brs-ws__role" role="radiogroup" aria-label="Signed in as" data-ws-role="">
+                                    <button type="button" role="radio" aria-checked="true" class="brs-ws__rb is-on" data-role="chef">Kitchen · Diego Fernandez</button>
+                                    <button type="button" role="radio" aria-checked="false" class="brs-ws__rb" data-role="manager">Manager · Alex Morgan</button>
+                                </div>
+                                <ul class="brs-ws__list" data-ws-list="" aria-live="polite" aria-label="Waste records and margin alerts"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="control-tower" class="brs-ct" data-brs-ct="" aria-labelledby="brs-ct-h">
+                    <div class="brs-wrap">
+                        <div class="brs-head brs-head--light" data-reveal="">
+                            <div><p class="brs-eyebrow brs-eyebrow--light">Control tower</p><h2 id="brs-ct-h" class="brs-h2 brs-h2--light">Sent twice, <em>posted once</em></h2></div>
+                            <p class="brs-head__lead">Every order, payment callback and kitchen event carries an idempotency key. A retry of a processed key is kept as evidence, never posted again, and raises one exception case that later repeats reuse. Only a manager can replay a failed event.</p>
+                        </div>
+                        <div class="brs-ct__tower" data-reveal="">
+                            <div class="brs-ct__term">
+                                <div class="brs-ct__tbar"><i></i><i></i><i></i><span>bsi.sync.event · queue</span></div>
+                                <div class="brs-ct__btns">
+                                    <button type="button" class="brs-ct__b" data-ct="enqueue">Enqueue order demo-sync-order-9001</button>
+                                    <button type="button" class="brs-ct__b" data-ct="process">Process queue</button>
+                                    <button type="button" class="brs-ct__b" data-ct="retry">Retry the same key</button>
+                                    <button type="button" class="brs-ct__b" data-ct="bad">Payment callback, broken payload</button>
+                                    <button type="button" class="brs-ct__b" data-ct="replay">Replay failed events</button>
+                                </div>
+                                <div class="brs-ct__who" role="radiogroup" aria-label="Signed in as" data-ct-role="">
+                                    <button type="button" role="radio" aria-checked="true" class="brs-ct__rb is-on" data-role="waiter">Waiter</button>
+                                    <button type="button" role="radio" aria-checked="false" class="brs-ct__rb" data-role="manager">Manager</button>
+                                </div>
+                                <ol class="brs-ct__out" data-ct-out="" aria-live="polite" aria-label="Queue"></ol>
+                            </div>
+                            <div class="brs-ct__cases">
+                                <p class="brs-ct__cap">Exception cases · open first</p>
+                                <ul class="brs-ct__list" data-ct-cases="" aria-label="Exception cases"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="malaysia-compliance" class="brs-my" data-brs-my="" aria-labelledby="brs-my-h">
+                    <div class="brs-wrap">
+                        <div class="brs-head" data-reveal="">
+                            <div><p class="brs-eyebrow">Malaysia pack</p><h2 id="brs-my-h" class="brs-h2">Halal, PDPA and MyInvois, <em>on one cockpit</em></h2></div>
+                            <p class="brs-head__lead">Set the outlet's facts and refresh the Compliance Cockpit. Each check becomes an indicator, OK, Watch or Red, with the action it needs. Under a Block policy an expired Halal certificate takes the dishes that use its ingredients off sale for review.</p>
+                        </div>
+                        <div class="brs-my__deck" data-reveal="">
+                            <div class="brs-my__facts">
+                                <label class="brs-tg"><input type="checkbox" checked="checked" data-my="sst"/><span class="brs-tg__s" aria-hidden="true"></span><span>SST registered</span></label>
+                                <label class="brs-field__l" for="brs-my-lic">Premise licence expiry</label>
+                                <select id="brs-my-lic" class="brs-select" data-my="licence"><option value="">Not set</option><option value="2027-06-30">30 Jun 2027</option><option value="2026-10-31">31 Oct 2026 (passed)</option></select>
+                                <span class="brs-field__l" id="brs-my-pol-l">Halal certificate policy</span>
+                                <div class="brs-seg" role="radiogroup" aria-labelledby="brs-my-pol-l" data-my-policy="">
+                                    <button type="button" role="radio" aria-checked="true" class="brs-seg__b is-on" data-policy="warn">Warn</button>
+                                    <button type="button" role="radio" aria-checked="false" class="brs-seg__b" data-policy="block">Block</button>
+                                </div>
+                                <div class="brs-my__cert"><b>JAKIM-DEMO-003</b><span>Issuer JAKIM · expired 10 days ago · covers Mozzarella in this example</span><button type="button" class="brs-btn brs-btn--soft brs-btn--sm" data-my-apply="">Apply policy</button></div>
+                                <label class="brs-field__l" for="brs-my-inv">Latest MyInvois document</label>
+                                <select id="brs-my-inv" class="brs-select" data-my="myinvois"><option value="valid">Valid</option><option value="in_progress" selected="selected">In progress</option><option value="rejected">Rejected</option></select>
+                                <label class="brs-tg"><input type="checkbox" checked="checked" data-my="duitnow"/><span class="brs-tg__s" aria-hidden="true"></span><span>DN/DEMO/003 (RM 18.00) marked Exception</span></label>
+                                <label class="brs-tg"><input type="checkbox" data-my="pdpa"/><span class="brs-tg__s" aria-hidden="true"></span><span>Some guest consents are older than 365 days</span></label>
+                                <button type="button" class="brs-btn brs-btn--primary brs-btn--sm" data-my-refresh=""><i class="fa fa-refresh" aria-hidden="true"></i> Refresh cockpit</button>
+                            </div>
+                            <div class="brs-my__board">
+                                <p class="brs-my__sum" data-my-sum="" aria-live="polite"></p>
+                                <ul class="brs-my__ind" data-my-ind="" aria-label="Compliance indicators"></ul>
+                                <div class="brs-my__dishes" data-my-dishes="" aria-live="polite"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="owner-dashboard" class="brs-dash" data-brs-dash="" aria-labelledby="brs-dash-h">
+                    <div class="brs-wrap">
+                        <div class="brs-head" data-reveal="">
+                            <div><p class="brs-eyebrow">The owner's view</p><h2 id="brs-dash-h" class="brs-h2">Tonight and the year, <em>on one dashboard</em></h2></div>
+                            <p class="brs-head__lead">The administrator's dashboard: eleven cards over paid and invoiced orders, filtered by period, floor and order source. Sales growth always compares with the period of the same length just before.</p>
+                        </div>
+                        <div class="brs-dash__panel" data-dash="">
+                            <div class="brs-dash__top">
+                                <div class="brs-dash__presets" role="radiogroup" aria-label="Period" data-dash-presets="">
+                                    <button type="button" role="radio" aria-checked="false" class="brs-dash__p" data-preset="today">Today</button>
+                                    <button type="button" role="radio" aria-checked="false" class="brs-dash__p" data-preset="week">This week</button>
+                                    <button type="button" role="radio" aria-checked="false" class="brs-dash__p" data-preset="month">This month</button>
+                                    <button type="button" role="radio" aria-checked="false" class="brs-dash__p" data-preset="quarter">This quarter</button>
+                                    <button type="button" role="radio" aria-checked="true" class="brs-dash__p is-on" data-preset="year">This year</button>
+                                </div>
+                                <p class="brs-dash__range" data-dash-range="" aria-live="polite"></p>
+                            </div>
+                            <div class="brs-dash__kpis" data-dash-kpis=""></div>
+                            <div class="brs-dash__row">
+                                <div class="brs-dash__chart"><p class="brs-dash__t" data-dash-ct="">Sales trend</p><div class="brs-dash__bars" data-dash-bars="" aria-hidden="true"></div></div>
+                                <div class="brs-dash__top5"><p class="brs-dash__t">Top products by quantity</p><ol class="brs-dash__list" data-dash-top=""></ol></div>
+                            </div>
+                            <p class="brs-note brs-note--dark">Sample figures. The period, the prior period and the daily or monthly buckets follow the dashboard's own rules.</p>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="modules" class="brs-modx" aria-labelledby="brs-mods-h">
+                    <div class="brs-wrap">
+                        <div class="brs-modx__head" data-reveal="">
+                            <p class="brs-eyebrow brs-eyebrow--light">What is inside</p>
+                            <h2 id="brs-mods-h" class="brs-h2 brs-h2--light">Two addons, <em>every part of service</em></h2>
+                            <p class="brs-modx__lead">Restaurant Management for the whole operation, and Restaurant Malaysia for local compliance, both on Odoo 19 Community.</p>
+                        </div>
+                        <div class="bsx-ring" data-bsx-ring="" tabindex="0" aria-roledescription="carousel" aria-label="Modules, use the arrow keys to turn">
+                            <div class="bsx-ring__stage">
+                                <div class="bsx-ring__wheel">
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">01</span><h3>Floors and tables</h3><p>Floors, tables with seats and shape, five live statuses, a waiter per table and a mandatory cleaning gate.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">02</span><h3>Reservations</h3><p>Best-fit table suggestion, no double booking, a 30-minute hold, deposits as sales orders, confirmation and reminder emails, website booking.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">03</span><h3>Restaurant POS and orders</h3><p>Waiter POS by floor and table, one live order per table, parcel orders with stand numbers, Request Bill and cash payment.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">04</span><h3>Kitchen display</h3><p>Tickets by stage with Bump and Priority, a chime for new tickets, critical allergen lines that must be acknowledged.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">05</span><h3>Kiosk and QR menu</h3><p>Self-service kiosk for dine-in or takeaway with loyalty lookup by phone and tips, and a website menu per table.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">06</span><h3>Daily menu</h3><p>Dated menus with hours, overnight windows and Breakfast, Lunch and Dinner tags, with POS availability synced every minute.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">07</span><h3>Recipes and inventory</h3><p>Recipes with food cost, Food Store and Kitchen locations, Issue to Kitchen, purchases into the Food Store, stock drawn on payment.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">08</span><h3>Waste and margin</h3><p>Waste and spoilage booked as stock scrap, variance alerts in money and recommendations approved by a manager.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">09</span><h3>Tips</h3><p>Roles, pooling models with tip-out percentages, shifts split by hours, a ledger with running balances and payout runs.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">10</span><h3>Loyalty and happy hours</h3><p>Points per amount spent with tiers, and happy-hour discounts by weekday, hours, product or category.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">11</span><h3>Staff and service tasks</h3><p>Restaurant roles and logins, rosters without overlaps, check-in and labour cost, cleaning tasks with a target time.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">12</span><h3>Control tower</h3><p>Exception cases, idempotent sync events with manager-only replay, food safety incidents with recall search, food reviews.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">13</span><h3>Website and portal</h3><p>Restaurant website with menu, gallery and reservation form; guests see their reservations, orders and reviews.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">14</span><h3>Owner dashboard</h3><p>Sales growth, table occupancy, table turn, kitchen ticket time, kiosk share, tips paid and low-stock ingredients.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">15</span><h3>Malaysia pack</h3><p>Halal certificates with a warn or block policy, a Compliance Cockpit, PDPA consent and DuitNow settlement exceptions.</p></article>
+                                </div>
+                                <i class="bsx-ring__floor" aria-hidden="true"></i>
+                            </div>
+                            <div class="bsx-ring__ctl">
+                                <button type="button" class="bsx-ring__btn" data-ring-prev="" aria-label="Previous module"><i class="fa fa-arrow-left" aria-hidden="true"></i></button>
+                                <span class="bsx-ring__idx" data-ring-idx=""><b>01</b> / 15</span>
+                                <button type="button" class="bsx-ring__btn" data-ring-next="" aria-label="Next module"><i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+                            </div>
+                            <div class="bsx-ring__dots" aria-hidden="true"></div>
+                            <p class="visually-hidden" data-ring-live="" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="faq" class="brs-faq" data-brs-faq="" aria-labelledby="brs-faq-h">
+                    <div class="brs-wrap">
+                        <div class="brs-head" data-reveal="">
+                            <div><p class="brs-eyebrow">What restaurant owners ask first</p><h2 id="brs-faq-h" class="brs-h2">Frequently asked <em>questions</em></h2></div>
+                            <p class="brs-head__lead">Order from the menu. The answer is served under the cloche.</p>
+                        </div>
+                        <div class="brs-faq__table">
+                            <div class="brs-faq__menu">
+                                <p class="brs-faq__mh"><span>Menu</span><small>seven questions, served one at a time</small></p>
+                                <ol class="brs-faq__list" role="tablist" aria-label="Questions">
+                                    <li><button type="button" role="tab" id="brs-faq-q1" aria-controls="brs-faq-a1" aria-selected="true" tabindex="0" class="brs-faq__q is-on" data-f="0"><em>01</em><b>Does it need Odoo Enterprise?</b><span>Platform</span></button></li>
+                                    <li><button type="button" role="tab" id="brs-faq-q2" aria-controls="brs-faq-a2" aria-selected="false" tabindex="-1" class="brs-faq__q" data-f="1"><em>02</em><b>How does it stop a table being double-booked?</b><span>Bookings</span></button></li>
+                                    <li><button type="button" role="tab" id="brs-faq-q3" aria-controls="brs-faq-a3" aria-selected="false" tabindex="-1" class="brs-faq__q" data-f="2"><em>03</em><b>Can a table be reseated before it is cleaned?</b><span>Tables</span></button></li>
+                                    <li><button type="button" role="tab" id="brs-faq-q4" aria-controls="brs-faq-a4" aria-selected="false" tabindex="-1" class="brs-faq__q" data-f="3"><em>04</em><b>How does the kitchen handle allergies?</b><span>Kitchen</span></button></li>
+                                    <li><button type="button" role="tab" id="brs-faq-q5" aria-controls="brs-faq-a5" aria-selected="false" tabindex="-1" class="brs-faq__q" data-f="4"><em>05</em><b>Does selling a dish update the stock?</b><span>Stock</span></button></li>
+                                    <li><button type="button" role="tab" id="brs-faq-q6" aria-controls="brs-faq-a6" aria-selected="false" tabindex="-1" class="brs-faq__q" data-f="5"><em>06</em><b>How are tips shared between staff?</b><span>Tips</span></button></li>
+                                    <li><button type="button" role="tab" id="brs-faq-q7" aria-controls="brs-faq-a7" aria-selected="false" tabindex="-1" class="brs-faq__q" data-f="6"><em>07</em><b>What does the Malaysia pack add?</b><span>Malaysia</span></button></li>
+                                </ol>
+                            </div>
+                            <div class="brs-faq__plate">
+                                <div class="brs-faq__dish">
+                                    <div class="brs-faq__panel is-on" role="tabpanel" id="brs-faq-a1" aria-labelledby="brs-faq-q1"><h3>Does it need Odoo Enterprise?</h3><p>No. It runs on plain Odoo 19 Community, with no Enterprise app. Floors, tables and the kitchen display are built into the module itself, and it uses Community's Point of Sale, Sales, Inventory, Purchase, Accounting, HR, Project and Website.</p></div>
+                                    <div class="brs-faq__panel" role="tabpanel" id="brs-faq-a2" aria-labelledby="brs-faq-q2"><h3>How does it stop a table being double-booked?</h3><p>With a booking window. A confirmed or seated reservation blocks its table for 1.5 hours by default. BizNav suggests the smallest free table that seats the party, refuses an overlapping booking, and holds the table as Reserved 30 minutes before the guests arrive.</p></div>
+                                    <div class="brs-faq__panel" role="tabpanel" id="brs-faq-a3" aria-labelledby="brs-faq-q3"><h3>Can a table be reseated before it is cleaned?</h3><p>No. Payment sends the table to Cleaning and creates a Clean Table task for a host, with an 8-minute target. Until the task is done the table cannot be seated or ordered on, unless a manager records an override, which is logged as an exception.</p></div>
+                                    <div class="brs-faq__panel" role="tabpanel" id="brs-faq-a4" aria-labelledby="brs-faq-q4"><h3>How does the kitchen handle allergies?</h3><p>With a mandatory acknowledgement. The waiter adds the guest's allergen note to the dish, and that line arrives on the kitchen display as critical, and the ticket cannot be marked Ready or Served until a cook acknowledges it. The name and time of the acknowledgement are kept.</p></div>
+                                    <div class="brs-faq__panel" role="tabpanel" id="brs-faq-a5" aria-labelledby="brs-faq-q5"><h3>Does selling a dish update the stock?</h3><p>Yes. When an order is paid, each dish's recipe draws its ingredients from the Kitchen location. Purchases land in the Food Store and are issued to the Kitchen; when an ingredient runs out there, the dish is marked not available on the daily menu.</p></div>
+                                    <div class="brs-faq__panel" role="tabpanel" id="brs-faq-a6" aria-labelledby="brs-faq-q6"><h3>How are tips shared between staff?</h3><p>By a pooling model: each role gets its tip-out percentage of the shift's tips, for example 60% servers, 20% bartenders, 10% bussers and 10% hosts, split by hours worked. Posting writes a ledger with running balances, paid out in payout runs.</p></div>
+                                    <div class="brs-faq__panel" role="tabpanel" id="brs-faq-a7" aria-labelledby="brs-faq-q7"><h3>What does the Malaysia pack add?</h3><p>Four things. Halal certificates with expiry and a warn or block policy, PDPA consent on the booking form, DuitNow settlement exceptions, and a Compliance Cockpit that flags SST registration, the premise licence, Halal, PDPA, MyInvois documents from Odoo's Malaysian e-invoicing and open exceptions.</p></div>
+                                </div>
+                                <div class="brs-faq__cloche" data-f-cloche="" aria-hidden="true"><i class="brs-faq__knob"></i><span data-f-no="">No. 01</span></div>
+                                <i class="brs-faq__steam" aria-hidden="true"><b></b><b></b><b></b></i>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+        <section class="bsx-more" aria-labelledby="bsx-more-h">
+            <div class="bsx-wrap">
+                <div class="bsx-more__head">
+                    <p class="bsx-eyebrow">More from BizNav</p>
+                    <h2 id="bsx-more-h" class="bsx-h2">Other industries we run <em>on Odoo</em></h2>
+                    <p class="bsx-more__lead">Each one is built the same way: one system for the whole business, made for how that industry really works.</p>
+                </div>
+                <ul class="bsx-more__grid">
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-school.html">
+                                <i aria-hidden="true" class="fa fa-graduation-cap bsx-more__ic"></i>
+                                <b>School Management</b>
+                                <span>Admissions, fees, exams and hostels</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-hotel.html">
+                                <i aria-hidden="true" class="fa fa-bed bsx-more__ic"></i>
+                                <b>Hotel Management</b>
+                                <span>Reservations, front desk and guest folios</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-salon.html">
+                                <i aria-hidden="true" class="fa fa-scissors bsx-more__ic"></i>
+                                <b>Salon Management</b>
+                                <span>Bookings, stylists and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-attendance.html">
+                                <i aria-hidden="true" class="fa fa-id-badge bsx-more__ic"></i>
+                                <b>Smart Attendance</b>
+                                <span>Face scan and NFC check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-gym.html">
+                                <i aria-hidden="true" class="fa fa-heartbeat bsx-more__ic"></i>
+                                <b>Gym Management</b>
+                                <span>Members, classes and QR check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-storeops.html">
+                                <i aria-hidden="true" class="fa fa-shopping-basket bsx-more__ic"></i>
+                                <b>StoreOps</b>
+                                <span>Petrol stations and convenience stores</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carwash.html">
+                                <i aria-hidden="true" class="fa fa-car bsx-more__ic"></i>
+                                <b>Car Wash Management</b>
+                                <span>Bays, live queue, QC and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-travel.html">
+                                <i aria-hidden="true" class="fa fa-plane bsx-more__ic"></i>
+                                <b>Tour and Travel</b>
+                                <span>Departures, suppliers and agencies</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-construction.html">
+                                <i aria-hidden="true" class="fa fa-building bsx-more__ic"></i>
+                                <b>Construction Management</b>
+                                <span>BOQ, tenders, site progress and progress claims</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-lawfirm.html">
+                                <i aria-hidden="true" class="fa fa-balance-scale bsx-more__ic"></i>
+                                <b>Law Firm Management</b>
+                                <span>Matters, hearings, billing and a client portal</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carloan.html">
+                                <i aria-hidden="true" class="fa fa-credit-card bsx-more__ic"></i>
+                                <b>Car Loan Management</b>
+                                <span>Applications, credit checks, approval and instalments</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                </ul>
+            </div>
+        </section>
+
+                
+                <section id="contact" class="brs-cta">
+                    <div class="brs-wrap">
+                        <h2>See it running with your own floor</h2>
+                        <p>We set it up with your floors, tables, menu and recipes, and walk your hosts, waiters and kitchen through a real evening of service.</p>
+                        <div class="brs-cta__row">
+                            <a class="brs-btn brs-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                            <a class="brs-btn brs-btn--ghost" href="#kitchen-display">Try the kitchen display</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </div>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-white.svg" alt="BizNav"><p style="font-size:14px;max-width:280px">Business &amp; digital navigation. We help organisations find direction in digital chaos — business logic leads, technology follows.</p></div>
 <div><h6>Services</h6><a href="erp.html">ERP — Odoo</a><a href="osapp.html">OsApp</a><a href="apps.html">Industry apps</a><a href="services.html">AI &amp; Automation</a></div>
@@ -410,4 +1054,4 @@ if(sw){const msgs={sl:'Slovenska različica bo pripravljena v polni izvedbi — 
 document.querySelectorAll('.sched').forEach(s=>{const rows=s.querySelectorAll('.row');let i=0;
  setInterval(()=>{if(i<rows.length){rows[i++].classList.add('ok')}else{rows.forEach(r=>r.classList.remove('ok'));i=0}},1400)});
 });
-</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script></body></html>
+</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script><script src="assets/gren/js/gren_runtime.js"></script><script src="assets/gren/js/bsi_page_cursors.js"></script><script src="assets/gren/js/bsx_premium.js"></script><script src="assets/gren/js/bsi_restaurant_web_page.js"></script><script>GrenRuntime.mount()</script></body></html>

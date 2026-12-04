@@ -1,9 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Car Wash — BizNav industry app</title><meta name="description" content="Car Wash on Odoo, delivered the BizNav way: analysis first, then a phased implementation.">
+<title>Car Wash Management — BizNav industry app</title><meta name="description" content="Car wash software on Odoo: online booking with bay slots, a live queue, inspections with photos, job cards with QC, memberships and SST invoicing.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
 :root{--bg:#0A101B;--bg2:#0D1420;--navy:#141E2D;--card:#111a28;--ink:#EAF0F7;--mut:#9AA8BA;--line:rgba(255,255,255,.09);
 --teal:#00C2BE;--sky:#7FB2D6;--coral:#FF6F67;--amber:#F5B04C;--green:#3FC97C;--violet:#A585D1;--slate:#6F93AF;
@@ -302,67 +303,766 @@ nav .links .mega .allrow a{display:inline-flex;font-weight:700;color:#54768E}
 .appgrid .ico{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(84,118,142,.1);color:#54768E;border-radius:9px;margin-bottom:14px}
 .devrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .devrow span{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#575757}
-</style></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
-<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
-<style>/* APPDETAIL v1 */
-.factrow .card{padding:22px 22px}
-.factrow h3{margin:0 0 6px;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:#54768E}
-.factrow p{margin:0;font-size:15px}
-.fgrid .card h3{margin:0 0 8px;font-size:17px}
-.fgrid .card p{margin:0 0 10px;font-size:14.5px}
-.wfsteps{max-width:660px;margin:0 auto;display:grid;gap:0;text-align:left}
-.wfstep{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.wfstep:last-child{border-bottom:none}
-.wfn{flex:0 0 32px;height:32px;border-radius:50%;background:#141E2D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.wfstep h4{margin:2px 0 4px;font-size:16px}
-.wfstep p{margin:0;color:var(--mut);font-size:14.5px}
-.qa{max-width:720px;margin:0 auto;text-align:left}
-.qa .qaq{border-top:1px solid var(--line);padding:18px 0}
-.qa .qaq:first-child{border-top:none}
-.qa h4{margin:0 0 6px;font-size:16.5px}
-.qa p{margin:0;color:var(--mut);font-size:14.5px}
-.otherapps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.otherapps a{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#141E2D}
-.otherapps a:hover{border-color:#54768E;color:#54768E}
+
+/* GREN v10 — neutralise the BizNav shell's element rules inside the app content
+   (equal specificity, later in the cascade; every page rule carries a class so still wins) */
+.gren{padding-top:70px;background:#fff;color:#141E2D;font-family:'Work Sans',system-ui,sans-serif;line-height:1.5;font-size:16px}
+:where(.gren) section{padding:0;position:revert}
+:where(.gren) h1,:where(.gren) h2,:where(.gren) h3,:where(.gren) h4,:where(.gren) h5,:where(.gren) h6{margin:0 0 .5rem;font-weight:500;line-height:1.2;letter-spacing:normal;color:inherit}
+:where(.gren) p{margin:0 0 1rem;color:inherit}
+:where(.gren) ul,:where(.gren) ol{padding-left:2rem;margin:0 0 1rem}
+:where(.gren) dl{margin:0 0 1rem}:where(.gren) dd{margin:0 0 .5rem}
+:where(.gren) img,:where(.gren) svg{display:revert;vertical-align:middle}
+:where(.gren) img{max-width:100%}
+:where(.gren) a{color:#54768E;text-decoration:none}
+:where(.gren) label{display:inline-block;font-size:inherit;font-weight:inherit;color:inherit;margin:0}
+:where(.gren) summary{display:list-item;padding:0;font-size:inherit;font-weight:inherit;justify-content:normal}
+:where(.gren) summary::after{content:none}
+:where(.gren) details p{padding:0;font-size:inherit}
+:where(.gren) input,:where(.gren) select,:where(.gren) textarea,:where(.gren) button{font:inherit;margin:0}
+:where(.gren) button{cursor:pointer}
+:where(.gren) .btn{display:inline-block;padding:.5rem 1rem;border-radius:9px;font-weight:600;line-height:1.5;text-align:center;border:1px solid transparent;cursor:pointer;gap:normal;box-shadow:none}
+:where(.gren) .btn-lg{padding:.75rem 1.5rem;font-size:1.1rem}
+.gren .container{width:100%;max-width:1320px;margin:0 auto;padding:0 12px}
+.gren .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 </style>
-<section class="hero" style="min-height:58vh"><div class="wrap"><div>
-<div class="chip sky" data-rv>Industry app · Car Wash</div>
-<h1 class="h1" data-rv>Bays moving,<br><span class='gx'>queue visible, cash counted.</span></h1>
-<p class="lead" data-rv style="font-size:18px;margin:24px 0 32px;max-width:580px">Service lanes, wash packages, the live queue, quality checks and daily cash-up — one screen runs the yard.</p>
-<div class="btns" data-rv><a class="btn primary" href="contact.html">Book a free consultation</a><a class="btn ghost" href="apps.html">All apps</a></div>
-</div></div></section>
+<link rel="stylesheet" href="assets/gren/css/carwash.css"></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
+<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html" class="on">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
+<div class="gren">
+                    
+            <div id="wrap" class="bcw" data-bsx-premium="">
 
-<section><div class="wrap"><div class="grid g3 factrow appgrid"><div class="card" data-rv><h3>Access</h3><p>A tablet at the lane, browser in the office.</p></div><div class="card" data-rv><h3>Used by</h3><p>Lane supervisors, washers and the owner.</p></div><div class="card" data-rv><h3>Accounting</h3><p>Every job closes as a paid invoice; the day reconciles itself.</p></div></div></div></section>
+                
+                <section id="carwash-hero" class="bcw-stage" data-bcw-hero="" data-wash3d-url="assets/gren/lib/bsi_carwash3d/carwash3d.js" aria-labelledby="bcw-h1">
+                    <div class="bcw-stage__sticky">
+                        <p class="visually-hidden">Animation: a model of the Bangsar branch with four bays. A Sedan is booked online for 13:00 on Bay 2 and joins the live queue as token TCK00421. At check-in its keys are tagged and a scratch and a chip are photographed. It rides through the tunnel past rinse, foam, brushes and the dryer while the job card ticks and the recipe draws shampoo, wax and tyre gel from stock. QC checks it against the pre-wash photos, the crew payouts post, and the customer gets the ready-for-pickup email with 848 ringgit due.</p>
+                        <div class="bcw-stage__poster" aria-hidden="true"></div>
+                        <div class="bcw-stage__canvas" data-bcw-canvas="" aria-hidden="true"></div>
+                        <div class="bcw-stage__scrim" aria-hidden="true"></div>
+                        <div class="bcw-chips" aria-hidden="true">
+                            <div class="bcw-chip" data-chip="board"><span class="bcw-chip__pill"><b>On the live queue</b><span>TCK00421 · Bay 2 · <em data-chip-v="state">Confirmed 13:00</em></span></span><i class="bcw-chip__stem"></i><i class="bcw-chip__dot"></i></div>
+                            <div class="bcw-chip" data-chip="inspect"><span class="bcw-chip__pill"><b>Pre-wash inspection</b><span>Scratch on rear door · photo saved</span></span><i class="bcw-chip__stem"></i><i class="bcw-chip__dot"></i></div>
+                            <div class="bcw-chip" data-chip="wash"><span class="bcw-chip__pill"><b>Job card, in progress</b><span><em data-chip-v="tasks">3</em> of 7 tasks · <em data-chip-v="timer">06:20</em></span></span><i class="bcw-chip__stem"></i><i class="bcw-chip__dot"></i></div>
+                            <div class="bcw-chip" data-chip="qc"><span class="bcw-chip__pill"><b>QC passed</b><span>No new damage · crew payouts unlocked</span></span><i class="bcw-chip__stem"></i><i class="bcw-chip__dot"></i></div>
+                            <div class="bcw-chip" data-chip="ready"><span class="bcw-chip__pill"><b>Ready for pickup</b><span>Email sent · RM848 due</span></span><i class="bcw-chip__stem"></i><i class="bcw-chip__dot"></i></div>
+                        </div>
+                        <div class="bcw-stage__layer">
+                            <div class="bcw-wrap">
+                                <div class="bcw-stage__intro">
+                                    <ul class="bcw-tags" aria-label="Built for">
+                                        <li class="is-main"><span class="bcw-drop" aria-hidden="true"></span><span>Car wash management</span></li>
+                                        <li>Bookings</li><li>Bays</li><li>QC</li>
+                                    </ul>
+                                    <h1 id="bcw-h1">Every car, from <span class="bsx-script">booking to shine</span></h1>
+                                    <p class="bcw-lead">BizNav Car Wash runs your bays end to end: online booking with real-time slots, a live queue, inspections with photos, job cards with QC, consumable stock, memberships and SST invoicing, in one Odoo system.</p>
+                                    <div class="bcw-stage__ctas">
+                                        <a class="bcw-btn bcw-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                                        <a class="bcw-btn bcw-btn--ghost" href="#build-a-wash">Build a wash <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                                    </div>
+                                    <ul class="bcw-stage__stats" aria-label="At a glance">
+                                        <li><strong>6</strong><span>roles, from front desk to owner</span></li>
+                                        <li><strong>12</strong><span>customer emails, each switchable</span></li>
+                                        <li><strong>1</strong><span>queue per branch, live</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bcw-stage__layer bcw-stage__layer--caps">
+                            <div class="bcw-wrap">
+                                <h2 class="visually-hidden">A car through the wash</h2>
+                                <div class="bcw-caps">
+                                    <article class="bcw-cap"><div class="bcw-cap__meta"><span>Booking</span><span>01 / 05</span></div><h3>Booked online, straight onto the live queue</h3><p>Premium Wash and Tire and Rim Detailing need 63 minutes, so the booking holds three half-hour slots on a bay that is free throughout. Token TCK00421 lands on the branch board.</p></article>
+                                    <article class="bcw-cap"><div class="bcw-cap__meta"><span>Check-in</span><span>02 / 05</span></div><h3>Inspected before a drop of water</h3><p>Check-in tags the keys with the token and notes valuables, fuel and odometer. The pre-wash inspection photographs every scratch and chip, so damage found later can't be disputed.</p></article>
+                                    <article class="bcw-cap"><div class="bcw-cap__meta"><span>Wash</span><span>03 / 05</span></div><h3>The crew follows the job card</h3><p>Start begins time tracking. Tasks tick off past rinse, foam, brushes and the dryer, and the service recipes draw Car Shampoo, Wax Polish and Tire Shine Gel from stock.</p></article>
+                                    <article class="bcw-cap"><div class="bcw-cap__meta"><span>QC</span><span>04 / 05</span></div><h3>Nothing leaves without QC</h3><p>An inspector who wasn't on the crew checks the car against the pre-wash photos. A pass unlocks Ready for pickup and the crew payouts; a fail sends it back with every task unticked.</p></article>
+                                    <article class="bcw-cap"><div class="bcw-cap__meta"><span>Pickup</span><span>05 / 05</span></div><h3>Ready, paid and rated</h3><p>The customer gets the ready-for-pickup email with the amount due, then a rating request. Completing the booking frees the bay and creates the sales order.</p></article>
+                                </div>
+                            </div>
+                        </div>
+                        <ol class="bcw-crumbs" aria-label="Wash stages">
+                            <li>Booking</li>
+                            <li>Check-in</li>
+                            <li>Wash</li>
+                            <li>QC</li>
+                            <li>Pickup</li>
+                        </ol>
+                        <div class="bcw-ticker" aria-hidden="true">
+                            <div class="bcw-ticker__live"><i></i><span>Live</span><small>this branch</small></div>
+                            <strong data-tick-n="">38</strong>
+                            <span class="bcw-ticker__txt">cars washed today across 4 bays, each one checked in, washed and passed by QC</span>
+                            <a class="bcw-ticker__cta" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                        <div class="bcw-stage__hint" aria-hidden="true"><span class="bcw-mouse"><span></span></span>Scroll to follow the car</div>
+                    </div>
+                </section>
+                
+                <section id="what-is-biznav-car-wash" class="bsx-ans" aria-labelledby="bcw-what-h">
+                    <div class="bsx-wrap bsx-ans__grid">
+                        <div class="bsx-ans__copy" data-reveal="">
+                            <p class="bsx-ans__tag"><b><i class="fa fa-check" aria-hidden="true"></i></b>Software for car wash businesses</p>
+                            <p class="bsx-eyebrow">The whole wash, on one system</p>
+                            <h2 id="bcw-what-h" class="bsx-h2">What is BizNav <em>Car Wash</em>?</h2>
+                            <p class="bsx-ans__lead">BizNav Car Wash is car wash management software built on Odoo 19 by BizNav. It takes a car from the booking to the bay, through check-in, the wash and quality control, and back to the customer, with stock, memberships, staff and invoicing behind it.</p>
+                            <p>It works for one bay or many branches. The front desk runs the queue, the crew works their job cards, QC signs cars off, and the owner sees every branch at once.</p>
+                            <a class="bsx-ans__link" href="#faq">The questions owners ask first <i class="fa fa-arrow-down" aria-hidden="true"></i></a>
+                        </div>
+                        <dl class="bsx-bento">
+                            <div class="bsx-tile bsx-tile--hero" data-spot="" data-reveal=""><i class="fa fa-cubes" aria-hidden="true"></i><dt>Runs on</dt><dd>Odoo 19 Community, as a backend app and a customer website</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-car" aria-hidden="true"></i><dt>Vehicles</dt><dd>Hatchbacks, sedans, SUVs, pickups, vans and two-wheelers</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-users" aria-hidden="true"></i><dt>Roles</dt><dd>Front desk, washer, QC inspector, manager, owner and customer</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-file-text-o" aria-hidden="true"></i><dt>Invoicing</dt><dd>Ringgit and Malaysian SST, through Odoo sales and accounting</dd></div>
+                            <div class="bsx-tile bsx-tile--wide" data-spot="" data-reveal=""><i class="fa fa-sitemap" aria-hidden="true"></i><dt>Scale</dt><dd>One bay, a branch, or a chain of branches</dd></div>
+                        </dl>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip" data-rv>Everyday features</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">What the team uses daily</h2>
-<p data-rv style="margin:0;color:var(--mut)">The registers and records the team touches every day — in one database instead of separate spreadsheets.</p></div>
-<div class="grid g3 fgrid"><div class="card" data-rv><h3>Vehicle intake</h3><p>Plate, package and notes captured in seconds; the car enters the queue.</p><p class="cap" style="margin:0">Used by: Lane supervisor</p></div><div class="card" data-rv><h3>Live queue</h3><p>Every bay and every waiting car on one board, in order, with timings.</p><p class="cap" style="margin:0">Used by: Everyone in the yard</p></div><div class="card" data-rv><h3>Wash packages</h3><p>Packages and add-ons priced once; upsells added at intake or mid-job.</p><p class="cap" style="margin:0">Used by: Owner</p></div><div class="card" data-rv><h3>Quality check</h3><p>A QC step before handover — checked, redone or noted, per job.</p><p class="cap" style="margin:0">Used by: Supervisors</p></div><div class="card" data-rv><h3>Memberships</h3><p>Unlimited or counted wash plans per plate, verified at intake.</p><p class="cap" style="margin:0">Used by: Front desk</p></div><div class="card" data-rv><h3>Daily cash-up</h3><p>Cash and digital payments reconciled against the day's closed jobs.</p><p class="cap" style="margin:0">Used by: Owner</p></div></div></div></section>
+                
+                <section id="build-a-wash" class="bcw-build" data-bcw-build="" aria-labelledby="bcw-build-h">
+                    <div class="bcw-wrap">
+                        <div class="bcw-head2" data-reveal="">
+                            <div><p class="bcw-eyebrow">Online booking</p><h2 id="bcw-build-h" class="bcw-h2">Build a wash, <em>pick a slot</em></h2></div>
+                            <p class="bcw-head2__lead">The booking your customers see. Choose a vehicle, add services and a membership: the price and the time are worked out, and only half-hour slots with a free bay are offered.</p>
+                        </div>
+                        <div class="bcw-build__grid">
+                            <div class="bcw-bpanel">
+                                <p class="bcw-step"><span>1</span>Vehicle</p>
+                                <div class="bcw-vehicles" role="radiogroup" aria-label="Vehicle type">
+                                    <button type="button" role="radio" aria-checked="false" class="bcw-veh" data-veh="hatch"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M6 30h52l-2-8-8-2-6-8H22l-8 8-6 2z" fill="currentColor" opacity=".9"></path><circle cx="18" cy="31" r="5" fill="#141E2D" stroke="currentColor" stroke-width="2"></circle><circle cx="46" cy="31" r="5" fill="#141E2D" stroke="currentColor" stroke-width="2"></circle></svg><span>Hatchback</span></button>
+                                    <button type="button" role="radio" aria-checked="true" class="bcw-veh is-on" data-veh="sedan"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M4 30h56l-2-7-9-2-7-8H22l-9 8-7 2z" fill="currentColor" opacity=".9"></path><circle cx="18" cy="31" r="5" fill="#141E2D" stroke="currentColor" stroke-width="2"></circle><circle cx="46" cy="31" r="5" fill="#141E2D" stroke="currentColor" stroke-width="2"></circle></svg><span>Sedan</span></button>
+                                    <button type="button" role="radio" aria-checked="false" class="bcw-veh" data-veh="suv"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M5 30h54v-9l-6-2-5-9H16l-6 9-5 2z" fill="currentColor" opacity=".9"></path><circle cx="18" cy="31" r="5" fill="#141E2D" stroke="currentColor" stroke-width="2"></circle><circle cx="46" cy="31" r="5" fill="#141E2D" stroke="currentColor" stroke-width="2"></circle></svg><span>SUV</span></button>
+                                    <button type="button" role="radio" aria-checked="false" class="bcw-veh" data-veh="truck"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M4 30h56v-8H38V12H20l-7 8-9 2z" fill="currentColor" opacity=".9"></path><circle cx="18" cy="31" r="5" fill="#141E2D" stroke="currentColor" stroke-width="2"></circle><circle cx="46" cy="31" r="5" fill="#141E2D" stroke="currentColor" stroke-width="2"></circle></svg><span>Truck/Pickup</span></button>
+                                    <button type="button" role="radio" aria-checked="false" class="bcw-veh" data-veh="van"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M4 30h56V12H18l-8 8-6 2z" fill="currentColor" opacity=".9"></path><circle cx="18" cy="31" r="5" fill="#141E2D" stroke="currentColor" stroke-width="2"></circle><circle cx="46" cy="31" r="5" fill="#141E2D" stroke="currentColor" stroke-width="2"></circle></svg><span>Van</span></button>
+                                    <button type="button" role="radio" aria-checked="false" class="bcw-veh" data-veh="bike"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M10 30a5 5 0 1 0 0-.1M54 30a5 5 0 1 0 0-.1M10 30l10-12h10l6 6h12l6 6M28 18l-3-5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Motorcycle</span></button>
+                                </div>
+                                <p class="bcw-step"><span>2</span>Services</p>
+                                <div class="bcw-services">
+                                    <label class="bcw-svc is-on"><input type="checkbox" data-svc="basic" data-price="299" data-mins="18" checked="checked"/><span class="bcw-svc__box" aria-hidden="true"></span><span class="bcw-svc__n">Basic Wash</span><span class="bcw-svc__m">18 min</span><b>RM299</b></label>
+                                    <label class="bcw-svc"><input type="checkbox" data-svc="premium" data-price="599" data-mins="45"/><span class="bcw-svc__box" aria-hidden="true"></span><span class="bcw-svc__n">Premium Wash</span><span class="bcw-svc__m">45 min</span><b>RM599</b></label>
+                                    <label class="bcw-svc"><input type="checkbox" data-svc="detail" data-price="999" data-mins="60"/><span class="bcw-svc__box" aria-hidden="true"></span><span class="bcw-svc__n">Interior Detailing</span><span class="bcw-svc__m">60 min</span><b>RM999</b></label>
+                                    <label class="bcw-svc is-on"><input type="checkbox" data-svc="wax" data-price="499" data-mins="24" checked="checked"/><span class="bcw-svc__box" aria-hidden="true"></span><span class="bcw-svc__n">Waxing</span><span class="bcw-svc__m">24 min</span><b>RM499</b></label>
+                                    <label class="bcw-svc"><input type="checkbox" data-svc="engine" data-price="399" data-mins="18"/><span class="bcw-svc__box" aria-hidden="true"></span><span class="bcw-svc__n">Engine Bay Cleaning</span><span class="bcw-svc__m">18 min</span><b>RM399</b></label>
+                                    <label class="bcw-svc"><input type="checkbox" data-svc="headlight" data-price="699" data-mins="30"/><span class="bcw-svc__box" aria-hidden="true"></span><span class="bcw-svc__n">Headlight Restoration</span><span class="bcw-svc__m">30 min</span><b>RM699</b></label>
+                                    <label class="bcw-svc"><input type="checkbox" data-svc="tyre" data-price="249" data-mins="18"/><span class="bcw-svc__box" aria-hidden="true"></span><span class="bcw-svc__n">Tire and Rim Detailing</span><span class="bcw-svc__m">18 min</span><b>RM249</b></label>
+                                </div>
+                                <p class="bcw-step"><span>3</span>Membership</p>
+                                <div class="bcw-plans" role="radiogroup" aria-label="Membership plan">
+                                    <button type="button" role="radio" aria-checked="true" class="bcw-plan is-on" data-plan="none" data-disc="0"><b>No plan</b><span>pay per wash</span></button>
+                                    <button type="button" role="radio" aria-checked="false" class="bcw-plan" data-plan="silver" data-disc="5"><b>Silver</b><span>5% off</span></button>
+                                    <button type="button" role="radio" aria-checked="false" class="bcw-plan" data-plan="gold" data-disc="10"><b>Gold</b><span>10% off</span></button>
+                                    <button type="button" role="radio" aria-checked="false" class="bcw-plan" data-plan="platinum" data-disc="15"><b>Platinum</b><span>15% off</span></button>
+                                </div>
+                            </div>
+                            <div class="bcw-ticket">
+                                <div class="bcw-ticket__top">
+                                    <p class="bcw-ticket__label">Your wash</p>
+                                    <div class="bcw-ticket__price"><span>RM</span><b data-b-total="">798</b></div>
+                                    <p class="bcw-ticket__sub"><span data-b-saving="">No membership saving</span> · plus SST</p>
+                                    <div class="bcw-ticket__dur"><i></i><span><b data-b-mins="">42</b> min · <b data-b-slots="">2</b> half-hour slots</span></div>
+                                </div>
+                                <div class="bcw-ticket__cut" aria-hidden="true"></div>
+                                <div class="bcw-ticket__slots">
+                                    <p class="bcw-ticket__label">Today, bays free per slot</p>
+                                    <div class="bcw-slots" data-b-grid=""></div>
+                                    <button type="button" class="bcw-btn bcw-btn--primary bcw-ticket__go" data-b-book="" disabled="disabled">Pick a slot</button>
+                                    <p class="bcw-ticket__ok" data-b-ok="" aria-live="polite"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="bcw-note">Demo prices and durations from the product's own sample services and membership plans.</p>
+                    </div>
+                </section>
+                
+                <section id="bay-planner" class="bcw-bp" data-bcw-bp="" aria-labelledby="bcw-bp-h">
+                    <div class="bcw-wrap">
+                        <div class="bcw-head2" data-reveal="">
+                            <div><p class="bcw-eyebrow">Bays and time slots</p><h2 id="bcw-bp-h" class="bcw-h2">The engine behind <em>every free slot</em></h2></div>
+                            <p class="bcw-head2__lead">Today's four bays from 07:00 to 21:00. Drag the new booking along the day: its length comes from its services, a clash with a confirmed car moves it to a free bay on its own, a bay under maintenance drops out, and a website request holds its bay until the desk answers it.</p>
+                        </div>
+                        <div class="bcw-bp__svc" role="group" aria-label="Services on the new booking">
+                            <label class="bcw-chk is-on"><input type="checkbox" checked="checked" data-bp-svc="18" data-n="Basic Wash"/>Basic Wash <small>18 min</small></label>
+                            <label class="bcw-chk is-on"><input type="checkbox" checked="checked" data-bp-svc="24" data-n="Waxing"/>Waxing <small>24 min</small></label>
+                            <label class="bcw-chk"><input type="checkbox" data-bp-svc="60" data-n="Interior Detailing"/>Interior Detailing <small>60 min</small></label>
+                            <label class="bcw-chk"><input type="checkbox" data-bp-svc="30" data-n="Headlight Restoration"/>Headlight Restoration <small>30 min</small></label>
+                            <label class="bcw-chk"><input type="checkbox" data-bp-svc="18" data-n="Engine Bay Cleaning"/>Engine Bay <small>18 min</small></label>
+                        </div>
+                        <div class="bcw-tl" data-bp-tl="">
+                            <div class="bcw-tl__hours" aria-hidden="true" data-bp-hours=""></div>
+                            <div class="bcw-tl__rows" data-bp-rows=""></div>
+                        </div>
+                        <div class="bcw-bp__bar">
+                            <div class="bcw-bp__nudge" role="group" aria-label="Move the new booking">
+                                <button type="button" data-bp-mv="-30" aria-label="Thirty minutes earlier"><i class="fa fa-chevron-left" aria-hidden="true"></i></button>
+                                <b data-bp-when="">13:00 to 13:42</b>
+                                <button type="button" data-bp-mv="30" aria-label="Thirty minutes later"><i class="fa fa-chevron-right" aria-hidden="true"></i></button>
+                            </div>
+                            <p class="bcw-bp__msg" data-bp-msg="" aria-live="polite">-</p>
+                            <button type="button" class="bcw-btn bcw-btn--primary bcw-btn--sm" data-bp-book="">Confirm booking</button>
+                        </div>
+                        <ul class="bcw-bp__key" aria-hidden="true"><li><i class="k-conf"></i>Confirmed, arrived or in service: blocks the bay</li><li><i class="k-held"></i>Website request: holds the bay</li><li><i class="k-draft"></i>Draft or cancelled: ignored</li><li><i class="k-new"></i>Your booking</li></ul>
+                    </div>
+                </section>
 
-<section><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip sky" data-rv>Connected, not separate</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">Where departments meet</h2>
-<p data-rv style="margin:0;color:var(--mut)">The capabilities that link operations to accounting and management, instead of leaving each as its own island.</p></div>
-<div class="grid g3 appgrid"><div class="card" data-rv><div class="ico">⇄</div><h3 style="margin:0 0 8px;font-size:17px">Per-plate history</h3><p style="margin:0;font-size:14.5px">Each vehicle's visits, packages and complaints in one record — regulars get recognised.</p></div><div class="card" data-rv><div class="ico">⇄</div><h3 style="margin:0 0 8px;font-size:17px">Throughput data</h3><p style="margin:0;font-size:14.5px">Time per bay and per package shows where the queue actually jams.</p></div><div class="card" data-rv><div class="ico">⇄</div><h3 style="margin:0 0 8px;font-size:17px">Membership verification</h3><p style="margin:0;font-size:14.5px">Plans verified by plate at intake, so free rides stop quietly happening.</p></div></div></div></section>
+                
+                <section id="live-queue" class="bcw-queue" data-bcw-queue="" aria-labelledby="bcw-queue-h">
+                    <div class="bcw-wrap">
+                        <div class="bcw-head2 bcw-head2--light" data-reveal="">
+                            <div><p class="bcw-eyebrow bcw-eyebrow--light">Front desk</p><h2 id="bcw-queue-h" class="bcw-h2 bcw-h2--light">The live queue, <em>moving</em></h2></div>
+                            <p class="bcw-head2__lead">Today's bookings as a board. Vehicle Arrived starts the waiting clock, Start Service takes a free bay, Ready waits for QC, and Complete frees the bay and creates the sales order.</p>
+                        </div>
+                        <div class="bcw-bays" data-q-bays="">
+                            <div class="bcw-bay" data-bay="1"><span>Bay 1</span><b>Free</b></div>
+                            <div class="bcw-bay" data-bay="2"><span>Bay 2</span><b>Free</b></div>
+                            <div class="bcw-bay" data-bay="3"><span>Bay 3</span><b>Free</b></div>
+                            <div class="bcw-bay" data-bay="4"><span>Bay 4</span><b>Free</b></div>
+                        </div>
+                        <div class="bcw-board" data-q-board="">
+                            <div class="bcw-col" data-col="0"><p>Confirmed <em data-q-count="0">0</em></p><div class="bcw-col__list"></div></div>
+                            <div class="bcw-col" data-col="1"><p>Arrived <em data-q-count="1">0</em></p><div class="bcw-col__list"></div></div>
+                            <div class="bcw-col" data-col="2"><p>In service <em data-q-count="2">0</em></p><div class="bcw-col__list"></div></div>
+                            <div class="bcw-col" data-col="3"><p>Quality check <em data-q-count="3">0</em></p><div class="bcw-col__list"></div></div>
+                            <div class="bcw-col" data-col="4"><p>Ready <em data-q-count="4">0</em></p><div class="bcw-col__list"></div></div>
+                            <div class="bcw-col" data-col="5"><p>Done <em data-q-count="5">0</em></p><div class="bcw-col__list"></div></div>
+                        </div>
+                        <div class="bcw-queue__bar"><span><i></i>Simulation of a morning at one branch</span><button type="button" class="bcw-btn bcw-btn--line bcw-btn--sm" data-q-toggle="">Pause</button></div>
+                    </div>
+                </section>
+                
+                <section id="check-in-gate" class="bcw-ck" data-bcw-ck="" aria-labelledby="bcw-ck-h">
+                    <div class="bcw-wrap">
+                        <div class="bcw-head2 bcw-head2--light" data-reveal="">
+                            <div><p class="bcw-eyebrow bcw-eyebrow--light">Check-in and inspection</p><h2 id="bcw-ck-h" class="bcw-h2 bcw-h2--light">No water <em>before the walk-around</em></h2></div>
+                            <p class="bcw-head2__lead">The suite's own checklists, picked for the vehicle type. Start Service stays locked until the mandatory check-in items are ticked and the pre-wash inspection is done; existing damage is logged with photos, and QC later confirms nothing new.</p>
+                        </div>
+                        <div class="bcw-ck__veh" role="radiogroup" aria-label="Vehicle type">
+                            <button type="button" role="radio" aria-checked="true" class="is-on" data-ck-veh="car"><i class="fa fa-car" aria-hidden="true"></i>Car</button>
+                            <button type="button" role="radio" aria-checked="false" data-ck-veh="bike"><i class="fa fa-motorcycle" aria-hidden="true"></i>Two-wheeler</button>
+                        </div>
+                        <div class="bcw-ck__grid">
+                            <div class="bcw-ck__car">
+                                <p class="bcw-ck__ct">Walk-around <small>tap a zone to log existing damage</small></p>
+                                <svg class="bcw-carmap" viewBox="0 0 220 380" data-ck-map="car" role="group" aria-label="Car zones">
+                                    <rect class="body" x="40" y="20" width="140" height="340" rx="58"></rect>
+                                    <path class="z" data-zone="front" d="M48 92 Q50 30 110 26 Q170 30 172 92 Z"><title>Front and lights</title></path>
+                                    <path class="z" data-zone="glass" d="M58 104 H162 L150 146 H70 Z M70 262 H150 L160 292 H60 Z"><title>Glass</title></path>
+                                    <rect class="z" data-zone="cabin" x="66" y="152" width="88" height="104" rx="12"><title>Cabin</title></rect>
+                                    <path class="z" data-zone="rear" d="M48 300 H172 Q170 352 110 354 Q50 352 48 300 Z"><title>Rear and underbody</title></path>
+                                    <g class="z" data-zone="wheels"><title>Rims and tyres</title><rect x="22" y="70" width="22" height="52" rx="8"></rect><rect x="176" y="70" width="22" height="52" rx="8"></rect><rect x="22" y="258" width="22" height="52" rx="8"></rect><rect x="176" y="258" width="22" height="52" rx="8"></rect></g>
+                                    <circle class="l" cx="70" cy="44" r="7"></circle><circle class="l" cx="150" cy="44" r="7"></circle>
+                                </svg>
+                                <svg class="bcw-carmap" viewBox="0 0 320 200" data-ck-map="bike" role="group" aria-label="Two-wheeler zones" hidden="hidden">
+                                    <g class="z" data-zone="wheels"><title>Tyres and wheels</title><circle cx="70" cy="140" r="40"></circle><circle cx="250" cy="140" r="40"></circle></g>
+                                    <path class="z" data-zone="body" d="M100 120 L140 74 L210 74 L232 120 Z"><title>Tank, fairing and panels</title></path>
+                                    <rect class="z" data-zone="seat" x="150" y="58" width="74" height="16" rx="7"><title>Seat</title></rect>
+                                    <path class="z" data-zone="front" d="M232 120 L262 54 L284 54 L276 72 L250 122 Z"><title>Headlight, indicators and mirrors</title></path>
+                                    <rect class="z" data-zone="elec" x="128" y="122" width="70" height="20" rx="6"><title>Ignition and electricals</title></rect>
+                                </svg>
+                                <ul class="bcw-ck__dmg" data-ck-dmg="" aria-live="polite"></ul>
+                            </div>
+                            <div class="bcw-ck__flow">
+                                <div class="bcw-ck__stage" data-ck-stage="checkin"><p><b>1</b>Vehicle check-in <small>front desk</small><em data-ck-n="checkin">0/0</em></p><ul data-ck-list="checkin"></ul></div>
+                                <div class="bcw-ck__stage" data-ck-stage="pre"><p><b>2</b>Pre-wash inspection <small>before any water</small><em data-ck-n="pre">0/0</em></p><ul data-ck-list="pre"></ul></div>
+                                <div class="bcw-ck__start"><button type="button" class="bcw-btn bcw-btn--primary bcw-btn--sm" data-ck-start="" disabled="disabled"><i class="fa fa-lock" aria-hidden="true"></i> Start Service</button><span data-ck-why="">Tick the mandatory check-in items first.</span></div>
+                                <div class="bcw-ck__stage is-locked" data-ck-stage="post"><p><b>3</b>Post-wash inspection <small>QC</small><em data-ck-n="post">0/0</em></p><ul data-ck-list="post"></ul></div>
+                            </div>
+                        </div>
+                        <p class="bcw-note bcw-note--light">Checklist items and mandatory flags are the suite's defaults. The zone diagram is an illustration: the suite records a damage flag, notes and photos on the inspection.</p>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>How it works</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Intake to handover</h2>
-<div class="wfsteps"><div class="wfstep" data-rv><div class="wfn">1</div><div><h4>Intake</h4><p>Plate and package captured; the car joins the queue.</p></div></div><div class="wfstep" data-rv><div class="wfn">2</div><div><h4>Bay</h4><p>The job moves to a bay; washers see the package and add-ons.</p></div></div><div class="wfstep" data-rv><div class="wfn">3</div><div><h4>QC</h4><p>A supervisor checks the job before handover.</p></div></div><div class="wfstep" data-rv><div class="wfn">4</div><div><h4>Payment</h4><p>The job closes with payment — cash, card or membership.</p></div></div><div class="wfstep" data-rv><div class="wfn">5</div><div><h4>Day close</h4><p>The day's jobs reconcile in one cash-up.</p></div></div></div></div></section>
+                
+                <section id="job-card-and-qc" class="bcw-job" data-bcw-job="" aria-labelledby="bcw-job-h">
+                    <div class="bcw-wrap">
+                        <div class="bcw-head2" data-reveal="">
+                            <div><p class="bcw-eyebrow">The crew and QC</p><h2 id="bcw-job-h" class="bcw-h2">Tick every task, <em>then QC decides</em></h2></div>
+                            <p class="bcw-head2__lead">Try it: the real standard wash checklist. Start the timer, tick the tasks, submit for QC. Fail it, and every task comes back unticked for rework, exactly as the system does.</p>
+                        </div>
+                        <div class="bcw-job__grid">
+                            <div class="bcw-card">
+                                <div class="bcw-card__head"><div><b>JC/2026/00421</b><span>Sedan · WMN 2140 · Bay 2 · Washer: Faizal</span></div><span class="bcw-state" data-j-state="">Draft</span></div>
+                                <div class="bcw-card__timer"><span>Time on job</span><b data-j-timer="">00:00</b><button type="button" class="bcw-btn bcw-btn--primary bcw-btn--sm" data-j-start="">Start</button></div>
+                                <ul class="bcw-tasks" data-j-tasks="">
+                                    <li><button type="button" class="bcw-task" data-task="0" disabled="disabled"><span class="bcw-task__box" aria-hidden="true"></span><span>Exterior rinse</span></button></li>
+                                    <li><button type="button" class="bcw-task" data-task="1" disabled="disabled"><span class="bcw-task__box" aria-hidden="true"></span><span>Soap and foam application</span></button></li>
+                                    <li><button type="button" class="bcw-task" data-task="2" disabled="disabled"><span class="bcw-task__box" aria-hidden="true"></span><span>Scrub and rinse</span></button></li>
+                                    <li><button type="button" class="bcw-task" data-task="3" disabled="disabled"><span class="bcw-task__box" aria-hidden="true"></span><span>Dry and wipe exterior</span></button></li>
+                                    <li><button type="button" class="bcw-task" data-task="4" disabled="disabled"><span class="bcw-task__box" aria-hidden="true"></span><span>Interior vacuum</span></button></li>
+                                    <li><button type="button" class="bcw-task" data-task="5" disabled="disabled"><span class="bcw-task__box" aria-hidden="true"></span><span>Dashboard and console wipe</span></button></li>
+                                    <li><button type="button" class="bcw-task" data-task="6" disabled="disabled"><span class="bcw-task__box" aria-hidden="true"></span><span>Tire shine</span></button></li>
+                                </ul>
+                                <div class="bcw-card__foot"><div class="bcw-fprog"><i data-j-prog=""></i></div><button type="button" class="bcw-btn bcw-btn--primary bcw-btn--sm" data-j-submit="" disabled="disabled">Submit for QC</button></div>
+                            </div>
+                            <div class="bcw-qc" data-j-qc="">
+                                <div class="bcw-qc__scan" aria-hidden="true"><svg viewBox="0 0 240 110"><path class="bcw-qc__car" d="M14 84h212l-8-24-34-10-26-28H80L50 50 22 58z"></path><circle cx="66" cy="86" r="14" class="bcw-qc__wheel"></circle><circle cx="176" cy="86" r="14" class="bcw-qc__wheel"></circle><rect class="bcw-qc__beam" x="0" y="8" width="6" height="96" rx="3"></rect></svg></div>
+                                <p class="bcw-qc__title">QC inspector</p>
+                                <p class="bcw-qc__msg" data-j-msg="" aria-live="polite">Waiting for the crew to submit the job card.</p>
+                                <div class="bcw-qc__btns">
+                                    <button type="button" class="bcw-btn bcw-btn--primary bcw-btn--sm" data-j-pass="" disabled="disabled">QC Pass</button>
+                                    <button type="button" class="bcw-btn bcw-btn--line bcw-btn--sm" data-j-fail="" disabled="disabled">QC Fail (rework)</button>
+                                </div>
+                                <ul class="bcw-qc__log" data-j-log=""></ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="crew-payouts" class="bcw-pay" data-bcw-pay="" aria-labelledby="bcw-pay-h">
+                    <div class="bcw-wrap">
+                        <div class="bcw-head2" data-reveal="">
+                            <div><p class="bcw-eyebrow">Staff payables</p><h2 id="bcw-pay-h" class="bcw-h2">Paid on QC pass, <em>never before</em></h2></div>
+                            <p class="bcw-head2__lead">Crew pay is earned only when the car passes quality control. The crew splits the service value, each at their role's rate; the inspector's rate is on the full value; and nobody passes their own work. Fail it and watch the rework count climb.</p>
+                        </div>
+                        <div class="bcw-pay__grid">
+                            <div class="bcw-pay__job">
+                                <p class="bcw-pay__t">Package</p>
+                                <div class="bcw-pay__pk" role="radiogroup" aria-label="Package">
+                                    <button type="button" role="radio" aria-checked="false" data-pk="798" data-min="42">Basic <b>RM798</b><small>42 min</small></button>
+                                    <button type="button" role="radio" aria-checked="false" data-pk="1298" data-min="78">Full Wash <b>RM1,298</b><small>78 min</small></button>
+                                    <button type="button" role="radio" aria-checked="true" class="is-on" data-pk="1347" data-min="87">Premium <b>RM1,347</b><small>87 min</small></button>
+                                    <button type="button" role="radio" aria-checked="false" data-pk="2945" data-min="171">VIP <b>RM2,945</b><small>171 min</small></button>
+                                </div>
+                                <label class="bcw-sw"><input type="checkbox" data-pay-free=""/><i aria-hidden="true"></i>Free member wash (counts as RM0)</label>
+                                <p class="bcw-pay__t">Crew on the job card</p>
+                                <div class="bcw-pay__crew">
+                                    <button type="button" class="bcw-who is-on" data-who="Faizal" data-role="Washer" data-rate="5" aria-pressed="true"><b>Faizal</b><span>Washer · 5%</span></button>
+                                    <button type="button" class="bcw-who is-on" data-who="Hakimi" data-role="Washer" data-rate="5" aria-pressed="true"><b>Hakimi</b><span>Washer · 5%</span></button>
+                                    <button type="button" class="bcw-who" data-who="Mei Ling" data-role="Detailer" data-rate="10" aria-pressed="false"><b>Mei Ling</b><span>Detailer · 10%</span></button>
+                                    <button type="button" class="bcw-who" data-who="Suresh" data-role="Supervisor" data-rate="0" aria-pressed="false"><b>Suresh</b><span>Supervisor · no %</span></button>
+                                </div>
+                                <label class="bcw-pay__qc"><span>QC inspector</span><select data-pay-qc=""><option value="Nur|0">Nur · QC Inspector, no % by default</option><option value="Nur|2">Nur · individual pay 2%</option><option value="Suresh|0">Suresh · Supervisor</option><option value="Faizal|5">Faizal · Washer</option></select></label>
+                            </div>
+                            <div class="bcw-pay__card">
+                                <div class="bcw-pay__top"><b>Job card <span data-pay-no="">JC/0142</span></b><em data-pay-state="">In progress</em></div>
+                                <ol class="bcw-pay__tasks" data-pay-tasks=""></ol>
+                                <div class="bcw-pay__acts">
+                                    <button type="button" class="bcw-btn bcw-btn--line bcw-btn--sm" data-pay-finish="">Tick all tasks</button>
+                                    <button type="button" class="bcw-btn bcw-btn--line bcw-btn--sm bcw-btn--bad" data-pay-fail="" disabled="disabled">QC fail</button>
+                                    <button type="button" class="bcw-btn bcw-btn--primary bcw-btn--sm" data-pay-pass="" disabled="disabled">QC pass</button>
+                                </div>
+                                <div class="bcw-pay__stats"><div><span>Reworks</span><b data-pay-rw="">0</b></div><div><span>First-time pass</span><b data-pay-ftp="">-</b></div><div><span>Service value</span><b data-pay-base="">-</b></div></div>
+                                <p class="bcw-pay__msg" data-pay-msg="" aria-live="polite">Nothing is owed yet: payables are created on QC pass.</p>
+                            </div>
+                            <div class="bcw-pay__ledger">
+                                <p class="bcw-pay__t">Staff payables</p>
+                                <ul class="bcw-pay__rows" data-pay-rows=""></ul>
+                                <div class="bcw-pay__split" aria-hidden="true"><i class="a" data-pay-bar-a=""></i><i class="b" data-pay-bar-b=""></i></div>
+                                <div class="bcw-pay__kept"><span>Kept after paying staff and QC</span><b data-pay-kept="">-</b></div>
+                                <p class="bcw-pay__hint">Tap a payable to move it on: To Pay, then a vendor bill per person, then Paid.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-<section><div class="wrap" style="text-align:center">
-<div class="chip sky" data-rv>Questions owners ask first</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Frequently asked</h2>
-<div class="qa"><div class="qaq" data-rv><h4>Does it work on a tablet in the yard?</h4><p>Yes — intake and the queue board are built for a tablet at the lane.</p></div><div class="qaq" data-rv><h4>Fleet customers?</h4><p>Fleet accounts run on monthly invoices with per-vehicle job history.</p></div><div class="qaq" data-rv><h4>What about tips and commissions?</h4><p>Jobs record the crew, so incentive schemes run from data.</p></div></div></div></section>
+                
+                <section id="consumables" class="bcw-stock" data-bcw-stock="" aria-labelledby="bcw-stock-h">
+                    <div class="bcw-wrap">
+                        <div class="bcw-head2" data-reveal="">
+                            <div><p class="bcw-eyebrow">Consumables</p><h2 id="bcw-stock-h" class="bcw-h2">The shampoo <em>counts itself</em></h2></div>
+                            <p class="bcw-head2__lead">Every service has a recipe. Complete a booking and its shampoo, wax and cloths leave the branch's stock. Drop below the minimum and the manager is told.</p>
+                        </div>
+                        <div class="bcw-stock__grid">
+                            <div class="bcw-tanks" data-s-tanks="">
+                                <div class="bcw-tank" data-item="shampoo" data-on="20" data-min="15" data-use="0.5" data-unit="L">
+                                    <div class="bcw-tank__glass"><i class="bcw-tank__fill"></i><i class="bcw-tank__min"></i><span class="bcw-tank__bub" aria-hidden="true"></span></div>
+                                    <b class="bcw-tank__n">Car Shampoo</b><span class="bcw-tank__v"><em>20</em> L · min 15</span><span class="bcw-tank__st">In stock</span>
+                                </div>
+                                <div class="bcw-tank" data-item="wax" data-on="9" data-min="6" data-use="0.2" data-unit="L">
+                                    <div class="bcw-tank__glass"><i class="bcw-tank__fill"></i><i class="bcw-tank__min"></i><span class="bcw-tank__bub" aria-hidden="true"></span></div>
+                                    <b class="bcw-tank__n">Wax Polish</b><span class="bcw-tank__v"><em>9</em> L · min 6</span><span class="bcw-tank__st">In stock</span>
+                                </div>
+                                <div class="bcw-tank" data-item="cloth" data-on="40" data-min="25" data-use="1" data-unit="pcs">
+                                    <div class="bcw-tank__glass"><i class="bcw-tank__fill"></i><i class="bcw-tank__min"></i><span class="bcw-tank__bub" aria-hidden="true"></span></div>
+                                    <b class="bcw-tank__n">Microfiber Cloth</b><span class="bcw-tank__v"><em>40</em> pcs · min 25</span><span class="bcw-tank__st">In stock</span>
+                                </div>
+                                <div class="bcw-tank" data-item="shine" data-on="7" data-min="5" data-use="0.1" data-unit="L">
+                                    <div class="bcw-tank__glass"><i class="bcw-tank__fill"></i><i class="bcw-tank__min"></i><span class="bcw-tank__bub" aria-hidden="true"></span></div>
+                                    <b class="bcw-tank__n">Tire Shine Gel</b><span class="bcw-tank__v"><em>7</em> L · min 5</span><span class="bcw-tank__st">In stock</span>
+                                </div>
+                                <div class="bcw-tank" data-item="headlight" data-on="4" data-min="2" data-use="0.05" data-unit="kg">
+                                    <div class="bcw-tank__glass"><i class="bcw-tank__fill"></i><i class="bcw-tank__min"></i><span class="bcw-tank__bub" aria-hidden="true"></span></div>
+                                    <b class="bcw-tank__n">Headlight Polish Compound</b><span class="bcw-tank__v"><em>4</em> kg · min 2</span><span class="bcw-tank__st">In stock</span>
+                                </div>
+                            </div>
+                            <div class="bcw-stock__side">
+                                <div class="bcw-recipe">
+                                    <p class="bcw-recipe__t">Recipe: Premium Wash + Waxing</p>
+                                    <ul><li>Car Shampoo <b>0.5 L</b></li><li>Wax Polish <b>0.2 L</b></li><li>Microfiber Cloth <b>1 pc</b></li><li>Tire Shine Gel <b>0.1 L</b></li></ul>
+                                    <button type="button" class="bcw-btn bcw-btn--primary bcw-btn--sm" data-s-complete="">Complete a booking</button>
+                                    <p class="bcw-recipe__c"><b data-s-count="">0</b> bookings completed</p>
+                                </div>
+                                <div class="bcw-req">
+                                    <p class="bcw-recipe__t">Consumable request</p>
+                                    <ol class="bcw-flow" data-s-flow=""><li class="is-on">Draft</li><li>Submitted</li><li>Approved</li><li>Issued</li></ol>
+                                    <p class="bcw-req__msg" data-s-msg="">A washer asks for 2 L of shampoo for a rush on Bay 2.</p>
+                                    <button type="button" class="bcw-btn bcw-btn--line bcw-btn--sm" data-s-next="">Submit</button>
+                                </div>
+                                <div class="bcw-alert" data-s-alert="" hidden="hidden"><i></i><div><b>Low stock: <span data-s-alert-item="">Car Shampoo</span></b><small>To-Do created for the branch manager</small></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>More industries</div>
-<h2 class="h2" data-rv style="margin:14px 0 26px">Other apps, built the same way</h2>
-<div class="otherapps" data-rv><a href="app-school.html">✎&nbsp; School Management</a><a href="app-hotel.html">⌂&nbsp; Hotel Management</a><a href="app-salon.html">✣&nbsp; Salon &amp; Spa</a><a href="app-attendance.html">◷&nbsp; Smart Attendance</a><a href="app-gym.html">◎&nbsp; Gym Management</a><a href="app-storeops.html">▣&nbsp; StoreOps — C-store &amp; Fuel</a><a href="app-travel.html">➤&nbsp; Tour &amp; Travel</a><a href="app-construction.html">⚒&nbsp; Construction</a><a href="app-lawfirm.html">§&nbsp; Law Firm</a><a href="app-carloan.html">€&nbsp; Car Loan</a><a href="app-restaurant.html">♨&nbsp; Restaurant</a></div>
-<p class="cap" style="margin:26px auto 0;max-width:560px">Example portfolio for this concept — the final BizNav app list and each app's scope are agreed together.</p></div></section>
-<section class="cta">
-<div class="ov"><div class="wrap"><img class="mark" src="assets/logo-white.svg" alt="BizNav" data-rv><h2 data-rv>Question not here?</h2><p data-rv style="max-width:540px;margin:16px auto 34px">Ask us directly — the intro consultation is free and without obligation.</p><div data-rv><a class="btn primary" href="contact.html">Book a free consultation</a></div></div></div></section>
+                
+                <section id="membership-value" class="bcw-mv" data-bcw-mv="" aria-labelledby="bcw-mv-h">
+                    <div class="bcw-wrap">
+                        <div class="bcw-head2 bcw-head2--light" data-reveal="">
+                            <div><p class="bcw-eyebrow bcw-eyebrow--light">Memberships and loyalty</p><h2 id="bcw-mv-h" class="bcw-h2 bcw-h2--light">Which plan <em>pays for itself?</em></h2></div>
+                            <p class="bcw-head2__lead">The three demo plans, with their real prices, allowances and discounts. Tell it how a customer washes, and every card works out that customer's month, against paying wash by wash.</p>
+                        </div>
+                        <div class="bcw-mv__ctl">
+                            <div class="bcw-mv__field"><label for="bcw-mv-w">Washes a month <b data-mv-wv="">4</b></label><input id="bcw-mv-w" class="bcw-mv__range" type="range" min="0" max="12" step="1" value="4" data-mv-w=""/></div>
+                            <div class="bcw-mv__field"><label for="bcw-mv-o">Other services a month <b data-mv-ov="">RM800</b></label><input id="bcw-mv-o" class="bcw-mv__range" type="range" min="0" max="3000" step="100" value="800" data-mv-o=""/></div>
+                            <div class="bcw-mv__field"><span class="bcw-mv__lab">Usual wash</span><div class="bcw-seg" role="radiogroup" aria-label="Usual wash"><button type="button" role="radio" aria-checked="true" class="is-on" data-mv-type="basic" data-price="299">Basic RM299</button><button type="button" role="radio" aria-checked="false" data-mv-type="premium" data-price="599">Premium RM599</button></div></div>
+                            <div class="bcw-mv__field"><span class="bcw-mv__lab">Billing</span><div class="bcw-seg" role="radiogroup" aria-label="Billing"><button type="button" role="radio" aria-checked="true" class="is-on" data-mv-bill="m">Monthly</button><button type="button" role="radio" aria-checked="false" data-mv-bill="y">Yearly <small>2 months free</small></button></div></div>
+                        </div>
+                        <div class="bcw-mv__payg"><span>Paying wash by wash</span><b data-mv-payg="">RM1,996</b><small>a month, for the same washes and services</small></div>
+                        <div class="bcw-mv__cards">
+                            <article class="bcw-mvc bcw-mvc--silver" data-mvc="silver" data-fee="499" data-yfee="4990" data-allow="2" data-disc="5" data-covers="basic">
+                                <div class="bcw-mvc__card" data-tilt="">
+                                    <i class="bcw-mvc__shine" aria-hidden="true"></i>
+                                    <div class="bcw-mvc__top"><span class="bcw-mvc__chip" aria-hidden="true"></span><b>Silver</b><em class="bcw-mvc__best">Best value</em></div>
+                                    <p class="bcw-mvc__num" aria-hidden="true">MEMBER · 4021 ···· 0017</p>
+                                    <div class="bcw-mvc__fee"><b data-mv-fee="">RM499</b><span data-mv-per="">a month</span></div>
+                                    <ul class="bcw-mvc__perks"><li>2 free washes a month</li><li>5% off every other service</li><li>Covers Basic Wash and Tyre detailing</li></ul>
+                                </div>
+                                <div class="bcw-mvc__out"><span>Your month</span><b data-mv-cost="">-</b><small data-mv-save="">-</small></div>
+                            </article>
+                            <article class="bcw-mvc bcw-mvc--gold" data-mvc="gold" data-fee="999" data-yfee="9990" data-allow="4" data-disc="10" data-covers="basic premium">
+                                <div class="bcw-mvc__card" data-tilt="">
+                                    <i class="bcw-mvc__shine" aria-hidden="true"></i>
+                                    <div class="bcw-mvc__top"><span class="bcw-mvc__chip" aria-hidden="true"></span><b>Gold</b><em class="bcw-mvc__best">Best value</em></div>
+                                    <p class="bcw-mvc__num" aria-hidden="true">MEMBER · 4022 ···· 0026</p>
+                                    <div class="bcw-mvc__fee"><b data-mv-fee="">RM999</b><span data-mv-per="">a month</span></div>
+                                    <ul class="bcw-mvc__perks"><li>4 free washes a month</li><li>10% off every other service</li><li>Covers Basic, Premium and Waxing</li></ul>
+                                </div>
+                                <div class="bcw-mvc__out"><span>Your month</span><b data-mv-cost="">-</b><small data-mv-save="">-</small></div>
+                            </article>
+                            <article class="bcw-mvc bcw-mvc--platinum" data-mvc="platinum" data-fee="1999" data-yfee="19990" data-allow="0" data-disc="15" data-covers="basic premium">
+                                <div class="bcw-mvc__card" data-tilt="">
+                                    <i class="bcw-mvc__shine" aria-hidden="true"></i>
+                                    <div class="bcw-mvc__top"><span class="bcw-mvc__chip" aria-hidden="true"></span><b>Platinum</b><em class="bcw-mvc__best">Best value</em></div>
+                                    <p class="bcw-mvc__num" aria-hidden="true">MEMBER · 4023 ···· 0035</p>
+                                    <div class="bcw-mvc__fee"><b data-mv-fee="">RM1,999</b><span data-mv-per="">a month</span></div>
+                                    <ul class="bcw-mvc__perks"><li>Unlimited washes</li><li>15% off every other service</li><li>Covers Washes, waxing, engine bay and detailing</li></ul>
+                                </div>
+                                <div class="bcw-mvc__out"><span>Your month</span><b data-mv-cost="">-</b><small data-mv-save="">-</small></div>
+                            </article>
+                        </div>
+                        <p class="bcw-mv__verdict" data-mv-verdict="" aria-live="polite">Gold saves this customer the most.</p>
+                    </div>
+                </section>
+
+
+
+                
+                <section id="customer-emails" class="bcw-mail" data-bcw-mail="" aria-labelledby="bcw-mail-h">
+                    <div class="bcw-mail__sticky">
+                        <div class="bcw-wrap bcw-mail__grid">
+                            <div class="bcw-mail__copy">
+                                <p class="bcw-eyebrow bcw-eyebrow--light">Customer emails</p>
+                                <h2 id="bcw-mail-h" class="bcw-h2 bcw-h2--light">Twelve moments, <em>one inbox</em></h2>
+                                <p class="bcw-mail__lead">From the booking request to the membership renewal, each customer email is sent at the right moment, noted on the record, and can be switched off or reworded.</p>
+                                <div class="bcw-mail__count"><b data-m-n="">0</b><span>of 12 emails</span></div>
+                                <div class="bcw-mail__legend"><span><i class="is-b"></i>Bookings</span><span><i class="is-m"></i>Memberships</span></div>
+                            </div>
+                            <div class="bcw-phone" aria-hidden="true">
+                                <div class="bcw-phone__notch"></div>
+                                <div class="bcw-phone__bar"><span>9:41</span><span>Inbox</span></div>
+                                <ul class="bcw-phone__list" data-m-list="">
+                                    <li class="bcw-mailitem bcw-mailitem--booking" data-i="0"><i></i><div><b>Booking request received</b><span>a website or phone booking request is created</span></div></li>
+                                    <li class="bcw-mailitem bcw-mailitem--booking" data-i="1"><i></i><div><b>Booking confirmed</b><span>services, package saving, membership saving, total and token</span></div></li>
+                                    <li class="bcw-mailitem bcw-mailitem--booking" data-i="2"><i></i><div><b>Booking updated</b><span>the date, time or package changes</span></div></li>
+                                    <li class="bcw-mailitem bcw-mailitem--booking" data-i="3"><i></i><div><b>Visit reminder</b><span>24 hours before the visit, once per visit</span></div></li>
+                                    <li class="bcw-mailitem bcw-mailitem--booking" data-i="4"><i></i><div><b>Ready for pickup</b><span>the service ends, with the amount to pay</span></div></li>
+                                    <li class="bcw-mailitem bcw-mailitem--booking" data-i="5"><i></i><div><b>Booking cancelled</b><span>a confirmed or arrived booking is cancelled</span></div></li>
+                                    <li class="bcw-mailitem bcw-mailitem--member" data-i="6"><i></i><div><b>Payment request</b><span>a join or renewal billing order, with a Pay now link</span></div></li>
+                                    <li class="bcw-mailitem bcw-mailitem--member" data-i="7"><i></i><div><b>Membership activated</b><span>the first payment: welcome and benefits</span></div></li>
+                                    <li class="bcw-mailitem bcw-mailitem--member" data-i="8"><i></i><div><b>Membership renewed</b><span>a later payment: the new end date</span></div></li>
+                                    <li class="bcw-mailitem bcw-mailitem--member" data-i="9"><i></i><div><b>Ending soon, renew</b><span>2 days before the paid period ends, with Renew now</span></div></li>
+                                    <li class="bcw-mailitem bcw-mailitem--member" data-i="10"><i></i><div><b>Membership expired</b><span>the daily billing job lapses it</span></div></li>
+                                    <li class="bcw-mailitem bcw-mailitem--member" data-i="11"><i></i><div><b>Membership cancelled</b><span>the membership is cancelled</span></div></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <ul class="visually-hidden">
+                        <li>Booking request received: sent when a website or phone booking request is created.</li>
+                        <li>Booking confirmed: sent when services, package saving, membership saving, total and token.</li>
+                        <li>Booking updated: sent when the date, time or package changes.</li>
+                        <li>Visit reminder: sent when 24 hours before the visit, once per visit.</li>
+                        <li>Ready for pickup: sent when the service ends, with the amount to pay.</li>
+                        <li>Booking cancelled: sent when a confirmed or arrived booking is cancelled.</li>
+                        <li>Payment request: sent when a join or renewal billing order, with a Pay now link.</li>
+                        <li>Membership activated: sent when the first payment: welcome and benefits.</li>
+                        <li>Membership renewed: sent when a later payment: the new end date.</li>
+                        <li>Ending soon, renew: sent when 2 days before the paid period ends, with Renew now.</li>
+                        <li>Membership expired: sent when the daily billing job lapses it.</li>
+                        <li>Membership cancelled: sent when the membership is cancelled.</li>
+                    </ul>
+                </section>
+
+                
+                <section id="roles" class="bcw-roles" data-bcw-roles="" aria-labelledby="bcw-roles-h">
+                    <div class="bcw-wrap">
+                        <div class="bcw-head2" data-reveal="">
+                            <div><p class="bcw-eyebrow">Six roles</p><h2 id="bcw-roles-h" class="bcw-h2">Everyone sees <em>their part</em></h2></div>
+                            <p class="bcw-head2__lead">Menus, buttons and records follow the role. A washer sees only their own job cards; a customer sees only their own bookings, even across branches.</p>
+                        </div>
+                        <div class="bcw-roles__grid">
+                            <div class="bcw-roles__tabs" role="tablist" aria-label="Roles">
+                                <button type="button" role="tab" class="bcw-role is-on" aria-selected="true" data-role="0"><span>01</span>Front Desk</button>
+                                <button type="button" role="tab" class="bcw-role" aria-selected="false" data-role="1"><span>02</span>Washer / Detailer</button>
+                                <button type="button" role="tab" class="bcw-role" aria-selected="false" data-role="2"><span>03</span>QC Inspector</button>
+                                <button type="button" role="tab" class="bcw-role" aria-selected="false" data-role="3"><span>04</span>Manager</button>
+                                <button type="button" role="tab" class="bcw-role" aria-selected="false" data-role="4"><span>05</span>Owner</button>
+                                <button type="button" role="tab" class="bcw-role" aria-selected="false" data-role="5"><span>06</span>Customer</button>
+                            </div>
+                            <div class="bcw-roles__view">
+                                <div class="bcw-rview is-on" data-rview="0">
+                                    <div class="bcw-rview__app"><div class="bcw-rview__side"><b>Car Wash</b><span style="--d:0ms">Queue</span><span style="--d:60ms">Appointments</span><span style="--d:120ms">Customers and vehicles</span><span style="--d:180ms">Memberships</span><span style="--d:240ms">Bays</span></div>
+                                    <div class="bcw-rview__main"><h3>Front Desk</h3><p>Registers customers and vehicles, books and manages appointments, and runs the live queue.</p><div class="bcw-rview__cards"><i style="--d:140ms"></i><i style="--d:210ms"></i><i style="--d:280ms"></i><i style="--d:350ms"></i></div></div></div>
+                                </div>
+                                <div class="bcw-rview" data-rview="1">
+                                    <div class="bcw-rview__app"><div class="bcw-rview__side"><b>Car Wash</b><span style="--d:0ms">Job cards (own only)</span><span style="--d:60ms">Start and time tracking</span><span style="--d:120ms">Tasks</span><span style="--d:180ms">Submit for QC</span><span style="--d:240ms">Consumable requests</span></div>
+                                    <div class="bcw-rview__main"><h3>Washer / Detailer</h3><p>Works only the job cards assigned to them, ticks the tasks and submits for QC.</p><div class="bcw-rview__cards"><i style="--d:140ms"></i><i style="--d:210ms"></i><i style="--d:280ms"></i><i style="--d:350ms"></i></div></div></div>
+                                </div>
+                                <div class="bcw-rview" data-rview="2">
+                                    <div class="bcw-rview__app"><div class="bcw-rview__side"><b>Car Wash</b><span style="--d:0ms">Job cards in quality check</span><span style="--d:60ms">QC Pass</span><span style="--d:120ms">QC Fail (rework)</span><span style="--d:180ms">Post-wash inspection</span><span style="--d:240ms">QC notes</span></div>
+                                    <div class="bcw-rview__main"><h3>QC Inspector</h3><p>Passes or fails completed job cards; a fail resets every task for rework.</p><div class="bcw-rview__cards"><i style="--d:140ms"></i><i style="--d:210ms"></i><i style="--d:280ms"></i><i style="--d:350ms"></i></div></div></div>
+                                </div>
+                                <div class="bcw-rview" data-rview="3">
+                                    <div class="bcw-rview__app"><div class="bcw-rview__side"><b>Car Wash</b><span style="--d:0ms">Dashboard</span><span style="--d:60ms">Services and recipes</span><span style="--d:120ms">Membership plans</span><span style="--d:180ms">Productivity and revenue</span><span style="--d:240ms">Approve consumables</span></div>
+                                    <div class="bcw-rview__main"><h3>Manager</h3><p>Everything the front desk does, plus configuration, memberships and reporting.</p><div class="bcw-rview__cards"><i style="--d:140ms"></i><i style="--d:210ms"></i><i style="--d:280ms"></i><i style="--d:350ms"></i></div></div></div>
+                                </div>
+                                <div class="bcw-rview" data-rview="4">
+                                    <div class="bcw-rview__app"><div class="bcw-rview__side"><b>Car Wash</b><span style="--d:0ms">Branch breakdown</span><span style="--d:60ms">Staff leaderboard</span><span style="--d:120ms">Membership and loyalty totals</span><span style="--d:180ms">Billing overdue</span><span style="--d:240ms">All branches</span></div>
+                                    <div class="bcw-rview__main"><h3>Owner</h3><p>Everything a manager does, across every branch at once.</p><div class="bcw-rview__cards"><i style="--d:140ms"></i><i style="--d:210ms"></i><i style="--d:280ms"></i><i style="--d:350ms"></i></div></div></div>
+                                </div>
+                                <div class="bcw-rview" data-rview="5">
+                                    <div class="bcw-rview__app"><div class="bcw-rview__side"><b>Car Wash</b><span style="--d:0ms">Book a wash</span><span style="--d:60ms">Real-time slots</span><span style="--d:120ms">My bookings</span><span style="--d:180ms">My vehicles</span><span style="--d:240ms">My membership</span></div>
+                                    <div class="bcw-rview__main"><h3>Customer</h3><p>Books online and sees only their own bookings, vehicles and membership.</p><div class="bcw-rview__cards"><i style="--d:140ms"></i><i style="--d:210ms"></i><i style="--d:280ms"></i><i style="--d:350ms"></i></div></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="owner-view" class="bcw-owner" data-bcw-owner="" aria-labelledby="bcw-owner-h">
+                    <div class="bcw-wrap">
+                        <div class="bcw-head2 bcw-head2--light" data-reveal="">
+                            <div><p class="bcw-eyebrow bcw-eyebrow--light">For the owner</p><h2 id="bcw-owner-h" class="bcw-h2 bcw-h2--light">Every branch, <em>one dashboard</em></h2></div>
+                            <p class="bcw-head2__lead">Weekly, monthly, quarterly or yearly: revenue and wash counts, the top services, branch by branch, with a staff leaderboard, membership and loyalty totals, and billing overdue.</p>
+                        </div>
+                        <div class="bcw-dash" data-dash="">
+                            <div class="bcw-dash__kpis">
+                                <div class="bcw-kpi bcw-kpi--hero"><span>Revenue, this month</span><b data-count="486250" data-fmt="inr">0</b></div>
+                                <div class="bcw-kpi"><span>Washes</span><b data-count="1124" data-fmt="int">0</b></div>
+                                <div class="bcw-kpi"><span>Active memberships</span><b data-count="212" data-fmt="int">0</b></div>
+                                <div class="bcw-kpi"><span>Average QC pass, first time</span><b data-count="94.6" data-fmt="pct">0</b></div>
+                            </div>
+                            <div class="bcw-dash__row">
+                                <div class="bcw-dpanel"><p class="bcw-dpanel__t">Branch breakdown</p>
+                                    <ul class="bcw-bars"><li><span>Bangsar</span><i style="--w:100%"></i><b>RM192,400</b></li><li><span>Petaling Jaya</span><i style="--w:81%"></i><b>RM155,900</b></li><li><span>Shah Alam</span><i style="--w:72%"></i><b>RM137,950</b></li></ul></div>
+                                <div class="bcw-dpanel"><p class="bcw-dpanel__t">Staff leaderboard</p>
+                                    <ol class="bcw-ldr"><li><b>Faizal</b><span>146 jobs · 98% QC</span></li><li><b>Nathan</b><span>139 jobs · 97% QC</span></li><li><b>Hakimi</b><span>128 jobs · 95% QC</span></li><li><b>Mei Ling</b><span>121 jobs · 96% QC</span></li></ol></div>
+                                <div class="bcw-dpanel"><p class="bcw-dpanel__t">Top services</p>
+                                    <div class="bcw-donut" aria-hidden="true"><svg viewBox="0 0 42 42"><circle class="bcw-donut__bg" cx="21" cy="21" r="15.9"></circle><circle class="bcw-donut__a" cx="21" cy="21" r="15.9" stroke-dasharray="44 56"></circle><circle class="bcw-donut__b" cx="21" cy="21" r="15.9" stroke-dasharray="27 73" stroke-dashoffset="-44"></circle><circle class="bcw-donut__c" cx="21" cy="21" r="15.9" stroke-dasharray="18 82" stroke-dashoffset="-71"></circle></svg></div>
+                                    <ul class="bcw-legend"><li><i class="a"></i>Basic Wash 44%</li><li><i class="b"></i>Premium Wash 27%</li><li><i class="c"></i>Interior Detailing 18%</li><li><i></i>Others 11%</li></ul></div>
+                            </div>
+                        </div>
+                        <p class="bcw-owner__note">Illustrative figures for a three-branch business.</p>
+                    </div>
+                </section>
+
+                
+                <section id="modules" class="bcw-sec bcw-sec--dark bcw-modx" aria-labelledby="bcw-mods-h">
+                    <div class="bcw-wrap">
+                        <div class="bcw-modx__head" data-reveal="">
+                            <p class="bcw-eyebrow bcw-eyebrow--light">What is inside</p>
+                            <h2 id="bcw-mods-h" class="bcw-h2 bcw-h2--light">From the bay <em>to the books</em></h2>
+                            <p class="bcw-sec__lead">Twelve areas in one backend app, plus a customer website for booking, accounts and membership.</p>
+                        </div>
+                        <div class="bsx-ring" data-bsx-ring="" tabindex="0" aria-roledescription="carousel" aria-label="Modules, use the arrow keys to turn">
+                            <div class="bsx-ring__stage">
+                                <div class="bsx-ring__wheel">
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">01</span><h3>Bookings and queue</h3><p>Online, phone and walk-in bookings, real-time slots by bay, tokens, and a live queue from confirmed to done.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">02</span><h3>Bays and slots</h3><p>Bays by type and branch; a service's duration sets the slot length, and only free bays are offered.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">03</span><h3>Check-in and inspections</h3><p>Check-in, pre-wash and post-wash checklists per vehicle type, with photos of existing damage.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">04</span><h3>Job cards and QC</h3><p>Crew tasks, time tracking, QC pass or fail with rework, and staff time logged on every job.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">05</span><h3>Services and packages</h3><p>Service catalogue with durations and consumable recipes, plus bundled packages at a better rate.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">06</span><h3>Consumables</h3><p>Branch stock, minimum levels, automatic use per service, requests with approval, low-stock alerts.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">07</span><h3>Memberships and loyalty</h3><p>Silver, Gold and Platinum plans with wash allowances and discounts, recurring billing and loyalty points.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">08</span><h3>Staff and commission</h3><p>Roles, performance reports and staff commission, with productivity by employee.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">09</span><h3>Branches</h3><p>Every branch with its own bays, stock and queue; the owner sees them all together.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">10</span><h3>Booking requests</h3><p>Website and phone requests as CRM leads, converted into bookings by the front desk.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">11</span><h3>Notifications</h3><p>Twelve customer emails across bookings and memberships, each switchable, with editable templates.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">12</span><h3>Accounting and SST</h3><p>Sales orders and invoices in ringgit with Malaysian SST, payments, advances and purchase orders.</p></article>
+                                </div>
+                                <i class="bsx-ring__floor" aria-hidden="true"></i>
+                            </div>
+                            <div class="bsx-ring__ctl">
+                                <button type="button" class="bsx-ring__btn" data-ring-prev="" aria-label="Previous module"><i class="fa fa-arrow-left" aria-hidden="true"></i></button>
+                                <span class="bsx-ring__idx" data-ring-idx=""><b>01</b> / 12</span>
+                                <button type="button" class="bsx-ring__btn" data-ring-next="" aria-label="Next module"><i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+                            </div>
+                            <div class="bsx-ring__dots" aria-hidden="true"></div>
+                            <p class="visually-hidden" data-ring-live="" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="faq" class="bcw-faqx" data-bcw-faq="" aria-labelledby="bcw-faq-h">
+                    <div class="bcw-wrap">
+                        <div class="bcw-head2" data-reveal="">
+                            <div><p class="bcw-eyebrow">What car wash owners ask first</p><h2 id="bcw-faq-h" class="bcw-h2">Frequently asked <em>questions</em></h2></div>
+                            <p class="bcw-head2__lead">Turn the program dial, or pick a program. The answer runs on the wash display.</p>
+                        </div>
+                        <div class="bcw-console">
+                            <div class="bcw-dial" data-f-dial="">
+                                <div class="bcw-dial__ring" aria-hidden="true"></div>
+                                <button type="button" class="bcw-dial__knob" data-f-knob="" aria-label="Next question"><i></i></button>
+                                <ol class="bcw-dial__progs" role="tablist" aria-label="Questions">
+                                    <li style="left:50.0%;top:7.0%"><button type="button" role="tab" id="bcw-faq-q1" aria-controls="bcw-faq-a1" aria-selected="true" tabindex="0" class="bcw-fprog is-on" data-f="0"><span>P1</span>Online booking</button></li>
+                                    <li style="left:83.6%;top:23.2%"><button type="button" role="tab" id="bcw-faq-q2" aria-controls="bcw-faq-a2" aria-selected="false" tabindex="-1" class="bcw-fprog" data-f="1"><span>P2</span>Slot length</button></li>
+                                    <li style="left:91.9%;top:59.6%"><button type="button" role="tab" id="bcw-faq-q3" aria-controls="bcw-faq-a3" aria-selected="false" tabindex="-1" class="bcw-fprog" data-f="2"><span>P3</span>QC gate</button></li>
+                                    <li style="left:68.7%;top:88.7%"><button type="button" role="tab" id="bcw-faq-q4" aria-controls="bcw-faq-a4" aria-selected="false" tabindex="-1" class="bcw-fprog" data-f="3"><span>P4</span>Memberships</button></li>
+                                    <li style="left:31.3%;top:88.7%"><button type="button" role="tab" id="bcw-faq-q5" aria-controls="bcw-faq-a5" aria-selected="false" tabindex="-1" class="bcw-fprog" data-f="4"><span>P5</span>Consumables</button></li>
+                                    <li style="left:8.1%;top:59.6%"><button type="button" role="tab" id="bcw-faq-q6" aria-controls="bcw-faq-a6" aria-selected="false" tabindex="-1" class="bcw-fprog" data-f="5"><span>P6</span>Branches</button></li>
+                                    <li style="left:16.4%;top:23.2%"><button type="button" role="tab" id="bcw-faq-q7" aria-controls="bcw-faq-a7" aria-selected="false" tabindex="-1" class="bcw-fprog" data-f="6"><span>P7</span>SST</button></li>
+                                </ol>
+                            </div>
+                            <div class="bcw-lcd">
+                                <div class="bcw-lcd__top"><span>Program <b data-f-no="">P1</b></span><span class="bcw-lcd__run"><i></i>Running</span></div>
+                                <div class="bcw-lcd__screen">
+                                    <div class="bcw-lcd__panel is-on" role="tabpanel" id="bcw-faq-a1" aria-labelledby="bcw-faq-q1"><h3>Can customers book online and pick a slot?</h3><p>Yes. A customer chooses a branch, services and a date, then picks from real-time slots that show how many bays are free. The booking appears on that branch's live queue straight away.</p></div>
+                                    <div class="bcw-lcd__panel" role="tabpanel" id="bcw-faq-a2" aria-labelledby="bcw-faq-q2"><h3>How are slot lengths decided?</h3><p>By the services. Each service has an estimated duration, and the booking takes as many half-hour slots as its services need, on a bay that is free for the whole time.</p></div>
+                                    <div class="bcw-lcd__panel" role="tabpanel" id="bcw-faq-a3" aria-labelledby="bcw-faq-q3"><h3>What stops a car leaving before it is checked?</h3><p>QC. The front desk's Ready button only unlocks after a QC inspector passes the job card. A fail sends it back to the washer with every task unticked.</p></div>
+                                    <div class="bcw-lcd__panel" role="tabpanel" id="bcw-faq-a4" aria-labelledby="bcw-faq-q4"><h3>How do memberships work?</h3><p>Plans such as Silver, Gold and Platinum carry a monthly or yearly price, a wash allowance and a booking discount. Billing runs on a schedule, with a reminder before the paid period ends.</p></div>
+                                    <div class="bcw-lcd__panel" role="tabpanel" id="bcw-faq-a5" aria-labelledby="bcw-faq-q5"><h3>Does it track shampoo and wax?</h3><p>Yes. Each service has a recipe, so completing a booking uses the right quantities from the branch's stock. Items below their minimum raise a low-stock alert for the manager.</p></div>
+                                    <div class="bcw-lcd__panel" role="tabpanel" id="bcw-faq-a6" aria-labelledby="bcw-faq-q6"><h3>Can we run several branches?</h3><p>Yes. Each branch has its own bays, stock and queue, and staff see only their branch. The owner sees every branch together, with a branch breakdown and a staff leaderboard.</p></div>
+                                    <div class="bcw-lcd__panel" role="tabpanel" id="bcw-faq-a7" aria-labelledby="bcw-faq-q7"><h3>Are invoices SST compliant?</h3><p>Completing a booking creates a sales order, invoiced through Odoo with Malaysian SST, prices in ringgit and tax classification codes on the products.</p></div>
+                                </div>
+                                <div class="bcw-lcd__foam" aria-hidden="true"><i data-f-foam=""></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+        <section class="bsx-more" aria-labelledby="bsx-more-h">
+            <div class="bsx-wrap">
+                <div class="bsx-more__head">
+                    <p class="bsx-eyebrow">More from BizNav</p>
+                    <h2 id="bsx-more-h" class="bsx-h2">Other industries we run <em>on Odoo</em></h2>
+                    <p class="bsx-more__lead">Each one is built the same way: one system for the whole business, made for how that industry really works.</p>
+                </div>
+                <ul class="bsx-more__grid">
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-school.html">
+                                <i aria-hidden="true" class="fa fa-graduation-cap bsx-more__ic"></i>
+                                <b>School Management</b>
+                                <span>Admissions, fees, exams and hostels</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-hotel.html">
+                                <i aria-hidden="true" class="fa fa-bed bsx-more__ic"></i>
+                                <b>Hotel Management</b>
+                                <span>Reservations, front desk and guest folios</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-salon.html">
+                                <i aria-hidden="true" class="fa fa-scissors bsx-more__ic"></i>
+                                <b>Salon Management</b>
+                                <span>Bookings, stylists and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-attendance.html">
+                                <i aria-hidden="true" class="fa fa-id-badge bsx-more__ic"></i>
+                                <b>Smart Attendance</b>
+                                <span>Face scan and NFC check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-gym.html">
+                                <i aria-hidden="true" class="fa fa-heartbeat bsx-more__ic"></i>
+                                <b>Gym Management</b>
+                                <span>Members, classes and QR check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-storeops.html">
+                                <i aria-hidden="true" class="fa fa-shopping-basket bsx-more__ic"></i>
+                                <b>StoreOps</b>
+                                <span>Petrol stations and convenience stores</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-travel.html">
+                                <i aria-hidden="true" class="fa fa-plane bsx-more__ic"></i>
+                                <b>Tour and Travel</b>
+                                <span>Departures, suppliers and agencies</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-construction.html">
+                                <i aria-hidden="true" class="fa fa-building bsx-more__ic"></i>
+                                <b>Construction Management</b>
+                                <span>BOQ, tenders, site progress and progress claims</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-lawfirm.html">
+                                <i aria-hidden="true" class="fa fa-balance-scale bsx-more__ic"></i>
+                                <b>Law Firm Management</b>
+                                <span>Matters, hearings, billing and a client portal</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carloan.html">
+                                <i aria-hidden="true" class="fa fa-credit-card bsx-more__ic"></i>
+                                <b>Car Loan Management</b>
+                                <span>Applications, credit checks, approval and instalments</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-restaurant.html">
+                                <i aria-hidden="true" class="fa fa-cutlery bsx-more__ic"></i>
+                                <b>Restaurant Management</b>
+                                <span>Tables, kitchen display and recipe stock</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                </ul>
+            </div>
+        </section>
+
+                
+                <section id="contact" class="bcw-cta">
+                    <div class="bcw-wrap">
+                        <h2>See it running with your own bays</h2>
+                        <p>We set it up with your branches, bays, services and plans, and walk your front desk and crew through a morning.</p>
+                        <div class="bcw-cta__row">
+                            <a class="bcw-btn bcw-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                            <a class="bcw-btn bcw-btn--ghost" href="#build-a-wash">Build a wash</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </div>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-white.svg" alt="BizNav"><p style="font-size:14px;max-width:280px">Business &amp; digital navigation. We help organisations find direction in digital chaos — business logic leads, technology follows.</p></div>
 <div><h6>Services</h6><a href="erp.html">ERP — Odoo</a><a href="osapp.html">OsApp</a><a href="apps.html">Industry apps</a><a href="services.html">AI &amp; Automation</a></div>
@@ -410,4 +1110,4 @@ if(sw){const msgs={sl:'Slovenska različica bo pripravljena v polni izvedbi — 
 document.querySelectorAll('.sched').forEach(s=>{const rows=s.querySelectorAll('.row');let i=0;
  setInterval(()=>{if(i<rows.length){rows[i++].classList.add('ok')}else{rows.forEach(r=>r.classList.remove('ok'));i=0}},1400)});
 });
-</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script></body></html>
+</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script><script src="assets/gren/js/gren_runtime.js"></script><script src="assets/gren/js/bsi_page_cursors.js"></script><script src="assets/gren/js/bsx_premium.js"></script><script src="assets/gren/js/bsi_carwash_web_page.js"></script><script>GrenRuntime.mount()</script></body></html>

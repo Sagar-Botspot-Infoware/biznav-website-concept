@@ -1,9 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>School Management — BizNav industry app</title><meta name="description" content="School Management on Odoo, delivered the BizNav way: analysis first, then a phased implementation.">
+<title>School Management — BizNav industry app</title><meta name="description" content="BizNav School Management System: one Odoo app for admissions, attendance, fees, exams, library, transport and hostel management in Malaysian schools.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
 :root{--bg:#0A101B;--bg2:#0D1420;--navy:#141E2D;--card:#111a28;--ink:#EAF0F7;--mut:#9AA8BA;--line:rgba(255,255,255,.09);
 --teal:#00C2BE;--sky:#7FB2D6;--coral:#FF6F67;--amber:#F5B04C;--green:#3FC97C;--violet:#A585D1;--slate:#6F93AF;
@@ -302,67 +303,1195 @@ nav .links .mega .allrow a{display:inline-flex;font-weight:700;color:#54768E}
 .appgrid .ico{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(84,118,142,.1);color:#54768E;border-radius:9px;margin-bottom:14px}
 .devrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .devrow span{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#575757}
-</style></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
-<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
-<style>/* APPDETAIL v1 */
-.factrow .card{padding:22px 22px}
-.factrow h3{margin:0 0 6px;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:#54768E}
-.factrow p{margin:0;font-size:15px}
-.fgrid .card h3{margin:0 0 8px;font-size:17px}
-.fgrid .card p{margin:0 0 10px;font-size:14.5px}
-.wfsteps{max-width:660px;margin:0 auto;display:grid;gap:0;text-align:left}
-.wfstep{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.wfstep:last-child{border-bottom:none}
-.wfn{flex:0 0 32px;height:32px;border-radius:50%;background:#141E2D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.wfstep h4{margin:2px 0 4px;font-size:16px}
-.wfstep p{margin:0;color:var(--mut);font-size:14.5px}
-.qa{max-width:720px;margin:0 auto;text-align:left}
-.qa .qaq{border-top:1px solid var(--line);padding:18px 0}
-.qa .qaq:first-child{border-top:none}
-.qa h4{margin:0 0 6px;font-size:16.5px}
-.qa p{margin:0;color:var(--mut);font-size:14.5px}
-.otherapps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.otherapps a{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#141E2D}
-.otherapps a:hover{border-color:#54768E;color:#54768E}
+
+/* GREN v10 — neutralise the BizNav shell's element rules inside the app content
+   (equal specificity, later in the cascade; every page rule carries a class so still wins) */
+.gren{padding-top:70px;background:#fff;color:#141E2D;font-family:'Work Sans',system-ui,sans-serif;line-height:1.5;font-size:16px}
+:where(.gren) section{padding:0;position:revert}
+:where(.gren) h1,:where(.gren) h2,:where(.gren) h3,:where(.gren) h4,:where(.gren) h5,:where(.gren) h6{margin:0 0 .5rem;font-weight:500;line-height:1.2;letter-spacing:normal;color:inherit}
+:where(.gren) p{margin:0 0 1rem;color:inherit}
+:where(.gren) ul,:where(.gren) ol{padding-left:2rem;margin:0 0 1rem}
+:where(.gren) dl{margin:0 0 1rem}:where(.gren) dd{margin:0 0 .5rem}
+:where(.gren) img,:where(.gren) svg{display:revert;vertical-align:middle}
+:where(.gren) img{max-width:100%}
+:where(.gren) a{color:#54768E;text-decoration:none}
+:where(.gren) label{display:inline-block;font-size:inherit;font-weight:inherit;color:inherit;margin:0}
+:where(.gren) summary{display:list-item;padding:0;font-size:inherit;font-weight:inherit;justify-content:normal}
+:where(.gren) summary::after{content:none}
+:where(.gren) details p{padding:0;font-size:inherit}
+:where(.gren) input,:where(.gren) select,:where(.gren) textarea,:where(.gren) button{font:inherit;margin:0}
+:where(.gren) button{cursor:pointer}
+:where(.gren) .btn{display:inline-block;padding:.5rem 1rem;border-radius:9px;font-weight:600;line-height:1.5;text-align:center;border:1px solid transparent;cursor:pointer;gap:normal;box-shadow:none}
+:where(.gren) .btn-lg{padding:.75rem 1.5rem;font-size:1.1rem}
+.gren .container{width:100%;max-width:1320px;margin:0 auto;padding:0 12px}
+.gren .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 </style>
-<section class="hero" style="min-height:58vh"><div class="wrap"><div>
-<div class="chip sky" data-rv>Industry app · School Management</div>
-<h1 class="h1" data-rv>Your whole school,<br><span class='gx'>in one system.</span></h1>
-<p class="lead" data-rv style="font-size:18px;margin:24px 0 32px;max-width:580px">Enquiries, admissions, student records, attendance, timetables, exams, fees, library, transport and hostel beds in one database — so every office works from the same student record.</p>
-<div class="btns" data-rv><a class="btn primary" href="contact.html">Book a free consultation</a><a class="btn ghost" href="apps.html">All apps</a></div>
-</div></div></section>
+<link rel="stylesheet" href="assets/gren/css/school.css"></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
+<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html" class="on">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
+<div class="gren">
+                    
 
-<section><div class="wrap"><div class="grid g3 factrow appgrid"><div class="card" data-rv><h3>Access</h3><p>Any modern web browser — nothing to install at the school.</p></div><div class="card" data-rv><h3>Used by</h3><p>Principal, teachers, class coordinators and the accounts office.</p></div><div class="card" data-rv><h3>Accounting</h3><p>Every fee invoice is linked to a journal entry in accounting.</p></div></div></div></section>
+            
 
-<section class="light"><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip" data-rv>Everyday features</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">What the team uses daily</h2>
-<p data-rv style="margin:0;color:var(--mut)">The registers and records the team touches every day — in one database instead of separate spreadsheets.</p></div>
-<div class="grid g3 fgrid"><div class="card" data-rv><h3>Daily attendance</h3><p>Open the class sheet for a date, mark each student on one list, confirm. Totals are calculated per class.</p><p class="cap" style="margin:0">Used by: Class teachers</p></div><div class="card" data-rv><h3>Timetable &amp; periods</h3><p>Set periods once, then build each class's weekly timetable with subject, teacher and room per slot — double-booking is prevented.</p><p class="cap" style="margin:0">Used by: Academic coordinators</p></div><div class="card" data-rv><h3>Exams &amp; grade scales</h3><p>Create an exam against a grade scale, enter marks per subject; grades and pass/fail follow automatically.</p><p class="cap" style="margin:0">Used by: Teachers, exam coordinators</p></div><div class="card" data-rv><h3>Fees &amp; invoices</h3><p>Fee categories link to accounting products; structures bill students as invoices with paid / partially-paid status.</p><p class="cap" style="margin:0">Used by: Fee office, parents</p></div><div class="card" data-rv><h3>Library</h3><p>Catalogue by category with copy counts; issuing, returning and lost copies keep stock current in real time.</p><p class="cap" style="margin:0">Used by: Librarian</p></div><div class="card" data-rv><h3>Transport</h3><p>Vehicles, drivers, routes and stops in one place; each student carries an assigned route and pickup stop.</p><p class="cap" style="margin:0">Used by: Transport in-charge</p></div></div></div></section>
+            <div id="wrap" class="bsi-school-page">
 
-<section><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip sky" data-rv>Connected, not separate</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">Where departments meet</h2>
-<p data-rv style="margin:0;color:var(--mut)">The capabilities that link operations to accounting and management, instead of leaving each as its own island.</p></div>
-<div class="grid g3 appgrid"><div class="card" data-rv><div class="ico">✎</div><h3 style="margin:0 0 8px;font-size:17px">Admission with auto-enrolment</h3><p style="margin:0;font-size:14.5px">An enquiry becomes an application, moves through submitted → verified → approved, and enrolment creates the parent and student records with no re-typing.</p></div><div class="card" data-rv><div class="ico">✎</div><h3 style="margin:0 0 8px;font-size:17px">Fees tied to accounting</h3><p style="margin:0;font-size:14.5px">Confirming a fee invoice generates the matching journal entry; payments reconcile back automatically, so office and accounts always agree.</p></div><div class="card" data-rv><div class="ico">✎</div><h3 style="margin:0 0 8px;font-size:17px">Targeted notices</h3><p style="margin:0;font-size:14.5px">Circulars go to one class, one standard or the whole school through mail templates — not one blanket message to everyone.</p></div></div></div></section>
+                
+                <div class="bsi-sm" data-hostel3d-url="assets/gren/lib/bsi_hostel3d/hostel3d.js">
+                
+                <section id="hostel-3d" class="bsi-hero" data-bsi-hero="" aria-labelledby="bsi-sm-h1">
+                    <div class="bsi-hero__sticky">
+                        <img class="bsi-hero__poster" src="assets/gren/src/school_web_page/img/screenshots/hostel-2d-room-rack.webp" alt="BizNav School Management hostel dashboard: 2D room-rack board showing beds and occupancy" width="1024" height="414" fetchpriority="high" loading="lazy"/>
+                        <div class="bsi-hero__canvas" data-bsi-canvas="" aria-hidden="true"></div>
+                        <div class="bsi-hero__scrim" aria-hidden="true"></div>
+                        <div class="bsi-hero__vignette" aria-hidden="true"></div>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>How it works</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Admission to enrolment</h2>
-<div class="wfsteps"><div class="wfstep" data-rv><div class="wfn">1</div><div><h4>Enquiry</h4><p>A family's interest is logged and tracked through contacted, visited and interested.</p></div></div><div class="wfstep" data-rv><div class="wfn">2</div><div><h4>Application</h4><p>An interested enquiry converts into an admission application with documents.</p></div></div><div class="wfstep" data-rv><div class="wfn">3</div><div><h4>Verified &amp; approved</h4><p>The office confirms documents; the school approves the application.</p></div></div><div class="wfstep" data-rv><div class="wfn">4</div><div><h4>Enrolled</h4><p>Enrolment creates the linked parent and student records automatically.</p></div></div><div class="wfstep" data-rv><div class="wfn">5</div><div><h4>Hostel, if needed</h4><p>A bed is allocated wing → floor → room → bed, and the hostel fee invoice follows.</p></div></div></div></div></section>
+                        <div class="bsi-hero__chips" aria-hidden="true">
+                            <div class="bsi-chip" data-chip="wing"><span class="bsi-chip__pill"><i class="fa fa-building"></i><span>Wing A</span></span><span class="bsi-chip__stem"></span><span class="bsi-chip__dot"></span></div>
+                            <div class="bsi-chip" data-chip="floor"><span class="bsi-chip__pill"><i class="fa fa-bars"></i><span>Floor 3</span></span><span class="bsi-chip__stem"></span><span class="bsi-chip__dot"></span></div>
+                            <div class="bsi-chip" data-chip="room"><span class="bsi-chip__pill"><i class="fa fa-home"></i><span>Room 304 · 3 beds</span></span><span class="bsi-chip__stem"></span><span class="bsi-chip__dot"></span></div>
+                            <div class="bsi-chip" data-chip="bed"><span class="bsi-chip__pill"><i class="fa fa-bed"></i><span data-bed-text="">Bed B · Free</span></span><span class="bsi-chip__stem"></span><span class="bsi-chip__dot"></span></div>
+                        </div>
 
-<section><div class="wrap" style="text-align:center">
-<div class="chip sky" data-rv>Questions owners ask first</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Frequently asked</h2>
-<div class="qa"><div class="qaq" data-rv><h4>Do fees reach accounting?</h4><p>Yes — every fee invoice is linked to a journal entry, so payments recorded in either place stay in sync.</p></div><div class="qaq" data-rv><h4>How deep does hostel management go?</h4><p>Down to the bed: wings, floors, rooms and beds each tracked, with allocation, renewal and vacate history per student.</p></div><div class="qaq" data-rv><h4>How do parents stay informed?</h4><p>Targeted circulars by class or standard, and optional WhatsApp updates for attendance, marks and announcements.</p></div></div></div></section>
+                        <div class="bsi-hero__layer">
+                            <div class="bsi-wrap">
+                                <div class="bsi-hero__intro">
+                                    <p class="bsi-hero__eyebrow"><span class="bsi-hero__eyebrow-dot"></span>School ERP</p>
+                                    <h1 id="bsi-sm-h1">Your whole school, in <span class="bsx-script">one system</span></h1>
+                                    <p class="bsi-hero__lead">BizNav School Management runs admissions, attendance, fees, exams and hostels in one place, without spreadsheets or registers.</p>
+                                    <div class="bsi-hero__ctas">
+                                        <a class="bsi-btn bsi-btn--primary" href="contact.html">Book a Demo <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                                        <a class="bsi-btn bsi-btn--ghost" href="#hostel-3d" data-bsi-explore=""><i class="fa fa-cube" aria-hidden="true"></i> Walk through the hostel</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>More industries</div>
-<h2 class="h2" data-rv style="margin:14px 0 26px">Other apps, built the same way</h2>
-<div class="otherapps" data-rv><a href="app-hotel.html">⌂&nbsp; Hotel Management</a><a href="app-salon.html">✣&nbsp; Salon &amp; Spa</a><a href="app-attendance.html">◷&nbsp; Smart Attendance</a><a href="app-gym.html">◎&nbsp; Gym Management</a><a href="app-storeops.html">▣&nbsp; StoreOps — C-store &amp; Fuel</a><a href="app-carwash.html">⇄&nbsp; Car Wash</a><a href="app-travel.html">➤&nbsp; Tour &amp; Travel</a><a href="app-construction.html">⚒&nbsp; Construction</a><a href="app-lawfirm.html">§&nbsp; Law Firm</a><a href="app-carloan.html">€&nbsp; Car Loan</a><a href="app-restaurant.html">♨&nbsp; Restaurant</a></div>
-<p class="cap" style="margin:26px auto 0;max-width:560px">Example portfolio for this concept — the final BizNav app list and each app's scope are agreed together.</p></div></section>
-<section class="cta">
-<div class="ov"><div class="wrap"><img class="mark" src="assets/logo-white.svg" alt="BizNav" data-rv><h2 data-rv>Question not here?</h2><p data-rv style="max-width:540px;margin:16px auto 34px">Ask us directly — the intro consultation is free and without obligation.</p><div data-rv><a class="btn primary" href="contact.html">Book a free consultation</a></div></div></div></section>
+                        <div class="bsi-hero__layer bsi-hero__layer--caps">
+                            <div class="bsi-wrap">
+                                <h2 class="visually-hidden">Hostel management in 3D: wings, floors, rooms and beds</h2>
+                                <div class="bsi-caps">
+                                    <article class="bsi-cap">
+                                        <div class="bsi-cap__meta"><span>Hostel › Wing</span><span>01 / 05</span></div>
+                                        <h3>Every bed has an address</h3>
+                                        <p>Hostels are organised as wing › floor › room › bed.</p>
+                                    </article>
+                                    <article class="bsi-cap">
+                                        <div class="bsi-cap__meta"><span>Wing › Floor</span><span>02 / 05</span></div>
+                                        <h3>See occupancy at a glance</h3>
+                                        <p>Each window is a room. A warm glow means it is occupied.</p>
+                                        <ul class="bsi-legend">
+                                            <li><span style="background:#4a5a78;"></span>Vacant</li>
+                                            <li><span style="background:#e39a52;"></span>Half occupied</li>
+                                            <li><span style="background:#ffc274;"></span>Full</li>
+                                        </ul>
+                                    </article>
+                                    <article class="bsi-cap">
+                                        <div class="bsi-cap__meta"><span>Floor › Beds</span><span>03 / 05</span></div>
+                                        <h3>Every bed, every status</h3>
+                                        <p>Free, reserved and occupied beds in one view.</p>
+                                        <ul class="bsi-legend">
+                                            <li><span style="background:#b8c4d3;"></span>Free</li>
+                                            <li><span style="background:#e0a860;"></span>Reserved</li>
+                                            <li><span style="background:#7F9AAE;"></span>Occupied</li>
+                                        </ul>
+                                    </article>
+                                    <article class="bsi-cap">
+                                        <div class="bsi-cap__meta"><span>Room 304</span><span>04 / 05</span></div>
+                                        <h3>Room facilities, priced per room</h3>
+                                        <p>Paid facilities are priced per room, separate from the room fee.</p>
+                                    </article>
+                                    <article class="bsi-cap">
+                                        <div class="bsi-cap__meta"><span>Bed B</span><span>05 / 05</span></div>
+                                        <h3>Allocate. Invoice follows.</h3>
+                                        <p>One student, one bed. The hostel fee invoice is generated automatically.</p>
+                                        <div class="bsi-cap__done">
+                                            <span class="bsi-cap__check"><i class="fa fa-check" aria-hidden="true"></i></span>
+                                            <div><strong>Allocated</strong><small>Fee invoice generated</small></div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ol class="bsi-crumbs" aria-label="Hostel walkthrough progress">
+                            <li><i class="fa fa-building" aria-hidden="true"></i> Hostel</li>
+                            <li>Wing A</li>
+                            <li>Floor 3</li>
+                            <li>Room 304</li>
+                            <li>Bed B</li>
+                        </ol>
+
+                        <div class="bsi-mode" role="group" aria-label="3D scene lighting">
+                            <button type="button" class="bsi-mode__btn" data-mode="Dusk" aria-pressed="false"><i class="fa fa-moon-o" aria-hidden="true"></i> Dusk</button>
+                            <button type="button" class="bsi-mode__btn is-active" data-mode="Day" aria-pressed="true"><i class="fa fa-sun-o" aria-hidden="true"></i> Day</button>
+                        </div>
+
+                        <div class="bsi-hero__hint" aria-hidden="true"><span class="bsi-hero__mouse"><span></span></span>Scroll to walk through the hostel</div>
+                    </div>
+                </section>
+
+                
+                <section id="what-is-biznav-school-management" class="bsi-about" aria-labelledby="bsi-what-is">
+                    <div class="bsi-wrap bsi-about__grid">
+                        <div>
+                            <p class="bsi-eyebrow">School ERP</p>
+                            <h2 id="bsi-what-is" class="bsi-h2">What is BizNav School Management?</h2>
+                            <p class="bsi-about__answer">BizNav School Management is a school ERP application built by BizNav. It keeps enquiries, admissions, student records, attendance, timetables, exams, fees, library, transport, notices and hostel beds in one database, so every office works from the same student record.</p>
+                        </div>
+                        <dl class="bsi-facts">
+                            <div><dt>Access</dt><dd>Any modern web browser</dd></div>
+                            <div><dt>Used by</dt><dd>Principal, teachers, class coordinators and the accounts office</dd></div>
+                            <div><dt>Accounting</dt><dd>Every fee invoice is linked to a journal entry in accounting</dd></div>
+                            <div><dt>Malaysian compliance</dt><dd>MyKid/NRIC, APDM ID and MOE school code on every student record</dd></div>
+                            <div><dt>Hostel</dt><dd>Wing, floor, room and bed allocation with a 2D room board and 3D building map</dd></div>
+                        </dl>
+                    </div>
+                </section>
+                </div>
+
+                
+                <div class="bsi-snap-scroll" id="bsi-snap-scroll">
+
+                
+                <header class="bsi-hero" id="bsi-hero-top">
+                    <div class="container">
+                    <div class="bsi-hero__grid">
+                        <div class="bsi-hero__copy">
+                            <p class="bsi-eyebrow">Less paperwork, more teaching</p>
+                            
+                            <h2 class="bsi-hero__title">One system to run admissions, attendance, fees and hostels for your school</h2>
+                            <p class="bsi-hero__lead">
+                                One Odoo application replacing spreadsheets and registers, covering
+                                admissions, attendance, fees, exams, library, transport and hostel allocation.
+                            </p>
+                            <div class="bsi-hero__actions">
+                                <a href="contact.html" class="btn bsi-btn-plum btn-lg">Book a Demo <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                                <a href="#basic-features" class="btn bsi-btn-ghost btn-lg">Explore the features</a>
+                            </div>
+                        </div>
+                        <div class="bsi-hero__visual">
+                            
+                            <div class="bsi-carousel bsi-carousel--hero" id="screenshots" data-bsi-carousel="true" role="region" aria-roledescription="carousel" aria-label="Product screenshots" tabindex="0">
+                                <div class="bsi-carousel__viewport">
+                                    <div class="bsi-carousel__browser-bar" aria-hidden="true">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                    <div class="bsi-carousel__stage">
+                                        <ul class="bsi-carousel__track">
+                                            <li class="bsi-carousel__slide is-active" aria-roledescription="slide" aria-label="1 of 5" aria-hidden="false" data-bsi-title="Hostel 3D building" data-bsi-desc="Rooms glow by occupancy across wings and floors.">
+                                                <figure>
+                                                    <img src="assets/gren/src/school_web_page/img/screenshots/hostel-3d-building.png" width="1024" height="414" alt="Hostel dashboard 3D building visualization showing rooms as glowing windows, with occupied rooms shown by a warm glow across three floors" loading="eager" decoding="async" fetchpriority="high"/>
+                                                </figure>
+                                            </li>
+                                            <li class="bsi-carousel__slide" aria-roledescription="slide" aria-label="2 of 5" aria-hidden="true" data-bsi-title="2D room rack" data-bsi-desc="Bed-level board with status colours and room fees.">
+                                                <figure>
+                                                    <img src="assets/gren/src/school_web_page/img/screenshots/hostel-2d-room-rack.webp" width="1848" height="728" alt="Hostel dashboard 2D room rack board showing beds A, B and C per room with occupancy status colours and room fees" loading="lazy" decoding="async"/>
+                                                </figure>
+                                            </li>
+                                            <li class="bsi-carousel__slide" aria-roledescription="slide" aria-label="3 of 5" aria-hidden="true" data-bsi-title="Key metrics" data-bsi-desc="Students, staff, fees and enquiries at a glance.">
+                                                <figure>
+                                                    <img src="assets/gren/src/school_web_page/img/screenshots/dashboard-key-metrics.webp" width="1400" height="657" alt="Executive dashboard key metrics cards showing active students, faculty and staff, fees collected, open inquiries and academic average" loading="lazy" decoding="async"/>
+                                                </figure>
+                                            </li>
+                                            <li class="bsi-carousel__slide" aria-roledescription="slide" aria-label="4 of 5" aria-hidden="true" data-bsi-title="Admissions &amp; fees" data-bsi-desc="Trend and fee-status charts for management review.">
+                                                <figure>
+                                                    <img src="assets/gren/src/school_web_page/img/screenshots/dashboard-analytics.webp" width="1400" height="329" alt="Executive dashboard analytics charts: admissions trend line chart and fee status donut chart" loading="lazy" decoding="async"/>
+                                                </figure>
+                                            </li>
+                                            <li class="bsi-carousel__slide" aria-roledescription="slide" aria-label="5 of 5" aria-hidden="true" data-bsi-title="Enquiry pipeline" data-bsi-desc="From enquiry to enrolment in one dashboard view.">
+                                                <figure>
+                                                    <img src="assets/gren/src/school_web_page/img/screenshots/dashboard-pipeline-enrolment.webp" width="1400" height="329" alt="Executive dashboard enquiry pipeline bar chart and enrolment status donut chart" loading="lazy" decoding="async"/>
+                                                </figure>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <p class="bsi-carousel__caption" aria-live="polite">
+                                    <strong class="bsi-carousel__caption-title">Hostel 3D building</strong>
+                                    <span class="bsi-carousel__caption-desc">Rooms glow by occupancy across wings and floors.</span>
+                                </p>
+                                <div class="bsi-carousel__rail" role="tablist" aria-label="Choose product screen">
+                                    <button type="button" class="bsi-carousel__chip is-active" role="tab" aria-selected="true" data-bsi-slide="0">
+                                        <span class="bsi-carousel__chip-label">Hostel 3D</span>
+                                        <span class="bsi-carousel__chip-meter" aria-hidden="true"><span class="bsi-carousel__chip-fill"></span></span>
+                                    </button>
+                                    <button type="button" class="bsi-carousel__chip" role="tab" aria-selected="false" data-bsi-slide="1">
+                                        <span class="bsi-carousel__chip-label">Room rack</span>
+                                        <span class="bsi-carousel__chip-meter" aria-hidden="true"><span class="bsi-carousel__chip-fill"></span></span>
+                                    </button>
+                                    <button type="button" class="bsi-carousel__chip" role="tab" aria-selected="false" data-bsi-slide="2">
+                                        <span class="bsi-carousel__chip-label">Metrics</span>
+                                        <span class="bsi-carousel__chip-meter" aria-hidden="true"><span class="bsi-carousel__chip-fill"></span></span>
+                                    </button>
+                                    <button type="button" class="bsi-carousel__chip" role="tab" aria-selected="false" data-bsi-slide="3">
+                                        <span class="bsi-carousel__chip-label">Analytics</span>
+                                        <span class="bsi-carousel__chip-meter" aria-hidden="true"><span class="bsi-carousel__chip-fill"></span></span>
+                                    </button>
+                                    <button type="button" class="bsi-carousel__chip" role="tab" aria-selected="false" data-bsi-slide="4">
+                                        <span class="bsi-carousel__chip-label">Pipeline</span>
+                                        <span class="bsi-carousel__chip-meter" aria-hidden="true"><span class="bsi-carousel__chip-fill"></span></span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </header>
+
+                
+                <section class="bsi-section bsi-trust" aria-labelledby="trust-heading">
+                    <div class="container">
+                        <h2 id="trust-heading" class="bsi-section__title">Everything a school office does today, in one Odoo app</h2>
+                        <div class="bsi-trust__layout">
+                            <div class="bsi-trust__visual" role="img" aria-label="Animated story reel of four school-office flows: one student record, fees linked to accounting, hostel bed allocation, and Malaysian compliance IDs">
+                                <div class="bsi-demo-anim bsi-trust__anim">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="20 20 420 360" focusable="false" aria-hidden="true">
+                                        <line x1="42" y1="48" x2="42" y2="352" stroke="#E9EEF2" stroke-width="4" stroke-linecap="round"></line>
+                                        <rect class="bsi-trust-traveler" x="36" y="40" width="12" height="56" rx="6" fill="#54768E"></rect>
+
+                                        <g class="bsi-trust-row bsi-trust-row--1">
+                                            <circle class="bsi-trust-dot bsi-trust-dot--1" cx="42" cy="68" r="10" fill="#54768E"></circle>
+                                            <text x="42" y="72" text-anchor="middle" font-size="10" font-family="Work Sans, sans-serif" fill="#ffffff" font-weight="700">1</text>
+                                            <rect class="bsi-trust-card bsi-trust-card--1" x="68" y="28" width="360" height="80" rx="14" fill="#f6f8f7" stroke="#e8eaed"></rect>
+                                            <text x="86" y="52" font-size="13" font-family="Work Sans, sans-serif" fill="#141E2D" font-weight="600">One record, start to finish</text>
+                                            <rect class="bsi-trust-chip bsi-trust-chip--1a" x="86" y="64" width="70" height="28" rx="8" fill="#E9EEF2"></rect>
+                                            <text x="121" y="82" text-anchor="middle" font-size="11" font-family="Work Sans, sans-serif" fill="#3E5A6E">Enquiry</text>
+                                            <path d="M162 78 H178" stroke="#7F9AAE" stroke-width="2"></path>
+                                            <polygon points="178,74 186,78 178,82" fill="#7F9AAE"></polygon>
+                                            <rect class="bsi-trust-chip bsi-trust-chip--1b" x="190" y="64" width="70" height="28" rx="8" fill="#E9EEF2"></rect>
+                                            <text x="225" y="82" text-anchor="middle" font-size="11" font-family="Work Sans, sans-serif" fill="#3E5A6E">Apply</text>
+                                            <path d="M266 78 H282" stroke="#7F9AAE" stroke-width="2"></path>
+                                            <polygon points="282,74 290,78 282,82" fill="#7F9AAE"></polygon>
+                                            <rect class="bsi-trust-chip bsi-trust-chip--1c" x="294" y="64" width="78" height="28" rx="8" fill="#E9EEF2"></rect>
+                                            <text x="333" y="82" text-anchor="middle" font-size="11" font-family="Work Sans, sans-serif" fill="#3E5A6E">Student</text>
+                                        </g>
+
+                                        <g class="bsi-trust-row bsi-trust-row--2">
+                                            <circle class="bsi-trust-dot bsi-trust-dot--2" cx="42" cy="156" r="10" fill="#BCC9D3"></circle>
+                                            <text x="42" y="160" text-anchor="middle" font-size="10" font-family="Work Sans, sans-serif" fill="#ffffff" font-weight="700">2</text>
+                                            <rect class="bsi-trust-card bsi-trust-card--2" x="68" y="116" width="360" height="80" rx="14" fill="#f6f8f7" stroke="#e8eaed"></rect>
+                                            <text x="86" y="140" font-size="13" font-family="Work Sans, sans-serif" fill="#141E2D" font-weight="600">Fees tied to accounting</text>
+                                            <rect class="bsi-trust-chip bsi-trust-chip--2a" x="86" y="152" width="88" height="28" rx="8" fill="#E9EEF2"></rect>
+                                            <text x="130" y="170" text-anchor="middle" font-size="11" font-family="Work Sans, sans-serif" fill="#3E5A6E">Fee invoice</text>
+                                            <rect class="bsi-trust-link" x="186" y="163" width="54" height="6" rx="3" fill="#7F9AAE"></rect>
+                                            <rect class="bsi-trust-chip bsi-trust-chip--2b" x="252" y="152" width="96" height="28" rx="8" fill="#E9EEF2"></rect>
+                                            <text x="300" y="170" text-anchor="middle" font-size="11" font-family="Work Sans, sans-serif" fill="#3E5A6E">Journal entry</text>
+                                        </g>
+
+                                        <g class="bsi-trust-row bsi-trust-row--3">
+                                            <circle class="bsi-trust-dot bsi-trust-dot--3" cx="42" cy="244" r="10" fill="#BCC9D3"></circle>
+                                            <text x="42" y="248" text-anchor="middle" font-size="10" font-family="Work Sans, sans-serif" fill="#ffffff" font-weight="700">3</text>
+                                            <rect class="bsi-trust-card bsi-trust-card--3" x="68" y="204" width="360" height="80" rx="14" fill="#f6f8f7" stroke="#e8eaed"></rect>
+                                            <text x="86" y="228" font-size="13" font-family="Work Sans, sans-serif" fill="#141E2D" font-weight="600">Hostel down to the bed</text>
+                                            <rect x="86" y="240" width="58" height="28" rx="8" fill="#E9EEF2"></rect>
+                                            <text x="115" y="258" text-anchor="middle" font-size="11" font-family="Work Sans, sans-serif" fill="#3E5A6E">Wing</text>
+                                            <rect x="152" y="240" width="58" height="28" rx="8" fill="#E9EEF2"></rect>
+                                            <text x="181" y="258" text-anchor="middle" font-size="11" font-family="Work Sans, sans-serif" fill="#3E5A6E">Floor</text>
+                                            <rect x="218" y="240" width="58" height="28" rx="8" fill="#E9EEF2"></rect>
+                                            <text x="247" y="258" text-anchor="middle" font-size="11" font-family="Work Sans, sans-serif" fill="#3E5A6E">Room</text>
+                                            <rect class="bsi-trust-bed bsi-trust-bed--1" x="300" y="240" width="28" height="12" rx="3" fill="#e8eaed"></rect>
+                                            <rect class="bsi-trust-bed bsi-trust-bed--2" x="336" y="240" width="28" height="12" rx="3" fill="#e8eaed"></rect>
+                                            <rect class="bsi-trust-bed bsi-trust-bed--3" x="300" y="256" width="28" height="12" rx="3" fill="#e8eaed"></rect>
+                                            <rect class="bsi-trust-bed bsi-trust-bed--4" x="336" y="256" width="28" height="12" rx="3" fill="#e8eaed"></rect>
+                                        </g>
+
+                                        <g class="bsi-trust-row bsi-trust-row--4">
+                                            <circle class="bsi-trust-dot bsi-trust-dot--4" cx="42" cy="332" r="10" fill="#BCC9D3"></circle>
+                                            <text x="42" y="336" text-anchor="middle" font-size="10" font-family="Work Sans, sans-serif" fill="#ffffff" font-weight="700">4</text>
+                                            <rect class="bsi-trust-card bsi-trust-card--4" x="68" y="292" width="360" height="80" rx="14" fill="#f6f8f7" stroke="#e8eaed"></rect>
+                                            <text x="86" y="316" font-size="13" font-family="Work Sans, sans-serif" fill="#141E2D" font-weight="600">Malaysia-compliance ready</text>
+                                            <rect class="bsi-trust-id bsi-trust-id--1" x="86" y="328" width="72" height="28" rx="8" fill="#E9EEF2"></rect>
+                                            <text x="122" y="346" text-anchor="middle" font-size="11" font-family="Work Sans, sans-serif" fill="#3E5A6E">MyKid</text>
+                                            <rect class="bsi-trust-id bsi-trust-id--2" x="166" y="328" width="72" height="28" rx="8" fill="#E9EEF2"></rect>
+                                            <text x="202" y="346" text-anchor="middle" font-size="11" font-family="Work Sans, sans-serif" fill="#3E5A6E">NRIC</text>
+                                            <rect class="bsi-trust-id bsi-trust-id--3" x="246" y="328" width="58" height="28" rx="8" fill="#E9EEF2"></rect>
+                                            <text x="275" y="346" text-anchor="middle" font-size="11" font-family="Work Sans, sans-serif" fill="#3E5A6E">APDM</text>
+                                            <rect class="bsi-trust-id bsi-trust-id--4" x="312" y="328" width="72" height="28" rx="8" fill="#E9EEF2"></rect>
+                                            <text x="348" y="346" text-anchor="middle" font-size="11" font-family="Work Sans, sans-serif" fill="#3E5A6E">MOE</text>
+                                        </g>
+                                    </svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="bsi-demo-anim__poster" viewBox="20 20 420 360" focusable="false" aria-hidden="true">
+                                        <line x1="42" y1="48" x2="42" y2="352" stroke="#E9EEF2" stroke-width="4" stroke-linecap="round"></line>
+                                        <circle cx="42" cy="68" r="10" fill="#54768E"></circle>
+                                        <circle cx="42" cy="156" r="10" fill="#54768E"></circle>
+                                        <circle cx="42" cy="244" r="10" fill="#54768E"></circle>
+                                        <circle cx="42" cy="332" r="10" fill="#54768E"></circle>
+                                        <rect x="68" y="28" width="360" height="80" rx="14" fill="#f6f8f7" stroke="#e8eaed"></rect>
+                                        <text x="86" y="74" font-size="14" font-family="Work Sans, sans-serif" fill="#141E2D" font-weight="600">1 · One record, start to finish</text>
+                                        <rect x="68" y="116" width="360" height="80" rx="14" fill="#f6f8f7" stroke="#e8eaed"></rect>
+                                        <text x="86" y="162" font-size="14" font-family="Work Sans, sans-serif" fill="#141E2D" font-weight="600">2 · Fees tied to accounting</text>
+                                        <rect x="68" y="204" width="360" height="80" rx="14" fill="#f6f8f7" stroke="#e8eaed"></rect>
+                                        <text x="86" y="250" font-size="14" font-family="Work Sans, sans-serif" fill="#141E2D" font-weight="600">3 · Hostel down to the bed</text>
+                                        <rect x="68" y="292" width="360" height="80" rx="14" fill="#f6f8f7" stroke="#e8eaed"></rect>
+                                        <text x="86" y="338" font-size="14" font-family="Work Sans, sans-serif" fill="#141E2D" font-weight="600">4 · Malaysia-compliance ready</text>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="bsi-trust__grid">
+                                <div class="bsi-trust__item">
+                                    <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-sitemap"></i></span>
+                                    <h3>One record, start to finish</h3>
+                                    <p>An admission enquiry becomes an application, and an approved application creates the student and parent record automatically, with no re-typing.</p>
+                                </div>
+                                <div class="bsi-trust__item">
+                                    <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-calculator"></i></span>
+                                    <h3>Fees tied to accounting</h3>
+                                    <p>Every fee invoice is linked to a journal entry, so the accounts team and the school office always see the same payment status.</p>
+                                </div>
+                                <div class="bsi-trust__item">
+                                    <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-building"></i></span>
+                                    <h3>Hostel down to the bed</h3>
+                                    <p>Hostels are modelled as wings, floors, rooms and individual beds, with allocation, renewal and vacate tracked as a full history per student.</p>
+                                </div>
+                                <div class="bsi-trust__item">
+                                    <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-id-card"></i></span>
+                                    <h3>Malaysia-compliance ready</h3>
+                                    <p>MyKid/NRIC, APDM ID and the MOE school code are first-class fields on every student record from day one, not bolted-on custom fields.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section class="bsi-section" id="basic-features" aria-labelledby="basic-heading">
+                    <div class="container">
+                        <p class="bsi-eyebrow">Day-to-day school operations</p>
+                        <h2 id="basic-heading" class="bsi-section__title">Basic features every school needs</h2>
+                        <p class="bsi-section__lead">The foundation of the system: the registers and records that teachers, class coordinators and the accounts office use every day.</p>
+                        <div class="bsi-card-grid">
+                            <article class="bsi-card">
+                                <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-check-square-o"></i></span>
+                                <h3>Daily attendance</h3>
+                                <p class="bsi-card__desc">Open the class attendance sheet for a date, mark each student present or absent on one list, then confirm. Present, absent and total counts are calculated automatically for the class.</p>
+                                <p class="bsi-card__meta">Used by: class teachers · Benefit: a confirmed, dated attendance record per class instead of a paper register.</p>
+                            </article>
+                            <article class="bsi-card">
+                                <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-calendar"></i></span>
+                                <h3>Timetable & periods</h3>
+                                <p class="bsi-card__desc">Set school periods with start times, end times and recess once, then build each class weekly timetable by assigning a subject, teacher and room to every period across every weekday.</p>
+                                <p class="bsi-card__meta">Used by: academic coordinators, teachers · Benefit: one weekly class schedule with built-in double-booking prevention.</p>
+                            </article>
+                            <article class="bsi-card">
+                                <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-pencil-square-o"></i></span>
+                                <h3>Examinations & grade scales</h3>
+                                <p class="bsi-card__desc">Create an exam against an exam type and grade scale, load students from the active class, and enter theory and practical marks per subject. Grades and pass or fail follow automatically.</p>
+                                <p class="bsi-card__meta">Used by: teachers, exam coordinators · Benefit: consistent grading across subjects without manual grade look-ups.</p>
+                            </article>
+                            <article class="bsi-card">
+                                <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-money"></i></span>
+                                <h3>Fee structure & invoices</h3>
+                                <p class="bsi-card__desc">Link fee categories to accounting products, combine them into a fee structure with line items, and bill students as fee invoices that support paid, partially paid or confirmed status.</p>
+                                <p class="bsi-card__meta">Used by: accounts/fee office, parents · Benefit: a clear itemised fee record per student that reconciles with accounting.</p>
+                            </article>
+                            <article class="bsi-card">
+                                <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-book"></i></span>
+                                <h3>Library</h3>
+                                <p class="bsi-card__desc">Catalogue books by category with total copy counts. Issuing a book reduces availability; returning or marking a copy lost updates the count again so library stock always stays current.</p>
+                                <p class="bsi-card__meta">Used by: librarian, students/parents · Benefit: real-time visibility of copies that are issued, returned or lost.</p>
+                            </article>
+                            <article class="bsi-card">
+                                <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-bus"></i></span>
+                                <h3>Transport</h3>
+                                <p class="bsi-card__desc">Record vehicles, drivers, attendants, routes and stops in one place, then mark any student as a transport user with a specific assigned route and pickup stop across the school.</p>
+                                <p class="bsi-card__meta">Used by: transport in-charge, admin office · Benefit: one place to see which students use which vehicle and stop.</p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section class="bsi-section bsi-section--tint" id="special-features" aria-labelledby="special-heading">
+                    <div class="container">
+                        <p class="bsi-eyebrow">Beyond basic record-keeping</p>
+                        <h2 id="special-heading" class="bsi-section__title">Special features that connect departments</h2>
+                        <p class="bsi-section__lead">These capabilities link the front office, accounts and communication together instead of leaving them as separate spreadsheets.</p>
+                        <div class="bsi-card-grid bsi-card-grid--3">
+                            <article class="bsi-card bsi-card--glass">
+                                <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-user-plus"></i></span>
+                                <h3>Admission workflow with auto-enrolment</h3>
+                                <p class="bsi-card__desc">A prospective family starts as an enquiry, then converts into a full admission application. It moves through submitted, verified and approved stages, and enrolment creates linked parent and student records without front-office re-keying.</p>
+                            </article>
+                            <article class="bsi-card bsi-card--glass">
+                                <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-link"></i></span>
+                                <h3>Fee-to-accounting integration</h3>
+                                <p class="bsi-card__desc">Confirming a fee invoice can generate the matching accounting journal entry. Payments and reconciliation are read back automatically, updating the invoice between confirmed, partially paid and paid without any duplicate manual entry.</p>
+                            </article>
+                            <article class="bsi-card bsi-card--glass">
+                                <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-bullhorn"></i></span>
+                                <h3>Targeted notices & circulars</h3>
+                                <p class="bsi-card__desc">A circular can be targeted by medium, standard or class and published with a mail template, so only the relevant students and parents are notified instead of sending one blanket message out to the whole school community.</p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                
+                
+                <section class="bsi-section bsi-video-section" id="module-overview" aria-labelledby="video-heading">
+                    <div class="container">
+                        <div class="bsi-video__grid">
+                            <div class="bsi-video__media">
+                                <div class="bsi-video__frame">
+                                    <video class="bsi-video__player" controls="controls" preload="metadata" playsinline="playsinline" poster="assets/gren/src/school_web_page/video/school_demo-poster.jpg" width="1920" height="1080" aria-label="Walkthrough of the School dashboard and Hostel dashboard">
+                                        <source src="assets/gren/src/school_web_page/video/school_demo.mp4" type="video/mp4"/>
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            </div>
+                            <div class="bsi-video__copy">
+                                <p class="bsi-eyebrow">Dashboard walkthrough</p>
+                                <h2 id="video-heading" class="bsi-section__title">School & Hostel dashboards</h2>
+                                <h3 class="bsi-video__subhead">School dashboard</h3>
+                                <ul class="bsi-check-list">
+                                    <li>Students, staff and fee collection at a glance</li>
+                                    <li>Admissions and enquiry status in simple charts</li>
+                                    <li>Class results, attendance and library alerts</li>
+                                </ul>
+                                <h3 class="bsi-video__subhead">Hostel dashboard</h3>
+                                <ul class="bsi-check-list">
+                                    <li>Free, reserved and occupied beds in one view</li>
+                                    <li>2D room board and 3D building occupancy map</li>
+                                    <li>Search a student or bed and open its details</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section class="bsi-section" id="unique-features" aria-labelledby="unique-heading">
+                    <div class="container">
+                        <p class="bsi-eyebrow">What sets this system apart</p>
+                        <h2 id="unique-heading" class="bsi-section__title">Genuinely distinctive capabilities</h2>
+                        <p class="bsi-section__lead">Most school software stops at "hostel: yes/no". This system goes further where it matters.</p>
+                        <div class="bsi-card-grid bsi-card-grid--3">
+                            <article class="bsi-card">
+                                <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-bed"></i></span>
+                                <h3>Bed-level hostel allocation with renewal history</h3>
+                                <p>Hostel buildings are modelled as hostel → wing → floor → room → bed, and each room can carry its own paid facilities. Every allocation moves through a full lifecycle, and each renewal links back to the last one, building a complete occupancy history per bed, not just a yes/no flag.</p>
+                            </article>
+                            <article class="bsi-card">
+                                <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-dashboard"></i></span>
+                                <h3>Leadership KPI dashboard</h3>
+                                <p>A single dashboard brings together academic toppers, class-wise academic averages, the admissions and enquiry pipeline, fee-collection status, overdue library books and hostel occupancy, so a principal does not have to open six different lists to see how the school is doing this term.</p>
+                            </article>
+                            <article class="bsi-card">
+                                <span class="bsi-icon-tile" aria-hidden="true"><i class="fa fa-flag"></i></span>
+                                <h3>Malaysian-compliance student fields</h3>
+                                <p>The student's MyKid/NRIC number, APDM ID (Aplikasi Pangkalan Data Murid, the Ministry of Education student database) and MOE school code are built into every student record from day one, alongside category and medical details, fields most generic school software leaves out entirely or bolts on later as free-text notes.</p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                
+                
+                <section class="bsi-section" id="connected-school" aria-labelledby="connected-heading">
+                    <div class="container">
+                        <p class="bsi-eyebrow">Off paper, in real time</p>
+                        <h2 id="connected-heading" class="bsi-section__title">Parents in the loop, attendance without the register</h2>
+                        <p class="bsi-section__lead">Two features that take the school day off paper: updates that reach parents where they already read their messages, and attendance that records itself.</p>
+
+                        
+                        <div class="bsi-duo">
+                            <div class="bsi-duo__copy">
+                                <h3>WhatsApp parent communication</h3>
+                                <p>Stay connected with parents through WhatsApp. Schools can easily share student attendance, test marks, important announcements and other updates directly with parents, keeping them informed in real time.</p>
+                                <ul class="bsi-duo__list">
+                                    <li><strong>Attendance</strong> the moment the register closes for the day</li>
+                                    <li><strong>Test and exam marks</strong> as soon as results are published</li>
+                                    <li><strong>Circulars, holidays and fee reminders</strong> to one class or the whole school</li>
+                                </ul>
+                            </div>
+                            <div class="bsi-duo__visual">
+                                <p class="visually-hidden">Animation: the school broadcasts a daily update to 420 parents. A parent's phone then receives three WhatsApp messages in turn: the day's attendance, a unit-test result and an Annual Day announcement, and the parent replies to confirm.</p>
+                                <div class="bsi-wa" data-bsi-wa="" aria-hidden="true">
+                                    <div class="bsi-wa__console">
+                                        <div class="bsi-wa__console-head"><span class="bsi-wa__live"></span>Broadcast</div>
+                                        <p class="bsi-wa__console-sub">Class 8-B · daily update</p>
+                                        <div class="bsi-wa__track"><span class="bsi-wa__fill"></span></div>
+                                        <div class="bsi-wa__reach"><strong data-wa-count="420">0</strong> parents reached</div>
+                                        <span class="bsi-wa__plane"><i class="fa fa-paper-plane" aria-hidden="true"></i></span>
+                                    </div>
+
+                                    <div class="bsi-wa__phone">
+                                        <span class="bsi-wa__notch"></span>
+                                        <div class="bsi-wa__bar">
+                                            <span class="bsi-wa__avatar">SB</span>
+                                            <span class="bsi-wa__who"><strong>Seri Bestari School</strong><em>school account</em></span>
+                                            <span class="bsi-wa__unread" data-wa-unread="">1</span>
+                                        </div>
+                                        <div class="bsi-wa__thread">
+                                          <div class="bsi-wa__scroll">
+                                            <div class="bsi-wa__day">Today</div>
+
+                                            <div class="bsi-wa__msg" data-wa-msg="1">
+                                                <span class="bsi-wa__tag">Attendance</span>
+                                                <p><strong>Amir Hakimi</strong> was marked <b>present</b> today, all 8 periods.</p>
+                                                <span class="bsi-wa__periods">
+                                                    <i data-p="1"></i><i data-p="2"></i><i data-p="3"></i><i data-p="4"></i><i data-p="5"></i><i data-p="6"></i><i data-p="7"></i><i data-p="8"></i>
+                                                </span>
+                                                <span class="bsi-wa__meta">08:42 <i class="fa fa-check" aria-hidden="true"></i><i class="fa fa-check" aria-hidden="true"></i></span>
+                                            </div>
+
+                                            <div class="bsi-wa__msg" data-wa-msg="2">
+                                                <span class="bsi-wa__tag">Marks</span>
+                                                <p>Unit Test 2 · Mathematics</p>
+                                                <span class="bsi-wa__score"><b>46</b> / 50</span>
+                                                <span class="bsi-wa__meter"><i class="bsi-wa__meter-fill"></i><i class="bsi-wa__meter-avg"></i></span>
+                                                <span class="bsi-wa__legend">class average 38</span>
+                                                <span class="bsi-wa__meta">14:05 <i class="fa fa-check" aria-hidden="true"></i><i class="fa fa-check" aria-hidden="true"></i></span>
+                                            </div>
+
+                                            <div class="bsi-wa__msg" data-wa-msg="3">
+                                                <span class="bsi-wa__tag">Announcement</span>
+                                                <p>Annual Day is on <b>14 February</b>. Please confirm two seats by Friday.</p>
+                                                <span class="bsi-wa__chips"><em>Confirm</em><em>Later</em></span>
+                                                <span class="bsi-wa__meta">16:30 <i class="fa fa-check" aria-hidden="true"></i><i class="fa fa-check" aria-hidden="true"></i></span>
+                                            </div>
+
+                                            <div class="bsi-wa__msg bsi-wa__msg--out" data-wa-msg="4">
+                                                <p>Confirmed, thank you</p>
+                                                <span class="bsi-wa__meta">16:31 <i class="fa fa-check" aria-hidden="true"></i><i class="fa fa-check" aria-hidden="true"></i></span>
+                                            </div>
+
+                                            <div class="bsi-wa__typing" data-wa-typing=""><span></span><span></span><span></span></div>
+                                          </div>
+                                        </div>
+                                        <div class="bsi-wa__composer"><span>Message</span><i class="fa fa-microphone" aria-hidden="true"></i></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="bsi-duo bsi-duo--flip">
+                            <div class="bsi-duo__copy">
+                                <h3>Smart biometric attendance</h3>
+                                <p>Simplify attendance management with real-time biometric attendance for teachers and staff. Schools can use that attendance data to accurately calculate salaries, working hours, or hourly wages for visiting and external faculty.</p>
+                                <p>Biometric attendance works for students too, so the traditional attendance register is no longer needed. Teachers save the time they spent calling the roll and spend it on teaching, while the system records and manages attendance on its own.</p>
+                                <ul class="bsi-duo__list">
+                                    <li><strong>Staff and visiting faculty</strong> punch in and out; hours roll straight into payroll</li>
+                                    <li><strong>Hourly wages</strong> calculated from the logged time, not from a handwritten sheet</li>
+                                    <li><strong>Students</strong> marked automatically, with no register to collect or re-enter</li>
+                                </ul>
+                            </div>
+                            <div class="bsi-duo__visual">
+                                <p class="visually-hidden">Animation: a finger is scanned and matched on a biometric device, three punch-in entries appear in the day's log, a ring fills to show 41 of 42 students present, and the week's payable amount for a visiting teacher is calculated from the hours recorded.</p>
+                                <div class="bsi-bio" data-bsi-bio="" aria-hidden="true">
+                                    <div class="bsi-bio__device">
+                                        <div class="bsi-bio__scanner">
+                                            <span class="bsi-bio__ring" data-ring="1"></span>
+                                            <span class="bsi-bio__ring" data-ring="2"></span>
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 155" aria-hidden="true">
+                                    <defs><clipPath id="bsi-bio-fp"><path d="M60 6C86 6 106 30 106 66C106 106 88 148 60 148C32 148 14 106 14 66C14 30 34 6 60 6Z"></path></clipPath></defs>
+                                    <g class="bsi-bio__ridges" clip-path="url(#bsi-bio-fp)" fill="none" stroke-linecap="round" stroke-width="2.7">
+                                        <path pathLength="1" d="M60.0 73.3L59.8 73.2L59.5 73.2L59.3 73.2L59.1 73.1L58.9 73.1L58.7 73.0L58.5 72.9L58.3 72.8L58.1 72.7L57.9 72.6L57.7 72.5L57.5 72.4L57.4 72.2L57.2 72.1L57.0 71.9L56.9 71.8L56.7 71.6L56.6 71.4L56.4 71.2L56.3 71.0L56.2 70.8L56.1 70.6L56.0 70.3L55.9 70.1L55.8 69.9L55.8 69.6L55.7 69.4L55.7 69.1L55.6 68.9L55.6 68.6L55.6 68.4L55.6 68.1L55.6 67.9L55.7 67.6L55.7 67.4L55.7 67.1L55.8 66.9L55.9 66.6L56.0 66.4L56.0 66.2L56.2 66.0L56.3 65.7L56.4 65.5L56.5 65.3L56.7 65.1L56.8 64.9L57.0 64.8L57.1 64.6L57.3 64.5L57.5 64.3L57.7 64.2L57.9 64.1L58.1 64.0L58.3 63.9L58.6 63.8L58.8 63.8L59.0 63.8L59.2 63.7L59.5 63.7L59.7 63.8L59.9 63.8L60.1 63.8L60.3 63.9L60.6 64.0L60.8 64.1L61.0 64.2L61.2 64.3L61.4 64.4L61.5 64.5L61.7 64.6L61.9 64.8L62.1 64.9L62.2 65.1L62.4 65.2L62.5 65.4L62.7 65.6L62.8 65.8L63.0 65.9L63.1 66.1L63.2 66.3L63.3 66.5L63.5 66.7L63.6 66.9L63.7 67.2L63.8 67.4L63.9 67.6L63.9 67.9L64.0 68.1L64.1 68.3L64.1 68.6L64.1 68.9L64.2 69.1L64.2 69.4L64.1 69.6L64.1 69.9L64.1 70.2L64.0 70.4L64.0 70.7L63.9 70.9L63.8 71.1L63.6 71.4L63.5 71.6L63.4 71.8L63.2 72.0L63.1 72.2L62.9 72.3L62.7 72.5L62.5 72.6L62.3 72.7L62.1 72.8L61.9 72.9L61.7 73.0"></path>
+                                        <path pathLength="1" d="M55.2 75.9L54.8 75.5L54.5 75.1L54.1 74.7L53.8 74.2L53.5 73.8L53.3 73.3L53.0 72.8L52.8 72.2L52.7 71.7L52.5 71.1L52.4 70.6L52.3 70.0L52.2 69.4L52.2 68.8L52.2 68.3L52.2 67.7L52.3 67.1L52.4 66.6L52.5 66.0L52.6 65.5L52.8 65.0L53.0 64.5L53.2 64.0L53.4 63.5L53.7 63.1L53.9 62.6L54.2 62.2L54.5 61.8L54.8 61.4L55.2 61.1L55.5 60.7L55.8 60.4L56.2 60.1L56.6 59.8L57.0 59.6L57.3 59.3L57.7 59.1L58.2 58.9L58.6 58.8L59.0 58.6L59.4 58.5L59.9 58.4L60.3 58.4L60.8 58.4L61.2 58.4L61.6 58.4L62.1 58.5L62.5 58.6L63.0 58.7L63.4 58.8L63.8 59.0L64.3 59.2L64.7 59.4L65.1 59.7L65.5 60.0L65.8 60.3L66.2 60.6L66.6 60.9L66.9 61.3L67.2 61.7L67.6 62.1L67.9 62.5L68.2 62.9L68.4 63.4L68.7 63.8L68.9 64.3L69.2 64.8L69.4 65.3L69.6 65.8L69.7 66.3L69.9 66.9L70.0 67.4L70.1 68.0L70.2 68.6L70.2 69.1L70.3 69.7L70.3 70.3L70.2 70.8L70.2 71.4L70.1 72.0L70.0 72.5L69.8 73.1L69.6 73.6L69.4 74.1L69.2 74.6L68.9 75.0L68.6 75.5L68.3 75.9L68.0 76.3L67.6 76.6L67.3 77.0L66.9 77.2L66.5 77.5L66.1 77.7L65.7 77.9L65.2 78.1L64.8 78.3L64.4 78.4L63.9 78.5L63.5 78.5L63.1 78.6L62.6 78.6L62.2 78.6L61.8 78.6L61.4 78.6L60.9 78.5L60.5 78.5L60.1 78.4L59.7 78.3"></path>
+                                        <path pathLength="1" d="M48.1 68.0L48.3 67.2L48.4 66.3L48.6 65.5L48.9 64.7L49.1 63.9L49.4 63.2L49.8 62.4L50.1 61.7L50.5 61.1L50.9 60.4L51.4 59.8L51.8 59.2L52.3 58.7L52.7 58.2L53.2 57.7L53.7 57.2L54.2 56.7L54.8 56.3L55.3 55.9L55.9 55.5L56.4 55.1L57.0 54.8L57.6 54.5L58.2 54.2L58.8 53.9L59.5 53.7L60.1 53.5L60.8 53.4L61.4 53.3L62.1 53.2L62.8 53.2L63.5 53.3L64.2 53.4L64.9 53.5L65.6 53.7L66.3 53.9L66.9 54.2L67.6 54.6L68.3 55.0L68.9 55.4L69.5 55.9L70.1 56.5L70.6 57.1L71.2 57.7L71.7 58.4L72.1 59.1L72.6 59.8L73.0 60.5L73.3 61.3L73.7 62.1L73.9 62.9L74.2 63.7L74.4 64.6L74.6 65.4L74.8 66.3L74.9 67.1L75.0 68.0L75.0 68.9L75.1 69.7L75.0 70.6L75.0 71.4L74.9 72.3L74.8 73.1L74.6 73.9L74.4 74.7L74.2 75.5L74.0 76.3L73.7 77.0L73.4 77.8L73.0 78.5L72.6 79.1L72.2 79.8L71.8 80.4L71.3 81.0L70.8 81.5L70.3 82.0L69.7 82.5L69.2 82.9L68.6 83.3L68.0 83.6L67.4 83.9L66.7 84.2L66.1 84.4L65.5 84.6L64.8 84.8L64.2 84.9L63.5 84.9L62.8 85.0L62.2 85.0L61.5 84.9L60.9 84.9L60.2 84.8L59.5 84.6L58.9 84.5L58.2 84.3L57.6 84.0L56.9 83.8L56.3 83.5L55.6 83.1L55.0 82.7L54.4 82.3L53.7 81.9L53.1 81.4L52.6 80.8L52.0 80.2L51.5 79.6"></path>
+                                        <path pathLength="1" d="M50.0 53.9L50.6 53.3L51.3 52.6L52.0 52.0L52.7 51.5L53.5 50.9L54.2 50.4L55.0 49.9L55.9 49.5L56.7 49.1L57.5 48.8L58.4 48.5L59.3 48.2L60.2 48.1L61.2 47.9L62.1 47.9L63.1 47.9L64.0 48.0L65.0 48.2L66.0 48.4L66.9 48.7L67.8 49.1L68.8 49.6L69.7 50.1L70.5 50.8L71.4 51.5L72.2 52.2L72.9 53.1L73.6 54.0L74.3 54.9L74.9 55.9L75.4 56.9L75.9 58.0L76.4 59.1L76.8 60.2L77.1 61.3L77.4 62.5L77.6 63.6L77.8 64.8L77.9 65.9L78.0 67.0L78.1 68.2L78.1 69.3L78.1 70.4L78.0 71.5L77.9 72.6L77.8 73.7L77.7 74.8L77.5 75.8L77.3 76.9L77.0 77.9L76.7 78.9L76.4 79.9L76.1 80.9L75.7 81.9L75.3 82.8L74.8 83.8L74.3 84.7L73.8 85.5L73.3 86.4L72.6 87.2L72.0 87.9L71.3 88.7L70.6 89.3L69.9 89.9L69.1 90.5L68.3 91.0L67.4 91.4L66.5 91.8L65.7 92.1L64.8 92.4L63.8 92.5L62.9 92.6L62.0 92.7L61.0 92.6L60.1 92.5L59.2 92.4L58.2 92.2L57.3 91.9L56.4 91.5L55.5 91.1L54.6 90.7L53.7 90.1L52.9 89.6L52.1 89.0L51.3 88.3L50.5 87.6L49.7 86.8L49.0 86.0L48.3 85.1L47.7 84.2L47.1 83.3L46.5 82.3L46.0 81.3L45.5 80.3L45.0 79.2L44.6 78.2L44.3 77.0L44.0 75.9L43.8 74.8L43.6 73.6L43.5 72.4L43.4 71.3L43.4 70.1L43.4 69.0L43.5 67.8L43.6 66.7L43.8 65.6L44.1 64.5L44.4 63.4L44.7 62.4L45.1 61.4L45.5 60.5"></path>
+                                        <path pathLength="1" d="M61.7 42.9L62.9 43.1L64.1 43.4L65.3 43.8L66.4 44.2L67.6 44.8L68.7 45.4L69.8 46.1L70.8 46.9L71.8 47.8L72.8 48.7L73.7 49.7L74.6 50.8L75.4 52.0L76.2 53.2L76.9 54.4L77.5 55.7L78.1 57.0L78.6 58.4L79.0 59.7L79.4 61.1L79.7 62.5L80.0 63.9L80.2 65.3L80.4 66.7L80.5 68.1L80.5 69.5L80.6 70.9L80.5 72.3L80.5 73.6L80.4 75.0L80.2 76.3L80.1 77.7L79.8 79.0L79.6 80.3L79.3 81.6L79.0 82.9L78.6 84.2L78.2 85.5L77.8 86.7L77.3 88.0L76.7 89.2L76.1 90.4L75.5 91.5L74.8 92.7L74.0 93.7L73.2 94.7L72.3 95.7L71.4 96.6L70.4 97.4L69.3 98.1L68.3 98.7L67.2 99.3L66.0 99.7L64.8 100.1L63.6 100.3L62.4 100.4L61.2 100.5L60.0 100.4L58.8 100.2L57.6 99.9L56.4 99.6L55.2 99.1L54.0 98.6L52.9 97.9L51.8 97.2L50.8 96.4L49.8 95.6L48.8 94.7L47.9 93.7L47.0 92.7L46.1 91.7L45.3 90.6L44.6 89.5L43.8 88.4L43.2 87.2L42.5 86.0L41.9 84.8L41.3 83.5L40.8 82.3L40.3 81.0L39.9 79.7L39.5 78.3L39.1 77.0L38.8 75.6L38.6 74.2L38.4 72.8L38.2 71.4L38.1 70.0L38.1 68.6L38.1 67.2L38.2 65.7L38.3 64.3L38.5 63.0L38.8 61.6L39.1 60.2L39.5 58.9L40.0 57.6L40.5 56.4L41.0 55.1L41.6 54.0L42.3 52.8L43.0 51.8L43.8 50.7L44.6 49.8L45.5 48.9L46.4 48.0L47.3 47.2L48.3 46.5L49.3 45.8"></path>
+                                        <path pathLength="1" d="M79.1 53.0L79.9 54.4L80.6 55.9L81.3 57.4L82.0 59.0L82.5 60.6L83.0 62.3L83.4 63.9L83.8 65.6L84.0 67.3L84.3 69.0L84.4 70.7L84.5 72.4L84.5 74.2L84.5 75.9L84.3 77.6L84.2 79.2L83.9 80.9L83.6 82.6L83.3 84.2L82.9 85.9L82.4 87.4L81.9 89.0L81.3 90.6L80.6 92.1L79.9 93.5L79.1 94.9L78.2 96.3L77.3 97.6L76.3 98.9L75.3 100.0L74.2 101.2L73.1 102.2L71.9 103.1L70.6 103.9L69.3 104.7L68.0 105.3L66.6 105.8L65.2 106.2L63.7 106.4L62.3 106.6L60.8 106.6L59.4 106.5L57.9 106.2L56.5 105.9L55.1 105.4L53.7 104.9L52.3 104.2L51.0 103.4L49.7 102.6L48.5 101.6L47.3 100.6L46.2 99.6L45.1 98.4L44.1 97.3L43.1 96.0L42.1 94.8L41.2 93.5L40.4 92.2L39.5 90.8L38.8 89.4L38.0 88.0L37.3 86.6L36.6 85.1L36.0 83.6L35.4 82.1L34.9 80.6L34.3 79.0L33.9 77.4L33.4 75.8L33.1 74.1L32.7 72.5L32.5 70.8L32.3 69.0L32.1 67.3L32.1 65.5L32.1 63.7L32.2 62.0L32.4 60.2L32.7 58.5L33.1 56.7L33.5 55.0L34.1 53.4L34.7 51.8L35.5 50.3L36.3 48.8L37.2 47.4L38.1 46.1L39.2 44.9L40.3 43.8L41.4 42.8L42.6 41.9L43.9 41.0L45.2 40.3L46.5 39.7L47.9 39.2L49.2 38.8L50.6 38.4L52.0 38.2L53.4 38.1L54.8 38.0L56.2 38.1L57.6 38.2L59.0 38.4L60.4 38.7L61.8 39.0L63.1 39.5"></path>
+                                        <path pathLength="1" d="M90.1 80.1L89.8 82.2L89.3 84.2L88.8 86.2L88.2 88.1L87.5 89.9L86.7 91.7L85.8 93.5L84.9 95.1L83.9 96.7L82.8 98.2L81.7 99.7L80.5 101.0L79.3 102.3L78.0 103.5L76.7 104.6L75.3 105.7L73.9 106.6L72.5 107.4L71.0 108.2L69.5 108.8L67.9 109.3L66.4 109.8L64.8 110.1L63.2 110.3L61.6 110.4L59.9 110.4L58.3 110.3L56.7 110.0L55.1 109.7L53.5 109.2L52.0 108.7L50.4 108.0L48.9 107.2L47.4 106.3L46.0 105.4L44.6 104.3L43.2 103.2L41.9 101.9L40.7 100.7L39.5 99.3L38.3 97.9L37.2 96.4L36.1 94.9L35.1 93.3L34.2 91.7L33.3 90.0L32.4 88.3L31.6 86.5L30.8 84.7L30.1 82.9L29.5 81.0L28.9 79.1L28.4 77.1L27.9 75.1L27.5 73.1L27.2 71.0L27.0 69.0L26.9 66.9L26.8 64.8L26.8 62.7L27.0 60.5L27.2 58.4L27.5 56.4L28.0 54.3L28.6 52.3L29.2 50.4L30.0 48.5L30.9 46.7L31.8 45.0L32.9 43.4L34.1 41.9L35.3 40.5L36.6 39.2L38.0 38.0L39.5 37.0L41.0 36.1L42.5 35.3L44.1 34.7L45.7 34.2L47.3 33.8L48.9 33.5L50.5 33.3L52.1 33.2L53.7 33.3L55.3 33.4L56.9 33.6L58.5 33.9L60.0 34.3L61.5 34.7L63.1 35.2L64.5 35.8L66.0 36.4L67.5 37.1L68.9 37.8L70.4 38.6L71.8 39.5L73.2 40.4L74.5 41.4L75.9 42.5L77.2 43.6L78.5 44.8L79.8 46.1L81.0 47.5L82.2 49.0L83.3 50.5L84.4 52.1L85.4 53.8L86.3 55.6L87.2 57.5L87.9 59.4L88.6 61.3L89.2 63.4"></path>
+                                        <path pathLength="1" d="M78.4 107.6L76.8 108.6L75.3 109.5L73.7 110.3L72.0 111.1L70.4 111.7L68.7 112.3L67.0 112.8L65.3 113.2L63.5 113.5L61.8 113.8L60.0 113.9L58.2 113.9L56.4 113.8L54.5 113.6L52.7 113.3L50.9 112.9L49.1 112.3L47.3 111.6L45.5 110.7L43.8 109.8L42.1 108.7L40.4 107.5L38.8 106.1L37.2 104.7L35.7 103.1L34.3 101.4L33.0 99.7L31.7 97.8L30.5 95.8L29.4 93.8L28.4 91.7L27.5 89.6L26.6 87.4L25.9 85.1L25.2 82.8L24.7 80.5L24.2 78.1L23.8 75.8L23.6 73.4L23.4 71.0L23.3 68.6L23.3 66.2L23.4 63.8L23.6 61.5L23.9 59.1L24.3 56.8L24.8 54.5L25.4 52.3L26.1 50.1L26.9 48.0L27.8 46.0L28.8 44.0L29.8 42.1L31.0 40.3L32.3 38.6L33.6 37.0L35.0 35.5L36.5 34.2L38.0 32.9L39.6 31.8L41.3 30.8L42.9 30.0L44.7 29.3L46.4 28.7L48.2 28.2L50.0 27.8L51.8 27.6L53.6 27.5L55.3 27.4L57.1 27.5L58.9 27.7L60.7 28.0L62.5 28.3L64.2 28.8L65.9 29.3L67.7 29.9L69.4 30.6L71.1 31.3L72.8 32.2L74.4 33.1L76.1 34.1L77.7 35.2L79.3 36.3L80.9 37.6L82.5 39.0L84.0 40.4L85.5 42.0L86.9 43.6L88.3 45.4L89.6 47.3L90.8 49.2L92.0 51.3L93.0 53.4L93.9 55.7L94.8 58.0L95.5 60.3L96.1 62.7L96.6 65.2L96.9 67.7L97.1 70.2L97.1 72.7L97.0 75.1L96.8 77.6L96.5 80.0L96.0 82.4L95.4 84.7L94.7 86.9L93.8 89.1L92.9 91.1"></path>
+                                        <path pathLength="1" d="M51.7 118.7L49.6 118.2L47.5 117.6L45.4 116.7L43.3 115.8L41.2 114.6L39.2 113.3L37.3 111.8L35.4 110.2L33.7 108.4L32.0 106.4L30.4 104.4L28.9 102.2L27.6 99.8L26.3 97.4L25.2 94.9L24.3 92.4L23.4 89.7L22.7 87.1L22.1 84.4L21.7 81.7L21.3 79.0L21.1 76.2L21.0 73.5L21.0 70.9L21.1 68.2L21.3 65.6L21.6 63.0L22.0 60.5L22.4 58.0L23.0 55.5L23.6 53.1L24.3 50.8L25.1 48.5L26.0 46.2L26.9 44.0L27.9 41.9L28.9 39.8L30.1 37.8L31.3 35.8L32.6 34.0L34.0 32.2L35.4 30.5L36.9 28.8L38.5 27.3L40.2 25.9L41.9 24.7L43.7 23.5L45.5 22.5L47.4 21.6L49.4 20.8L51.4 20.2L53.4 19.7L55.4 19.3L57.5 19.2L59.6 19.1L61.7 19.2L63.7 19.4L65.8 19.8L67.9 20.3L69.9 21.0L72.0 21.8L74.0 22.7L76.0 23.7L77.9 24.8L79.8 26.1L81.7 27.5L83.5 29.0L85.3 30.6L87.0 32.3L88.6 34.1L90.2 36.0L91.7 38.1L93.2 40.2L94.5 42.4L95.8 44.7L97.0 47.1L98.0 49.5L99.0 52.1L99.8 54.6L100.6 57.3L101.2 60.0L101.6 62.7L102.0 65.4L102.2 68.2L102.2 70.9L102.1 73.6L101.9 76.3L101.5 79.0L101.1 81.6L100.4 84.2L99.7 86.6L98.8 89.0L97.9 91.3L96.8 93.5L95.7 95.7L94.4 97.7L93.1 99.6L91.8 101.4L90.3 103.1L88.8 104.7L87.3 106.2L85.7 107.7L84.1 109.0L82.5 110.3L80.8 111.5L79.1 112.6"></path>
+                                        <path pathLength="1" d="M22.0 94.6L21.1 91.7L20.4 88.8L19.7 85.8L19.3 82.9L18.9 79.9L18.7 76.9L18.6 74.0L18.6 71.1L18.7 68.2L19.0 65.4L19.3 62.6L19.7 59.9L20.2 57.1L20.7 54.5L21.3 51.9L22.0 49.3L22.8 46.8L23.6 44.3L24.5 41.8L25.5 39.4L26.5 37.0L27.6 34.7L28.8 32.4L30.1 30.1L31.4 28.0L32.9 25.9L34.4 23.8L36.0 21.9L37.7 20.0L39.6 18.3L41.5 16.7L43.5 15.2L45.5 13.9L47.7 12.7L49.9 11.7L52.2 10.9L54.5 10.3L56.9 9.9L59.3 9.7L61.8 9.7L64.2 9.9L66.7 10.4L69.1 11.0L71.5 11.8L73.8 12.8L76.1 14.0L78.4 15.3L80.5 16.9L82.6 18.5L84.6 20.3L86.6 22.3L88.4 24.3L90.2 26.5L91.9 28.7L93.4 31.1L94.9 33.5L96.3 36.0L97.6 38.5L98.8 41.1L99.9 43.8L100.9 46.5L101.8 49.3L102.6 52.0L103.3 54.8L103.9 57.7L104.4 60.5L104.8 63.4L105.1 66.3L105.3 69.2L105.3 72.1L105.3 75.0L105.1 77.9L104.8 80.7L104.4 83.5L103.9 86.3L103.2 89.0L102.5 91.7L101.6 94.3L100.6 96.8L99.5 99.3L98.2 101.6L96.9 103.9L95.5 106.0L94.0 108.1L92.4 110.1L90.8 111.9L89.1 113.6L87.2 115.3L85.4 116.8L83.4 118.2L81.5 119.5L79.4 120.6L77.3 121.7L75.2 122.6L73.0 123.4L70.8 124.1L68.6 124.6L66.3 125.1L64.0 125.3L61.7 125.5L59.3 125.5L56.9 125.3L54.5 125.0L52.2 124.5L49.8 123.9L47.4 123.0L45.1 122.0L42.8 120.9L40.5 119.5L38.4 118.0L36.2 116.3L34.2 114.4"></path>
+                                        <path pathLength="1" d="M16.3 47.5L17.1 44.6L17.9 41.7L18.8 38.8L19.9 36.1L21.0 33.3L22.2 30.6L23.5 28.0L25.0 25.5L26.5 23.0L28.1 20.6L29.8 18.3L31.6 16.1L33.6 14.0L35.6 12.1L37.8 10.3L40.0 8.6L42.3 7.2L44.8 5.9L47.2 4.8L49.8 3.9L52.4 3.3L55.1 2.8L57.8 2.6L60.5 2.7L63.2 3.0L65.9 3.5L68.6 4.2L71.2 5.2L73.8 6.4L76.3 7.8L78.7 9.4L81.1 11.2L83.3 13.1L85.5 15.2L87.5 17.4L89.5 19.8L91.3 22.2L93.0 24.8L94.6 27.4L96.1 30.1L97.6 32.8L98.9 35.5L100.1 38.4L101.2 41.2L102.3 44.1L103.2 47.0L104.1 49.9L104.9 52.8L105.6 55.8L106.3 58.8L106.9 61.8L107.4 64.9L107.8 67.9L108.1 71.0L108.3 74.2L108.4 77.3L108.4 80.5L108.2 83.6L108.0 86.8L107.6 90.0L107.1 93.1L106.4 96.2L105.6 99.2L104.6 102.2L103.5 105.1L102.2 107.9L100.8 110.6L99.3 113.2L97.6 115.6L95.8 117.9L93.8 120.1L91.8 122.1L89.6 123.9L87.4 125.5L85.0 126.9L82.7 128.2L80.2 129.2L77.7 130.1L75.1 130.8L72.6 131.3L70.0 131.6L67.4 131.8L64.8 131.8L62.1 131.6L59.5 131.2L57.0 130.7L54.4 130.0L51.8 129.2L49.3 128.2L46.9 127.0L44.4 125.7L42.1 124.3L39.7 122.7L37.5 121.0L35.3 119.1L33.2 117.1L31.1 115.0L29.2 112.7L27.3 110.3L25.6 107.9L23.9 105.2L22.4 102.5L21.0 99.8L19.7 96.9L18.5 93.9L17.5 90.9L16.6 87.8L15.8 84.7L15.2 81.6"></path>
+                                        <path pathLength="1" d="M36.2 4.8L38.8 3.5L41.4 2.4L44.1 1.4L46.9 0.6L49.6 0.1L52.5 -0.3L55.3 -0.4L58.2 -0.4L61.0 -0.1L63.8 0.4L66.7 1.1L69.4 2.0L72.2 3.1L74.9 4.4L77.5 6.0L80.0 7.7L82.5 9.5L84.9 11.5L87.1 13.7L89.3 16.0L91.4 18.5L93.4 21.0L95.2 23.7L97.0 26.4L98.7 29.2L100.2 32.1L101.7 35.0L103.1 38.0L104.4 41.1L105.6 44.2L106.7 47.3L107.7 50.5L108.6 53.7L109.5 57.0L110.2 60.3L110.9 63.7L111.4 67.1L111.9 70.5L112.2 74.0L112.4 77.5L112.5 81.1L112.5 84.6L112.3 88.2L112.0 91.8L111.5 95.3L110.9 98.8L110.0 102.3L109.0 105.7L107.8 109.0L106.5 112.2L104.9 115.3L103.2 118.2L101.4 121.0L99.3 123.6L97.2 126.0L94.8 128.2L92.4 130.1L89.9 131.8L87.2 133.3L84.5 134.6L81.7 135.6L78.9 136.4L76.1 136.9L73.2 137.3L70.3 137.4L67.5 137.3L64.6 137.0L61.8 136.5L59.0 135.8L56.3 135.0L53.6 134.0L50.9 132.9L48.3 131.7L45.8 130.3L43.3 128.9L40.8 127.3L38.4 125.6L36.1 123.8L33.8 121.9L31.6 120.0L29.4 117.9L27.2 115.7L25.2 113.4L23.2 111.0L21.2 108.5L19.4 105.8L17.6 103.1L15.9 100.3L14.3 97.3L12.9 94.2L11.5 91.1L10.3 87.8L9.2 84.5L8.3 81.1L7.5 77.6L6.8 74.1L6.4 70.6L6.1 67.0L5.9 63.4L6.0 59.8L6.2 56.2L6.5 52.7L7.1 49.2L7.7 45.7L8.6 42.3L9.6 39.0"></path>
+                                        <path pathLength="1" d="M54.8 53.1L55.3 52.8L55.7 52.5L56.2 52.2L56.6 52.0L57.1 51.7L57.6 51.5L58.1 51.3L58.5 51.1L59.0 51.0L59.5 50.8L60.1 50.7L60.6 50.6L61.1 50.5L61.6 50.4L62.2 50.4L62.7 50.4"></path>
+                                        <path pathLength="1" d="M79.7 55.1L80.1 55.9L80.4 56.8L80.7 57.7L81.0 58.6L81.2 59.5L81.5 60.4L81.7 61.3L81.9 62.2L82.0 63.1L82.2 64.0L82.3 64.9L82.4 65.8L82.5 66.7L82.6 67.6L82.6 68.5L82.6 69.4"></path>
+                                        <path pathLength="1" d="M86.1 98.0L85.5 98.9L85.0 99.7L84.4 100.5L83.8 101.2L83.2 102.0L82.6 102.7L81.9 103.4L81.3 104.1L80.6 104.8L79.9 105.5L79.2 106.1L78.5 106.7L77.8 107.3L77.0 107.8L76.3 108.3L75.6 108.8"></path>
+                                        <path pathLength="1" d="M26.2 102.4L25.4 101.0L24.7 99.7L24.1 98.2L23.4 96.8L22.8 95.4L22.3 93.9L21.8 92.4L21.3 90.9L20.9 89.4L20.5 87.8L20.2 86.3L19.9 84.7L19.6 83.2L19.4 81.6L19.2 80.1L19.0 78.5"></path>
+                                        <path pathLength="1" d="M29.9 65.0L29.9 64.2L29.9 63.4L29.9 62.6L30.0 61.8L30.0 61.0L30.1 60.2L30.2 59.4L30.3 58.6L30.4 57.8L30.6 57.0L30.7 56.2L30.9 55.5L31.1 54.7L31.3 53.9L31.6 53.2L31.8 52.4"></path>
+                                        <path pathLength="1" d="M79.2 12.6L80.2 13.3L81.3 14.1L82.3 14.9L83.3 15.7L84.3 16.5L85.3 17.4L86.2 18.3L87.2 19.2L88.1 20.2L89.0 21.2L89.8 22.2L90.7 23.2L91.5 24.2L92.4 25.3L93.2 26.4L93.9 27.5"></path>
+                                    </g>
+                                </svg>
+                                            <span class="bsi-bio__beam"></span>
+                                            <span class="bsi-bio__ok"><i class="fa fa-check" aria-hidden="true"></i> Matched</span>
+                                        </div>
+                                        <div class="bsi-bio__clock">
+                                            <strong data-bio-clock="">08:31:04</strong>
+                                            <em>device time</em>
+                                        </div>
+                                    </div>
+
+                                    <div class="bsi-bio__panel">
+                                        <div class="bsi-bio__head"><span class="bsi-bio__dot"></span>Today · punch log</div>
+                                        <div class="bsi-bio__row" data-bio-row="1">
+                                            <span class="bsi-bio__ini">RN</span>
+                                            <span class="bsi-bio__who">R. Nathan<em>Physics · staff</em></span>
+                                            <span class="bsi-bio__in">08:31</span><span class="bsi-bio__pill">In</span>
+                                        </div>
+                                        <div class="bsi-bio__row" data-bio-row="2">
+                                            <span class="bsi-bio__ini">MF</span>
+                                            <span class="bsi-bio__who">M. Fernandes<em>Music · visiting</em></span>
+                                            <span class="bsi-bio__in">10:02</span><span class="bsi-bio__pill">In</span>
+                                        </div>
+                                        <div class="bsi-bio__row bsi-bio__row--class" data-bio-row="3">
+                                            <span class="bsi-bio__donut">
+                                                <svg viewBox="0 0 40 40" aria-hidden="true">
+                                                    <circle cx="20" cy="20" r="16" fill="none" stroke="#e8eaed" stroke-width="5"></circle>
+                                                    <circle class="bsi-bio__donut-arc" cx="20" cy="20" r="16" fill="none" stroke-width="5" stroke-linecap="round" transform="rotate(-90 20 20)"></circle>
+                                                </svg>
+                                            </span>
+                                            <span class="bsi-bio__who">Class 8-B<em><b data-bio-present="41">0</b> of 42 students</em></span>
+                                            <span class="bsi-bio__in">08:45</span><span class="bsi-bio__pill bsi-bio__pill--auto">Auto</span>
+                                        </div>
+                                        <div class="bsi-bio__calc" data-bio-calc="">
+                                            <span>M. Fernandes · <b data-bio-hours="">0 h 00 m</b> this week × RM50/h</span>
+                                            <strong data-bio-count="933">RM0</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="bsi-section bsi-section--tint" id="workflows" aria-labelledby="workflow-heading">
+                    <div class="container">
+                        <p class="bsi-eyebrow">How the pieces fit together</p>
+                        <h2 id="workflow-heading" class="bsi-section__title">Detailed feature workflows</h2>
+                        <div class="bsi-workflow__grid">
+                            <div class="bsi-accordion" data-bsi-accordion="true">
+
+                                <div class="bsi-accordion__item">
+                                    <h3>
+                                        <button type="button" class="bsi-accordion__trigger" aria-expanded="true" aria-controls="wf-admission">
+                                            Admission to enrolment
+                                        </button>
+                                    </h3>
+                                    <div class="bsi-accordion__panel" id="wf-admission">
+                                        <ol class="bsi-steps">
+                                            <li><strong>Enquiry</strong>: a family's interest is logged with student and parent name, then tracked through contacted, visited and interested stages.</li>
+                                            <li><strong>Admission created</strong>: an interested enquiry is converted into an admission application, in draft status.</li>
+                                            <li><strong>Submitted</strong>: the family's application and documents are submitted for review.</li>
+                                            <li><strong>Documents verified</strong>: the office confirms the submitted documents are in order.</li>
+                                            <li><strong>Approved</strong>: the school approves the application for admission.</li>
+                                            <li><strong>Enrolled</strong>: enrolling the application automatically creates the parent and student records and links them back to the admission.</li>
+                                        </ol>
+                                    </div>
+                                </div>
+
+                                <div class="bsi-accordion__item">
+                                    <h3>
+                                        <button type="button" class="bsi-accordion__trigger" aria-expanded="false" aria-controls="wf-hostel">
+                                            Hostel allocation & renewal
+                                        </button>
+                                    </h3>
+                                    <div class="bsi-accordion__panel" id="wf-hostel" hidden="hidden">
+                                        <ol class="bsi-steps">
+                                            <li><strong>Draft</strong>: a bed allocation is created for a student against a specific room and bed.</li>
+                                            <li><strong>Pending payment</strong>: the hostel fee for the stay is awaiting collection.</li>
+                                            <li><strong>Allocated</strong>: the bed is confirmed occupied by the student, with an auto-generated fee invoice.</li>
+                                            <li><strong>In renewal / Renewed</strong>: at renewal time a new allocation is linked back to the previous one, preserving full history.</li>
+                                            <li><strong>Vacated / Cancelled</strong>: the bed is released and becomes available for the next allocation.</li>
+                                        </ol>
+                                    </div>
+                                </div>
+
+                                <div class="bsi-accordion__item">
+                                    <h3>
+                                        <button type="button" class="bsi-accordion__trigger" aria-expanded="false" aria-controls="wf-attendance">
+                                            Daily attendance
+                                        </button>
+                                    </h3>
+                                    <div class="bsi-accordion__panel" id="wf-attendance" hidden="hidden">
+                                        <ol class="bsi-steps">
+                                            <li><strong>Open the register</strong>: the teacher opens the class attendance sheet for today's date.</li>
+                                            <li><strong>Mark each student</strong>: present or absent is recorded per student line.</li>
+                                            <li><strong>Confirm</strong>: the sheet is confirmed, moving it from draft to done and locking in present/absent/total counts.</li>
+                                        </ol>
+                                    </div>
+                                </div>
+
+                                <div class="bsi-accordion__item">
+                                    <h3>
+                                        <button type="button" class="bsi-accordion__trigger" aria-expanded="false" aria-controls="wf-fee">
+                                            Fee payment
+                                        </button>
+                                    </h3>
+                                    <div class="bsi-accordion__panel" id="wf-fee" hidden="hidden">
+                                        <ol class="bsi-steps">
+                                            <li><strong>Draft invoice</strong>: a fee invoice is raised against the student's fee structure.</li>
+                                            <li><strong>Confirmed</strong>: the invoice is confirmed and, where configured, its accounting journal entry is created.</li>
+                                            <li><strong>Payment registered</strong>: a payment mode is recorded; the invoice updates to partially paid or paid based on the amount received.</li>
+                                            <li><strong>Synced with accounting</strong>: later reconciliation on the accounting side is read back automatically to keep the fee invoice status accurate.</li>
+                                        </ol>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="bsi-workflow__visual">
+                                <figure class="bsi-demo-card bsi-workflow__visual-item" data-workflow-visual-for="wf-admission">
+                                    <div class="bsi-demo-anim bsi-demo-anim--admission" role="img" aria-label="Animated sequence showing an admission application moving through submitted, verified, approved and enrolled stages">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 130" focusable="false" aria-hidden="true">
+                                            <defs>
+                                                <linearGradient id="bsi-adm-track" x1="40" y1="52" x2="360" y2="52" gradientUnits="userSpaceOnUse">
+                                                    <stop offset="0%" stop-color="#E9EEF2"></stop>
+                                                    <stop offset="100%" stop-color="#e8eaed"></stop>
+                                                </linearGradient>
+                                                <linearGradient id="bsi-adm-progress" x1="40" y1="52" x2="360" y2="52" gradientUnits="userSpaceOnUse">
+                                                    <stop offset="0%" stop-color="#7F9AAE"></stop>
+                                                    <stop offset="100%" stop-color="#54768E"></stop>
+                                                </linearGradient>
+                                                <filter id="bsi-adm-glow" x="-50%" y="-50%" width="200%" height="200%">
+                                                    <feGaussianBlur stdDeviation="2.5" result="b"></feGaussianBlur>
+                                                    <feMerge><feMergeNode in="b"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
+                                                </filter>
+                                            </defs>
+                                            <rect x="8" y="8" width="384" height="114" rx="14" fill="#f6f8f7"></rect>
+                                            <line x1="40" y1="52" x2="360" y2="52" stroke="url(#bsi-adm-track)" stroke-width="6" stroke-linecap="round"></line>
+                                            <line class="bsi-adm-progress" x1="40" y1="52" x2="40" y2="52" stroke="url(#bsi-adm-progress)" stroke-width="6" stroke-linecap="round">
+                                                <animate attributeName="x2" values="40;147;253;360;360" keyTimes="0;0.25;0.5;0.75;1" dur="4.5s" repeatCount="indefinite"></animate>
+                                            </line>
+                                            <circle class="bsi-adm-node" cx="40" cy="52" r="15" fill="#54768E" stroke="#54768E" stroke-width="2.5"></circle>
+                                            <circle class="bsi-adm-node" cx="147" cy="52" r="15" fill="#ffffff" stroke="#7F9AAE" stroke-width="2.5">
+                                                <animate attributeName="fill" calcMode="discrete" values="#ffffff;#54768E;#54768E;#54768E;#54768E" keyTimes="0;0.25;0.5;0.75;1" dur="4.5s" repeatCount="indefinite"></animate>
+                                                <animate attributeName="stroke" calcMode="discrete" values="#7F9AAE;#54768E;#54768E;#54768E;#54768E" keyTimes="0;0.25;0.5;0.75;1" dur="4.5s" repeatCount="indefinite"></animate>
+                                            </circle>
+                                            <circle class="bsi-adm-node" cx="253" cy="52" r="15" fill="#ffffff" stroke="#7F9AAE" stroke-width="2.5">
+                                                <animate attributeName="fill" calcMode="discrete" values="#ffffff;#ffffff;#54768E;#54768E;#54768E" keyTimes="0;0.25;0.5;0.75;1" dur="4.5s" repeatCount="indefinite"></animate>
+                                                <animate attributeName="stroke" calcMode="discrete" values="#7F9AAE;#7F9AAE;#54768E;#54768E;#54768E" keyTimes="0;0.25;0.5;0.75;1" dur="4.5s" repeatCount="indefinite"></animate>
+                                            </circle>
+                                            <circle class="bsi-adm-node" cx="360" cy="52" r="15" fill="#ffffff" stroke="#7F9AAE" stroke-width="2.5">
+                                                <animate attributeName="fill" calcMode="discrete" values="#ffffff;#ffffff;#ffffff;#54768E;#54768E" keyTimes="0;0.25;0.5;0.75;1" dur="4.5s" repeatCount="indefinite"></animate>
+                                                <animate attributeName="stroke" calcMode="discrete" values="#7F9AAE;#7F9AAE;#7F9AAE;#54768E;#54768E" keyTimes="0;0.25;0.5;0.75;1" dur="4.5s" repeatCount="indefinite"></animate>
+                                            </circle>
+                                            <text x="40" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1</text>
+                                            <text x="147" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#54768E" font-family="Work Sans, sans-serif">2
+                                                <animate attributeName="fill" calcMode="discrete" values="#54768E;#ffffff;#ffffff;#ffffff;#ffffff" keyTimes="0;0.25;0.5;0.75;1" dur="4.5s" repeatCount="indefinite"></animate>
+                                            </text>
+                                            <text x="253" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#54768E" font-family="Work Sans, sans-serif">3
+                                                <animate attributeName="fill" calcMode="discrete" values="#54768E;#54768E;#ffffff;#ffffff;#ffffff" keyTimes="0;0.25;0.5;0.75;1" dur="4.5s" repeatCount="indefinite"></animate>
+                                            </text>
+                                            <text x="360" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#54768E" font-family="Work Sans, sans-serif">4
+                                                <animate attributeName="fill" calcMode="discrete" values="#54768E;#54768E;#54768E;#ffffff;#ffffff" keyTimes="0;0.25;0.5;0.75;1" dur="4.5s" repeatCount="indefinite"></animate>
+                                            </text>
+                                            <circle class="bsi-demo-dot" cx="40" cy="52" r="8" fill="#54768E" filter="url(#bsi-adm-glow)">
+                                                <animate attributeName="cx" values="40;147;253;360;360" keyTimes="0;0.25;0.5;0.75;1" dur="4.5s" repeatCount="indefinite"></animate>
+                                            </circle>
+                                            <text x="40" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#323a47" font-family="Work Sans, sans-serif">Submitted</text>
+                                            <text x="147" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#323a47" font-family="Work Sans, sans-serif">Verified</text>
+                                            <text x="253" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#323a47" font-family="Work Sans, sans-serif">Approved</text>
+                                            <text x="360" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#323a47" font-family="Work Sans, sans-serif">Enrolled</text>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="bsi-demo-anim__poster" viewBox="0 0 400 130" focusable="false" aria-hidden="true">
+                                            <rect x="8" y="8" width="384" height="114" rx="14" fill="#f6f8f7"></rect>
+                                            <line x1="40" y1="52" x2="360" y2="52" stroke="#54768E" stroke-width="6" stroke-linecap="round"></line>
+                                            <circle cx="40" cy="52" r="12" fill="#54768E"></circle><circle cx="147" cy="52" r="12" fill="#54768E"></circle>
+                                            <circle cx="253" cy="52" r="12" fill="#54768E"></circle><circle cx="360" cy="52" r="12" fill="#54768E"></circle>
+                                            <text x="40" y="100" text-anchor="middle" font-size="11" fill="#323a47" font-family="Work Sans, sans-serif">Submitted</text>
+                                            <text x="147" y="100" text-anchor="middle" font-size="11" fill="#323a47" font-family="Work Sans, sans-serif">Verified</text>
+                                            <text x="253" y="100" text-anchor="middle" font-size="11" fill="#323a47" font-family="Work Sans, sans-serif">Approved</text>
+                                            <text x="360" y="100" text-anchor="middle" font-size="11" fill="#323a47" font-family="Work Sans, sans-serif">Enrolled</text>
+                                        </svg>
+                                    </div>
+                                    <figcaption><strong>Admission workflow.</strong> A dot travels through the same stages listed on the left as a real admission moves toward enrolment.</figcaption>
+                                </figure>
+
+                                <figure class="bsi-demo-card bsi-workflow__visual-item" data-workflow-visual-for="wf-hostel" hidden="hidden">
+                                    <div class="bsi-demo-anim bsi-demo-anim--hostel" role="img" aria-label="Animated sequence showing hostel beds changing from vacant to allocated as a booking is confirmed">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 130" focusable="false" aria-hidden="true">
+                                            <rect x="8" y="8" width="384" height="114" rx="14" fill="#f6f8f7"></rect>
+                                            <g class="bsi-bed-card">
+                                                <rect class="bsi-bed bsi-bed--1" x="28" y="22" width="76" height="58" rx="12" fill="#e8eaed"></rect>
+                                                <rect class="bsi-bed-pillow bsi-bed-pillow--1" x="38" y="30" width="28" height="12" rx="4" fill="#ffffff"></rect>
+                                                <path class="bsi-bed-check bsi-bed-check--1" d="M52 58 l5 5 10-12" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            </g>
+                                            <g class="bsi-bed-card">
+                                                <rect class="bsi-bed bsi-bed--2" x="118" y="22" width="76" height="58" rx="12" fill="#e8eaed"></rect>
+                                                <rect class="bsi-bed-pillow bsi-bed-pillow--2" x="128" y="30" width="28" height="12" rx="4" fill="#ffffff"></rect>
+                                                <path class="bsi-bed-check bsi-bed-check--2" d="M142 58 l5 5 10-12" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            </g>
+                                            <g class="bsi-bed-card">
+                                                <rect class="bsi-bed bsi-bed--3" x="208" y="22" width="76" height="58" rx="12" fill="#e8eaed"></rect>
+                                                <rect class="bsi-bed-pillow bsi-bed-pillow--3" x="218" y="30" width="28" height="12" rx="4" fill="#ffffff"></rect>
+                                                <path class="bsi-bed-check bsi-bed-check--3" d="M232 58 l5 5 10-12" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            </g>
+                                            <g class="bsi-bed-card">
+                                                <rect class="bsi-bed bsi-bed--4" x="298" y="22" width="76" height="58" rx="12" fill="#e8eaed"></rect>
+                                                <rect class="bsi-bed-pillow bsi-bed-pillow--4" x="308" y="30" width="28" height="12" rx="4" fill="#ffffff"></rect>
+                                                <path class="bsi-bed-check bsi-bed-check--4" d="M322 58 l5 5 10-12" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                                            </g>
+                                            <text x="66" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#323a47" font-family="Work Sans, sans-serif">Bed A</text>
+                                            <text x="156" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#323a47" font-family="Work Sans, sans-serif">Bed B</text>
+                                            <text x="246" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#323a47" font-family="Work Sans, sans-serif">Bed C</text>
+                                            <text x="336" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#323a47" font-family="Work Sans, sans-serif">Bed D</text>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="bsi-demo-anim__poster" viewBox="0 0 400 130" focusable="false" aria-hidden="true">
+                                            <rect x="8" y="8" width="384" height="114" rx="14" fill="#f6f8f7"></rect>
+                                            <rect x="28" y="22" width="76" height="58" rx="12" fill="#7F9AAE"></rect>
+                                            <rect x="118" y="22" width="76" height="58" rx="12" fill="#7F9AAE"></rect>
+                                            <rect x="208" y="22" width="76" height="58" rx="12" fill="#e8eaed"></rect>
+                                            <rect x="298" y="22" width="76" height="58" rx="12" fill="#e8eaed"></rect>
+                                            <text x="200" y="106" text-anchor="middle" font-size="11" fill="#323a47" font-family="Work Sans, sans-serif">Beds fill as allocations are confirmed</text>
+                                        </svg>
+                                    </div>
+                                    <figcaption><strong>Hostel allocation.</strong> Beds fill in as an allocation moves through the stages listed on the left.</figcaption>
+                                </figure>
+
+                                <figure class="bsi-demo-card bsi-workflow__visual-item" data-workflow-visual-for="wf-attendance" hidden="hidden">
+                                    <div class="bsi-demo-anim bsi-demo-anim--attendance" role="img" aria-label="Animated sequence showing four student attendance lines being marked present one after another">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 130" focusable="false" aria-hidden="true">
+                                            <rect x="8" y="8" width="384" height="114" rx="14" fill="#f6f8f7"></rect>
+                                            <rect x="18" y="16" width="364" height="98" rx="12" fill="#ffffff" stroke="#e8eaed"></rect>
+                                            <g class="bsi-att-row">
+                                                <circle cx="44" cy="34" r="8" fill="#E9EEF2"></circle><circle cx="44" cy="34" r="4" fill="#7F9AAE"></circle>
+                                                <rect x="62" y="28" width="150" height="8" rx="4" fill="#63738b" opacity=".55"></rect>
+                                                <rect x="62" y="40" width="90" height="5" rx="2.5" fill="#e8eaed"></rect>
+                                                <rect class="bsi-attendance-pill bsi-attendance-pill--1" x="300" y="25" width="64" height="18" rx="9" fill="#e8eaed"></rect>
+                                                <text class="bsi-att-label bsi-att-label--1" x="332" y="37" text-anchor="middle" font-size="9" font-weight="600" fill="#63738b" font-family="Work Sans, sans-serif">Present</text>
+                                            </g>
+                                            <g class="bsi-att-row">
+                                                <circle cx="44" cy="58" r="8" fill="#E9EEF2"></circle><circle cx="44" cy="58" r="4" fill="#7F9AAE"></circle>
+                                                <rect x="62" y="52" width="130" height="8" rx="4" fill="#63738b" opacity=".55"></rect>
+                                                <rect x="62" y="64" width="78" height="5" rx="2.5" fill="#e8eaed"></rect>
+                                                <rect class="bsi-attendance-pill bsi-attendance-pill--2" x="300" y="49" width="64" height="18" rx="9" fill="#e8eaed"></rect>
+                                                <text class="bsi-att-label bsi-att-label--2" x="332" y="61" text-anchor="middle" font-size="9" font-weight="600" fill="#63738b" font-family="Work Sans, sans-serif">Present</text>
+                                            </g>
+                                            <g class="bsi-att-row">
+                                                <circle cx="44" cy="82" r="8" fill="#E9EEF2"></circle><circle cx="44" cy="82" r="4" fill="#7F9AAE"></circle>
+                                                <rect x="62" y="76" width="160" height="8" rx="4" fill="#63738b" opacity=".55"></rect>
+                                                <rect x="62" y="88" width="70" height="5" rx="2.5" fill="#e8eaed"></rect>
+                                                <rect class="bsi-attendance-pill bsi-attendance-pill--3" x="300" y="73" width="64" height="18" rx="9" fill="#e8eaed"></rect>
+                                                <text class="bsi-att-label bsi-att-label--3" x="332" y="85" text-anchor="middle" font-size="9" font-weight="600" fill="#63738b" font-family="Work Sans, sans-serif">Present</text>
+                                            </g>
+                                            <g class="bsi-att-row">
+                                                <circle cx="44" cy="106" r="8" fill="#E9EEF2"></circle><circle cx="44" cy="106" r="4" fill="#7F9AAE"></circle>
+                                                <rect x="62" y="100" width="120" height="8" rx="4" fill="#63738b" opacity=".55"></rect>
+                                                <rect class="bsi-attendance-pill bsi-attendance-pill--4" x="300" y="97" width="64" height="18" rx="9" fill="#e8eaed"></rect>
+                                                <text class="bsi-att-label bsi-att-label--4" x="332" y="109" text-anchor="middle" font-size="9" font-weight="600" fill="#63738b" font-family="Work Sans, sans-serif">Present</text>
+                                            </g>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="bsi-demo-anim__poster" viewBox="0 0 400 130" focusable="false" aria-hidden="true">
+                                            <rect x="8" y="8" width="384" height="114" rx="14" fill="#f6f8f7"></rect>
+                                            <rect x="18" y="16" width="364" height="98" rx="12" fill="#ffffff" stroke="#e8eaed"></rect>
+                                            <rect x="300" y="25" width="64" height="18" rx="9" fill="rgba(21, 128, 61, .18)"></rect>
+                                            <rect x="300" y="49" width="64" height="18" rx="9" fill="rgba(21, 128, 61, .18)"></rect>
+                                            <rect x="300" y="73" width="64" height="18" rx="9" fill="rgba(21, 128, 61, .18)"></rect>
+                                            <rect x="300" y="97" width="64" height="18" rx="9" fill="rgba(21, 128, 61, .18)"></rect>
+                                        </svg>
+                                    </div>
+                                    <figcaption><strong>Daily attendance.</strong> Each student line is marked in turn, matching the register steps listed on the left.</figcaption>
+                                </figure>
+
+                                <figure class="bsi-demo-card bsi-workflow__visual-item" data-workflow-visual-for="wf-fee" hidden="hidden">
+                                    <div class="bsi-demo-anim bsi-demo-anim--fee" role="img" aria-label="Animated sequence showing a fee invoice progressing from draft to confirmed to paid">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 130" focusable="false" aria-hidden="true">
+                                            <rect x="8" y="8" width="384" height="114" rx="14" fill="#f6f8f7"></rect>
+                                            <rect x="28" y="20" width="344" height="90" rx="14" fill="#ffffff" stroke="#e8eaed"></rect>
+                                            <rect x="28" y="20" width="8" height="90" rx="4" fill="#54768E"></rect>
+                                            <circle cx="56" cy="42" r="10" fill="#E9EEF2"></circle><rect x="48" y="38" width="16" height="8" rx="2" fill="#54768E"></rect>
+                                            <rect x="76" y="36" width="140" height="9" rx="4.5" fill="#63738b" opacity=".7"></rect>
+                                            <rect x="76" y="52" width="200" height="7" rx="3.5" fill="#e8eaed"></rect>
+                                            <rect x="76" y="66" width="160" height="7" rx="3.5" fill="#e8eaed"></rect>
+                                            <rect class="bsi-fee-bar" x="76" y="84" width="120" height="8" rx="4" fill="#E9EEF2"></rect>
+                                            <rect class="bsi-fee-pill" x="280" y="78" width="72" height="22" rx="11" fill="#E9EEF2"></rect>
+                                            <text class="bsi-fee-label bsi-fee-label--draft" x="316" y="93" text-anchor="middle" font-size="10" font-weight="600" fill="#3E5A6E" font-family="Work Sans, sans-serif">Draft</text>
+                                            <text class="bsi-fee-label bsi-fee-label--paid" x="316" y="93" text-anchor="middle" font-size="10" font-weight="600" fill="#15803d" font-family="Work Sans, sans-serif">Paid</text>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="bsi-demo-anim__poster" viewBox="0 0 400 130" focusable="false" aria-hidden="true">
+                                            <rect x="8" y="8" width="384" height="114" rx="14" fill="#f6f8f7"></rect>
+                                            <rect x="28" y="20" width="344" height="90" rx="14" fill="#ffffff" stroke="#e8eaed"></rect>
+                                            <rect x="28" y="20" width="8" height="90" rx="4" fill="#54768E"></rect>
+                                            <rect x="280" y="78" width="72" height="22" rx="11" fill="rgba(21, 128, 61, .18)"></rect>
+                                            <text x="316" y="93" text-anchor="middle" font-size="10" fill="#15803d" font-family="Work Sans, sans-serif">Paid</text>
+                                        </svg>
+                                    </div>
+                                    <figcaption><strong>Fee payment.</strong> The status pill cycles through the states listed on the left.</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section class="bsi-section" id="hostel-management" aria-labelledby="hostel-heading">
+                    <div class="container">
+                    <div class="bsi-hostel__grid">
+                        <div class="bsi-hostel__diagram" role="img" aria-label="Animated diagram of the hostel hierarchy: a highlight walks down from hostel to wing to floor to room to bed, showing that a hostel contains wings, wings contain floors, floors contain rooms, and rooms contain individually tracked beds">
+                            <div class="bsi-demo-anim bsi-demo-anim--hostel-diagram">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 300" focusable="false" aria-hidden="true">
+                                    <rect class="bsi-hostel-drill--hostel" x="10" y="10" width="340" height="50" rx="10" fill="#54768E"></rect>
+                                    <text x="180" y="40" text-anchor="middle" fill="#ffffff" font-size="16" font-family="Work Sans, sans-serif">Hostel</text>
+                                    <rect class="bsi-hostel-drill--wing" x="30" y="80" width="140" height="42" rx="8" fill="#E9EEF2"></rect>
+                                    <text class="bsi-hostel-drill--wing-text" x="100" y="106" text-anchor="middle" fill="#3E5A6E" font-size="13" font-family="Work Sans, sans-serif">Wing A</text>
+                                    <rect x="190" y="80" width="140" height="42" rx="8" fill="#E9EEF2"></rect>
+                                    <text x="260" y="106" text-anchor="middle" fill="#3E5A6E" font-size="13" font-family="Work Sans, sans-serif">Wing B</text>
+                                    <rect class="bsi-hostel-drill--floor" x="40" y="142" width="110" height="36" rx="7" fill="#f6f8f7" stroke="#e8eaed"></rect>
+                                    <text class="bsi-hostel-drill--floor-text" x="95" y="164" text-anchor="middle" fill="#323a47" font-size="12" font-family="Work Sans, sans-serif">Floor 1</text>
+                                    <rect x="200" y="142" width="110" height="36" rx="7" fill="#f6f8f7" stroke="#e8eaed"></rect>
+                                    <text x="255" y="164" text-anchor="middle" fill="#323a47" font-size="12" font-family="Work Sans, sans-serif">Floor 1</text>
+                                    <rect class="bsi-hostel-drill--room" x="20" y="198" width="70" height="32" rx="6" fill="#ffffff" stroke="#e8eaed"></rect>
+                                    <text class="bsi-hostel-drill--room-text" x="55" y="218" text-anchor="middle" fill="#63738b" font-size="11" font-family="Work Sans, sans-serif">Room 101</text>
+                                    <rect x="100" y="198" width="70" height="32" rx="6" fill="#ffffff" stroke="#e8eaed"></rect>
+                                    <text x="135" y="218" text-anchor="middle" fill="#63738b" font-size="11" font-family="Work Sans, sans-serif">Room 102</text>
+                                    <rect x="190" y="198" width="70" height="32" rx="6" fill="#ffffff" stroke="#e8eaed"></rect>
+                                    <text x="225" y="218" text-anchor="middle" fill="#63738b" font-size="11" font-family="Work Sans, sans-serif">Room 201</text>
+                                    <rect x="270" y="198" width="70" height="32" rx="6" fill="#ffffff" stroke="#e8eaed"></rect>
+                                    <text x="305" y="218" text-anchor="middle" fill="#63738b" font-size="11" font-family="Work Sans, sans-serif">Room 202</text>
+                                    <rect class="bsi-hostel-drill--bed-1" x="30" y="248" width="20" height="20" rx="4" fill="#e8eaed"></rect>
+                                    <rect class="bsi-hostel-drill--bed-2" x="55" y="248" width="20" height="20" rx="4" fill="#e8eaed"></rect>
+                                    <rect x="110" y="248" width="20" height="20" rx="4" fill="#e8eaed"></rect>
+                                    <rect x="135" y="248" width="20" height="20" rx="4" fill="#7F9AAE"></rect>
+                                    <text x="180" y="290" text-anchor="middle" fill="#63738b" font-size="11" font-family="Work Sans, sans-serif">Beds shown per room (plum = occupied)</text>
+                                </svg>
+                                <svg xmlns="http://www.w3.org/2000/svg" class="bsi-demo-anim__poster" viewBox="0 0 360 300" focusable="false" aria-hidden="true">
+                                    <rect x="10" y="10" width="340" height="50" rx="10" fill="#54768E"></rect>
+                                    <text x="180" y="40" text-anchor="middle" fill="#ffffff" font-size="16" font-family="Work Sans, sans-serif">Hostel</text>
+                                    <rect x="30" y="80" width="140" height="42" rx="8" fill="#E9EEF2"></rect>
+                                    <text x="100" y="106" text-anchor="middle" fill="#3E5A6E" font-size="13" font-family="Work Sans, sans-serif">Wing A</text>
+                                    <rect x="190" y="80" width="140" height="42" rx="8" fill="#E9EEF2"></rect>
+                                    <text x="260" y="106" text-anchor="middle" fill="#3E5A6E" font-size="13" font-family="Work Sans, sans-serif">Wing B</text>
+                                    <rect x="40" y="142" width="110" height="36" rx="7" fill="#f6f8f7" stroke="#e8eaed"></rect>
+                                    <text x="95" y="164" text-anchor="middle" fill="#323a47" font-size="12" font-family="Work Sans, sans-serif">Floor 1</text>
+                                    <rect x="200" y="142" width="110" height="36" rx="7" fill="#f6f8f7" stroke="#e8eaed"></rect>
+                                    <text x="255" y="164" text-anchor="middle" fill="#323a47" font-size="12" font-family="Work Sans, sans-serif">Floor 1</text>
+                                    <rect x="20" y="198" width="70" height="32" rx="6" fill="#ffffff" stroke="#e8eaed"></rect>
+                                    <text x="55" y="218" text-anchor="middle" fill="#63738b" font-size="11" font-family="Work Sans, sans-serif">Room 101</text>
+                                    <rect x="100" y="198" width="70" height="32" rx="6" fill="#ffffff" stroke="#e8eaed"></rect>
+                                    <text x="135" y="218" text-anchor="middle" fill="#63738b" font-size="11" font-family="Work Sans, sans-serif">Room 102</text>
+                                    <rect x="190" y="198" width="70" height="32" rx="6" fill="#ffffff" stroke="#e8eaed"></rect>
+                                    <text x="225" y="218" text-anchor="middle" fill="#63738b" font-size="11" font-family="Work Sans, sans-serif">Room 201</text>
+                                    <rect x="270" y="198" width="70" height="32" rx="6" fill="#ffffff" stroke="#e8eaed"></rect>
+                                    <text x="305" y="218" text-anchor="middle" fill="#63738b" font-size="11" font-family="Work Sans, sans-serif">Room 202</text>
+                                    <rect x="30" y="248" width="20" height="20" rx="4" fill="#7F9AAE"></rect>
+                                    <rect x="55" y="248" width="20" height="20" rx="4" fill="#e8eaed"></rect>
+                                    <rect x="110" y="248" width="20" height="20" rx="4" fill="#e8eaed"></rect>
+                                    <rect x="135" y="248" width="20" height="20" rx="4" fill="#7F9AAE"></rect>
+                                    <text x="180" y="290" text-anchor="middle" fill="#63738b" font-size="11" font-family="Work Sans, sans-serif">Beds shown per room (plum = occupied)</text>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="bsi-hostel__copy">
+                            <p class="bsi-eyebrow">Residential facilities</p>
+                            <h2 id="hostel-heading" class="bsi-section__title">Hostel management, down to the bed</h2>
+                            <p>
+                                Every hostel building is broken down into a clear hierarchy: a <strong>hostel</strong>
+                                contains one or more <strong>wings</strong>, each wing has <strong>floors</strong>,
+                                each floor has <strong>rooms</strong>, and each room has individually tracked
+                                <strong>beds</strong>. This mirrors how a warden actually thinks about the building,
+                                rather than treating "hostel" as a single flag on the student record.
+                            </p>
+                            <ul class="bsi-check-list">
+                                <li>Each room can carry its own paid facilities (for example an attached bathroom or air-conditioning), priced independently of the base room fee.</li>
+                                <li>A bed allocation links one student to one bed for a stay, and the system prevents a student from holding two active hostel bookings at the same time.</li>
+                                <li>Allocations follow a clear lifecycle (draft, pending payment, allocated, in renewal, renewed, vacated or cancelled), so the warden always knows the real status of every bed.</li>
+                                <li>Renewing a stay creates a new allocation linked back to the previous one, building a complete renewal history per student rather than overwriting the record.</li>
+                                <li>Allocating a bed can automatically generate the matching hostel fee invoice, keeping occupancy and billing in step.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    </div>
+                </section>
+
+                
+                <div class="bsi-final-page" id="bsi-final-page">
+
+                
+                <section class="bsi-section bsi-section--center" id="faq" aria-labelledby="faq-heading">
+                    <div class="container">
+                        <p class="bsi-eyebrow">What school administrators ask first</p>
+                        <h2 id="faq-heading" class="bsi-section__title">Frequently asked questions</h2>
+                        <p class="bsi-faqx__lead">Circle a question in the notebook. The board is wiped and the answer is written up.</p>
+                        <div class="bsi-faqx" data-bsi-faq="">
+                            <div class="bsi-notebook" role="tablist" aria-orientation="vertical" aria-label="Questions">
+                                <p class="bsi-notebook__head" aria-hidden="true"><span>Questions</span><span>05</span></p>
+                                <button type="button" class="bsi-nq is-active is-done" role="tab" id="bsi-faq-q1" aria-controls="bsi-faq-a1" aria-selected="true" tabindex="0">
+                                    <span class="bsi-nq__no" aria-hidden="true">Q1.</span>
+                                    <span class="bsi-nq__q">Do fees reach accounting?</span>
+                                    <svg class="bsi-nq__ring" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M20 31 C24 10 140 3 268 11 C298 14 300 44 262 50 C176 58 44 57 16 42 C6 35 14 22 46 15"></path></svg>
+                                    <svg class="bsi-nq__tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11 L8 16 L17 4"></path></svg>
+                                </button>
+                                <button type="button" class="bsi-nq" role="tab" id="bsi-faq-q2" aria-controls="bsi-faq-a2" aria-selected="false" tabindex="-1">
+                                    <span class="bsi-nq__no" aria-hidden="true">Q2.</span>
+                                    <span class="bsi-nq__q">From enquiry to enrolment?</span>
+                                    <svg class="bsi-nq__ring" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M20 31 C24 10 140 3 268 11 C298 14 300 44 262 50 C176 58 44 57 16 42 C6 35 14 22 46 15"></path></svg>
+                                    <svg class="bsi-nq__tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11 L8 16 L17 4"></path></svg>
+                                </button>
+                                <button type="button" class="bsi-nq" role="tab" id="bsi-faq-q3" aria-controls="bsi-faq-a3" aria-selected="false" tabindex="-1">
+                                    <span class="bsi-nq__no" aria-hidden="true">Q3.</span>
+                                    <span class="bsi-nq__q">Hostel rooms and beds?</span>
+                                    <svg class="bsi-nq__ring" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M20 31 C24 10 140 3 268 11 C298 14 300 44 262 50 C176 58 44 57 16 42 C6 35 14 22 46 15"></path></svg>
+                                    <svg class="bsi-nq__tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11 L8 16 L17 4"></path></svg>
+                                </button>
+                                <button type="button" class="bsi-nq" role="tab" id="bsi-faq-q4" aria-controls="bsi-faq-a4" aria-selected="false" tabindex="-1">
+                                    <span class="bsi-nq__no" aria-hidden="true">Q4.</span>
+                                    <span class="bsi-nq__q">Malaysian compliance fields?</span>
+                                    <svg class="bsi-nq__ring" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M20 31 C24 10 140 3 268 11 C298 14 300 44 262 50 C176 58 44 57 16 42 C6 35 14 22 46 15"></path></svg>
+                                    <svg class="bsi-nq__tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11 L8 16 L17 4"></path></svg>
+                                </button>
+                                <button type="button" class="bsi-nq" role="tab" id="bsi-faq-q5" aria-controls="bsi-faq-a5" aria-selected="false" tabindex="-1">
+                                    <span class="bsi-nq__no" aria-hidden="true">Q5.</span>
+                                    <span class="bsi-nq__q">A leadership dashboard?</span>
+                                    <svg class="bsi-nq__ring" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M20 31 C24 10 140 3 268 11 C298 14 300 44 262 50 C176 58 44 57 16 42 C6 35 14 22 46 15"></path></svg>
+                                    <svg class="bsi-nq__tick" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 11 L8 16 L17 4"></path></svg>
+                                </button>
+                            </div>
+                            <div class="bsi-board">
+                                <div class="bsi-board__surface">
+                                    <p class="bsi-board__head"><span>Answer <b data-lesson-no="">01</b> / 05</span><span>Today</span></p>
+                                    <div class="bsi-board__panels">
+                                    <div class="bsi-board__panel is-active" role="tabpanel" id="bsi-faq-a1" aria-labelledby="bsi-faq-q1">
+                                        <h3>Does the fee module integrate with accounting?</h3>
+                                        <p>Yes. Every fee invoice is linked to a journal entry in Accounting, so payments recorded in either place stay in sync automatically.</p>
+                                    </div>
+                                    <div class="bsi-board__panel" role="tabpanel" id="bsi-faq-a2" aria-labelledby="bsi-faq-q2">
+                                        <h3>How does a student move from enquiry to an enrolled record?</h3>
+                                        <p>An enquiry is converted to an admission application, which moves through submitted, documents-verified and approved stages. Approving and enrolling the application automatically creates the linked parent and student records.</p>
+                                    </div>
+                                    <div class="bsi-board__panel" role="tabpanel" id="bsi-faq-a3" aria-labelledby="bsi-faq-q3">
+                                        <h3>Can the system manage hostel rooms and beds individually?</h3>
+                                        <p>Yes. Hostels are organised into wings, floors, rooms and individual beds, each room can carry its own paid facilities, and every allocation follows a lifecycle from draft to allocated, renewed or vacated.</p>
+                                    </div>
+                                    <div class="bsi-board__panel" role="tabpanel" id="bsi-faq-a4" aria-labelledby="bsi-faq-q4">
+                                        <h3>Does the system support Malaysian compliance fields for students?</h3>
+                                        <p>Yes. Student records capture the MyKid/NRIC number, APDM ID and MOE school code alongside standard admission and academic details.</p>
+                                    </div>
+                                    <div class="bsi-board__panel" role="tabpanel" id="bsi-faq-a5" aria-labelledby="bsi-faq-q5">
+                                        <h3>Is there a dashboard for school leadership?</h3>
+                                        <p>Yes. A KPI dashboard shows academic toppers, class averages, admission and enquiry pipelines, fee-collection status, overdue library books and hostel occupancy in one screen.</p>
+                                    </div>
+                                    </div>
+                                    <span class="bsi-board__duster" aria-hidden="true"></span>
+                                </div>
+                                <div class="bsi-board__tray" aria-hidden="true"><i class="bsi-board__chalk"></i><i class="bsi-board__chalk bsi-board__chalk--plum"></i><i class="bsi-board__rest"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section class="bsi-ink-band" aria-labelledby="cta-heading">
+                    <div class="container bsi-ink-band__content">
+                        <h2 id="cta-heading">See it running on your own admissions and fee data</h2>
+                        <p>Talk to BizNav about a walkthrough of the BizNav School Management System, configured for your board, standards and fee structure.</p>
+                        <div class="bsi-ink-band__actions">
+                            <a href="contact.html" class="btn bsi-btn-plum btn-lg">Contact Us</a>
+                        </div>
+                        <p class="bsi-ink-band__email">Or write to us directly at
+                            <a href="contact.html">our team</a>
+                        </p>
+                        <p class="bsi-ink-band__more">Check out
+                            <a href="apps.html">BizNav's best work in our portfolio</a>.
+                        </p>
+                    </div>
+                </section>
+
+                </div>
+                
+
+                </div>
+                
+
+        <section class="bsx-more" aria-labelledby="bsx-more-h">
+            <div class="bsx-wrap">
+                <div class="bsx-more__head">
+                    <p class="bsx-eyebrow">More from BizNav</p>
+                    <h2 id="bsx-more-h" class="bsx-h2">Other industries we run <em>on Odoo</em></h2>
+                    <p class="bsx-more__lead">Each one is built the same way: one system for the whole business, made for how that industry really works.</p>
+                </div>
+                <ul class="bsx-more__grid">
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-hotel.html">
+                                <i aria-hidden="true" class="fa fa-bed bsx-more__ic"></i>
+                                <b>Hotel Management</b>
+                                <span>Reservations, front desk and guest folios</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-salon.html">
+                                <i aria-hidden="true" class="fa fa-scissors bsx-more__ic"></i>
+                                <b>Salon Management</b>
+                                <span>Bookings, stylists and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-attendance.html">
+                                <i aria-hidden="true" class="fa fa-id-badge bsx-more__ic"></i>
+                                <b>Smart Attendance</b>
+                                <span>Face scan and NFC check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-gym.html">
+                                <i aria-hidden="true" class="fa fa-heartbeat bsx-more__ic"></i>
+                                <b>Gym Management</b>
+                                <span>Members, classes and QR check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-storeops.html">
+                                <i aria-hidden="true" class="fa fa-shopping-basket bsx-more__ic"></i>
+                                <b>StoreOps</b>
+                                <span>Petrol stations and convenience stores</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carwash.html">
+                                <i aria-hidden="true" class="fa fa-car bsx-more__ic"></i>
+                                <b>Car Wash Management</b>
+                                <span>Bays, live queue, QC and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-travel.html">
+                                <i aria-hidden="true" class="fa fa-plane bsx-more__ic"></i>
+                                <b>Tour and Travel</b>
+                                <span>Departures, suppliers and agencies</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-construction.html">
+                                <i aria-hidden="true" class="fa fa-building bsx-more__ic"></i>
+                                <b>Construction Management</b>
+                                <span>BOQ, tenders, site progress and progress claims</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-lawfirm.html">
+                                <i aria-hidden="true" class="fa fa-balance-scale bsx-more__ic"></i>
+                                <b>Law Firm Management</b>
+                                <span>Matters, hearings, billing and a client portal</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carloan.html">
+                                <i aria-hidden="true" class="fa fa-credit-card bsx-more__ic"></i>
+                                <b>Car Loan Management</b>
+                                <span>Applications, credit checks, approval and instalments</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-restaurant.html">
+                                <i aria-hidden="true" class="fa fa-cutlery bsx-more__ic"></i>
+                                <b>Restaurant Management</b>
+                                <span>Tables, kitchen display and recipe stock</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                </ul>
+            </div>
+        </section>
+
+            </div>
+        
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </div>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-white.svg" alt="BizNav"><p style="font-size:14px;max-width:280px">Business &amp; digital navigation. We help organisations find direction in digital chaos — business logic leads, technology follows.</p></div>
 <div><h6>Services</h6><a href="erp.html">ERP — Odoo</a><a href="osapp.html">OsApp</a><a href="apps.html">Industry apps</a><a href="services.html">AI &amp; Automation</a></div>
@@ -410,4 +1539,4 @@ if(sw){const msgs={sl:'Slovenska različica bo pripravljena v polni izvedbi — 
 document.querySelectorAll('.sched').forEach(s=>{const rows=s.querySelectorAll('.row');let i=0;
  setInterval(()=>{if(i<rows.length){rows[i++].classList.add('ok')}else{rows.forEach(r=>r.classList.remove('ok'));i=0}},1400)});
 });
-</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script></body></html>
+</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script><script src="assets/gren/js/gren_runtime.js"></script><script src="assets/gren/js/bsi_page_cursors.js"></script><script src="assets/gren/js/bsx_premium.js"></script><script src="assets/gren/js/bsi_school_web_page.js"></script><script src="assets/gren/js/bsi_school_hostel3d.js"></script><script>GrenRuntime.mount()</script></body></html>

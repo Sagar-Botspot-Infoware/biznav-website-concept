@@ -1,9 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hotel Management — BizNav industry app</title><meta name="description" content="Hotel Management on Odoo, delivered the BizNav way: analysis first, then a phased implementation.">
+<title>Hotel Management — BizNav industry app</title><meta name="description" content="One system for reservations, front desk, housekeeping and guest folios in Malaysian hotels, with SST, Tourism Tax and MyInvois e-invoicing built in.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
 :root{--bg:#0A101B;--bg2:#0D1420;--navy:#141E2D;--card:#111a28;--ink:#EAF0F7;--mut:#9AA8BA;--line:rgba(255,255,255,.09);
 --teal:#00C2BE;--sky:#7FB2D6;--coral:#FF6F67;--amber:#F5B04C;--green:#3FC97C;--violet:#A585D1;--slate:#6F93AF;
@@ -302,67 +303,1161 @@ nav .links .mega .allrow a{display:inline-flex;font-weight:700;color:#54768E}
 .appgrid .ico{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(84,118,142,.1);color:#54768E;border-radius:9px;margin-bottom:14px}
 .devrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .devrow span{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#575757}
-</style></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
-<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
-<style>/* APPDETAIL v1 */
-.factrow .card{padding:22px 22px}
-.factrow h3{margin:0 0 6px;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:#54768E}
-.factrow p{margin:0;font-size:15px}
-.fgrid .card h3{margin:0 0 8px;font-size:17px}
-.fgrid .card p{margin:0 0 10px;font-size:14.5px}
-.wfsteps{max-width:660px;margin:0 auto;display:grid;gap:0;text-align:left}
-.wfstep{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.wfstep:last-child{border-bottom:none}
-.wfn{flex:0 0 32px;height:32px;border-radius:50%;background:#141E2D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.wfstep h4{margin:2px 0 4px;font-size:16px}
-.wfstep p{margin:0;color:var(--mut);font-size:14.5px}
-.qa{max-width:720px;margin:0 auto;text-align:left}
-.qa .qaq{border-top:1px solid var(--line);padding:18px 0}
-.qa .qaq:first-child{border-top:none}
-.qa h4{margin:0 0 6px;font-size:16.5px}
-.qa p{margin:0;color:var(--mut);font-size:14.5px}
-.otherapps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.otherapps a{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#141E2D}
-.otherapps a:hover{border-color:#54768E;color:#54768E}
+
+/* GREN v10 — neutralise the BizNav shell's element rules inside the app content
+   (equal specificity, later in the cascade; every page rule carries a class so still wins) */
+.gren{padding-top:70px;background:#fff;color:#141E2D;font-family:'Work Sans',system-ui,sans-serif;line-height:1.5;font-size:16px}
+:where(.gren) section{padding:0;position:revert}
+:where(.gren) h1,:where(.gren) h2,:where(.gren) h3,:where(.gren) h4,:where(.gren) h5,:where(.gren) h6{margin:0 0 .5rem;font-weight:500;line-height:1.2;letter-spacing:normal;color:inherit}
+:where(.gren) p{margin:0 0 1rem;color:inherit}
+:where(.gren) ul,:where(.gren) ol{padding-left:2rem;margin:0 0 1rem}
+:where(.gren) dl{margin:0 0 1rem}:where(.gren) dd{margin:0 0 .5rem}
+:where(.gren) img,:where(.gren) svg{display:revert;vertical-align:middle}
+:where(.gren) img{max-width:100%}
+:where(.gren) a{color:#54768E;text-decoration:none}
+:where(.gren) label{display:inline-block;font-size:inherit;font-weight:inherit;color:inherit;margin:0}
+:where(.gren) summary{display:list-item;padding:0;font-size:inherit;font-weight:inherit;justify-content:normal}
+:where(.gren) summary::after{content:none}
+:where(.gren) details p{padding:0;font-size:inherit}
+:where(.gren) input,:where(.gren) select,:where(.gren) textarea,:where(.gren) button{font:inherit;margin:0}
+:where(.gren) button{cursor:pointer}
+:where(.gren) .btn{display:inline-block;padding:.5rem 1rem;border-radius:9px;font-weight:600;line-height:1.5;text-align:center;border:1px solid transparent;cursor:pointer;gap:normal;box-shadow:none}
+:where(.gren) .btn-lg{padding:.75rem 1.5rem;font-size:1.1rem}
+.gren .container{width:100%;max-width:1320px;margin:0 auto;padding:0 12px}
+.gren .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 </style>
-<section class="hero" style="min-height:58vh"><div class="wrap"><div>
-<div class="chip sky" data-rv>Industry app · Hotel Management</div>
-<h1 class="h1" data-rv>Front desk to folio,<br><span class='gx'>one flow.</span></h1>
-<p class="lead" data-rv style="font-size:18px;margin:24px 0 32px;max-width:580px">Reservations, check-in, housekeeping, guest folios and billing in one system, with every charge flowing straight into accounting.</p>
-<div class="btns" data-rv><a class="btn primary" href="contact.html">Book a free consultation</a><a class="btn ghost" href="apps.html">All apps</a></div>
-</div></div></section>
+<link rel="stylesheet" href="assets/gren/css/hotel.css"></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
+<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html" class="on">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
+<div class="gren">
+                    
 
-<section><div class="wrap"><div class="grid g3 factrow appgrid"><div class="card" data-rv><h3>Access</h3><p>Browser-based — front desk, housekeeping and accounts share one screen of truth.</p></div><div class="card" data-rv><h3>Used by</h3><p>Front desk, housekeeping, F&amp;B and the accounts office.</p></div><div class="card" data-rv><h3>Accounting</h3><p>Folios post to accounting automatically at check-out.</p></div></div></div></section>
+            
 
-<section class="light"><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip" data-rv>Everyday features</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">What the team uses daily</h2>
-<p data-rv style="margin:0;color:var(--mut)">The registers and records the team touches every day — in one database instead of separate spreadsheets.</p></div>
-<div class="grid g3 fgrid"><div class="card" data-rv><h3>Reservations calendar</h3><p>Room-type availability on one calendar; bookings by phone, walk-in or site land in the same grid.</p><p class="cap" style="margin:0">Used by: Front desk</p></div><div class="card" data-rv><h3>Check-in / check-out</h3><p>Assign a room, capture guest details once, and check out with the folio already complete.</p><p class="cap" style="margin:0">Used by: Front desk</p></div><div class="card" data-rv><h3>Housekeeping board</h3><p>Clean, dirty and out-of-order status per room, synced live with the front desk.</p><p class="cap" style="margin:0">Used by: Housekeeping</p></div><div class="card" data-rv><h3>Guest folios</h3><p>Room, restaurant and extra charges collect on one folio per stay — split or merge as needed.</p><p class="cap" style="margin:0">Used by: Front desk, F&amp;B</p></div><div class="card" data-rv><h3>Rates &amp; seasons</h3><p>Seasonal and weekday pricing per room type, set once and applied automatically.</p><p class="cap" style="margin:0">Used by: Management</p></div><div class="card" data-rv><h3>Group bookings</h3><p>Block rooms for a group, manage the rooming list and bill one master folio.</p><p class="cap" style="margin:0">Used by: Reservations</p></div></div></div></section>
+            <div id="wrap" class="bht" data-hotel3d-url="assets/gren/lib/bsi_hotel3d/hotel3d.js">
 
-<section><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip sky" data-rv>Connected, not separate</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">Where departments meet</h2>
-<p data-rv style="margin:0;color:var(--mut)">The capabilities that link operations to accounting and management, instead of leaving each as its own island.</p></div>
-<div class="grid g3 appgrid"><div class="card" data-rv><div class="ico">⌂</div><h3 style="margin:0 0 8px;font-size:17px">Folio to accounting</h3><p style="margin:0;font-size:14.5px">Check-out turns the folio into a posted invoice — no re-keying night audit numbers into a second system.</p></div><div class="card" data-rv><div class="ico">⌂</div><h3 style="margin:0 0 8px;font-size:17px">Housekeeping ↔ front desk</h3><p style="margin:0;font-size:14.5px">A room marked clean is instantly sellable at the desk; a check-out instantly appears on the housekeeping board.</p></div><div class="card" data-rv><div class="ico">⌂</div><h3 style="margin:0 0 8px;font-size:17px">Corporate direct billing</h3><p style="margin:0;font-size:14.5px">Company stays bill to the corporate account with its own credit terms and statement.</p></div></div></div></section>
+                
+                <section id="hotel-3d" class="bht-hero" data-bht-hero="" aria-labelledby="bht-h1">
+                    <div class="bht-hero__sticky">
+                        <div class="bht-hero__poster" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax slice" focusable="false">
+                                <defs>
+                                    <linearGradient id="bht-poster-sky" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0" stop-color="#141E2D"></stop><stop offset=".7" stop-color="#293640"></stop><stop offset="1" stop-color="#7F9AAE"></stop>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="1200" height="700" fill="url(#bht-poster-sky)"></rect>
+                                <g fill="#22303F">
+                                    <rect x="60" y="430" width="70" height="270"></rect><rect x="150" y="380" width="60" height="320"></rect><rect x="980" y="400" width="80" height="300"></rect><rect x="1080" y="450" width="60" height="250"></rect>
+                                    <path d="M300 700V360l8-20 6-30 6-20 4-70 4 70 6 20 6 30 8 20v340z"></path>
+                                    <path d="M360 700V360l8-20 6-30 6-20 4-70 4 70 6 20 6 30 8 20v340z"></path>
+                                    <rect x="330" y="470" width="44" height="8"></rect>
+                                </g>
+                                <g>
+                                    <rect x="640" y="210" width="260" height="490" fill="#E9EEF2"></rect>
+                                    <g fill="#C9D5DE" opacity=".9">
+                                        <rect x="660" y="240" width="26" height="18"></rect><rect x="700" y="240" width="26" height="18"></rect><rect x="780" y="240" width="26" height="18"></rect><rect x="860" y="240" width="26" height="18"></rect>
+                                        <rect x="700" y="290" width="26" height="18"></rect><rect x="740" y="290" width="26" height="18"></rect><rect x="820" y="290" width="26" height="18"></rect>
+                                        <rect x="660" y="340" width="26" height="18"></rect><rect x="740" y="340" width="26" height="18"></rect><rect x="780" y="340" width="26" height="18"></rect><rect x="860" y="340" width="26" height="18"></rect>
+                                        <rect x="700" y="390" width="26" height="18"></rect><rect x="820" y="390" width="26" height="18"></rect><rect x="860" y="390" width="26" height="18"></rect>
+                                        <rect x="660" y="440" width="26" height="18"></rect><rect x="740" y="440" width="26" height="18"></rect><rect x="820" y="440" width="26" height="18"></rect>
+                                    </g>
+                                    <rect x="600" y="560" width="340" height="140" fill="#D3DAE0"></rect>
+                                    <rect x="615" y="580" width="310" height="80" fill="#D3DAE0" opacity=".85"></rect>
+                                    <rect x="640" y="200" width="260" height="14" fill="#54768E"></rect>
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="bht-hero__canvas" data-bht-canvas="" aria-hidden="true"></div>
+                        <div class="bht-hero__scrim" aria-hidden="true"></div>
+                        <div class="bht-hero__vignette" aria-hidden="true"></div>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>How it works</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Booking to invoice</h2>
-<div class="wfsteps"><div class="wfstep" data-rv><div class="wfn">1</div><div><h4>Booking</h4><p>A reservation holds a room type for the dates, with rate and guest details.</p></div></div><div class="wfstep" data-rv><div class="wfn">2</div><div><h4>Room assignment</h4><p>A specific clean room is assigned before or at arrival.</p></div></div><div class="wfstep" data-rv><div class="wfn">3</div><div><h4>Stay</h4><p>Room nights and extras accumulate on the guest folio.</p></div></div><div class="wfstep" data-rv><div class="wfn">4</div><div><h4>Check-out</h4><p>The folio closes into an invoice; payment or direct billing is recorded.</p></div></div><div class="wfstep" data-rv><div class="wfn">5</div><div><h4>Accounting</h4><p>The invoice is already in the books — the night audit reconciles itself.</p></div></div></div></div></section>
+                        <div class="bht-hero__chips" aria-hidden="true">
+                            <div class="bht-chip" data-chip="tower"><span class="bht-chip__pill"><i class="fa fa-building"></i><span>Tower A · 10 floors</span></span><span class="bht-chip__stem"></span><span class="bht-chip__dot"></span></div>
+                            <div class="bht-chip" data-chip="floor"><span class="bht-chip__pill"><i class="fa fa-bars"></i><span>Floor 9 · 7 rooms</span></span><span class="bht-chip__stem"></span><span class="bht-chip__dot"></span></div>
+                            <div class="bht-chip" data-chip="room"><span class="bht-chip__pill"><i class="fa fa-key"></i><span>Room 904 · Deluxe King</span></span><span class="bht-chip__stem"></span><span class="bht-chip__dot"></span></div>
+                            <div class="bht-chip" data-chip="guest"><span class="bht-chip__pill"><i class="fa fa-suitcase"></i><span data-guest-text="">Vacant clean</span></span><span class="bht-chip__stem"></span><span class="bht-chip__dot"></span></div>
+                        </div>
 
-<section><div class="wrap" style="text-align:center">
-<div class="chip sky" data-rv>Questions owners ask first</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Frequently asked</h2>
-<div class="qa"><div class="qaq" data-rv><h4>Does it handle OTA/channel connections?</h4><p>Channel connections are scoped per project in the analysis phase, depending on which channels the property actually sells on.</p></div><div class="qaq" data-rv><h4>Can restaurant charges go to the room?</h4><p>Yes — F&amp;B charges post to the guest folio and settle at check-out.</p></div><div class="qaq" data-rv><h4>What about deposits?</h4><p>Advance payments are recorded against the booking and offset on the final folio.</p></div></div></div></section>
+                        <div class="bht-hero__layer">
+                            <div class="bht-wrap">
+                                <div class="bht-hero__intro">
+                                    <p class="bht-hero__eyebrow"><span class="bht-flag" aria-hidden="true"></span>Every room, every bill, every tax</p>
+                                    <h1 id="bht-h1">Your whole hotel, lobby to rooftop, in <span class="bsx-script">one system</span></h1>
+                                    <p class="bht-hero__lead">BizNav Hotel Management runs reservations, front desk, housekeeping, folios and Malaysian taxes in one Odoo 19 database, with SST, Tourism Tax and MyInvois built in.</p>
+                                    <ul class="bht-hero__badges" aria-label="Built for Malaysia">
+                                        <li><strong>SST 8%</strong><span>room & service charge</span></li>
+                                        <li><strong>RM10</strong><span>Tourism Tax / foreign room night</span></li>
+                                        <li><strong>MyInvois</strong><span>LHDN e-invoice ready</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>More industries</div>
-<h2 class="h2" data-rv style="margin:14px 0 26px">Other apps, built the same way</h2>
-<div class="otherapps" data-rv><a href="app-school.html">✎&nbsp; School Management</a><a href="app-salon.html">✣&nbsp; Salon &amp; Spa</a><a href="app-attendance.html">◷&nbsp; Smart Attendance</a><a href="app-gym.html">◎&nbsp; Gym Management</a><a href="app-storeops.html">▣&nbsp; StoreOps — C-store &amp; Fuel</a><a href="app-carwash.html">⇄&nbsp; Car Wash</a><a href="app-travel.html">➤&nbsp; Tour &amp; Travel</a><a href="app-construction.html">⚒&nbsp; Construction</a><a href="app-lawfirm.html">§&nbsp; Law Firm</a><a href="app-carloan.html">€&nbsp; Car Loan</a><a href="app-restaurant.html">♨&nbsp; Restaurant</a></div>
-<p class="cap" style="margin:26px auto 0;max-width:560px">Example portfolio for this concept — the final BizNav app list and each app's scope are agreed together.</p></div></section>
-<section class="cta">
-<div class="ov"><div class="wrap"><img class="mark" src="assets/logo-white.svg" alt="BizNav" data-rv><h2 data-rv>Question not here?</h2><p data-rv style="max-width:540px;margin:16px auto 34px">Ask us directly — the intro consultation is free and without obligation.</p><div data-rv><a class="btn primary" href="contact.html">Book a free consultation</a></div></div></div></section>
+                        <div class="bht-hero__layer bht-hero__layer--caps">
+                            <div class="bht-wrap">
+                                <h2 class="visually-hidden">The hotel in 3D: tower, floors, rooms and guests</h2>
+                                <div class="bht-caps">
+                                    <article class="bht-cap">
+                                        <div class="bht-cap__meta"><span>Property › Tower</span><span>01 / 05</span></div>
+                                        <h3>Every room has an address</h3>
+                                        <p>Properties are organised as tower › floor › room type › room, just like your building.</p>
+                                    </article>
+                                    <article class="bht-cap">
+                                        <div class="bht-cap__meta"><span>Tower › Floors</span><span>02 / 05</span></div>
+                                        <h3>Occupancy you can see</h3>
+                                        <p>Each window is a room. Warm light means a guest is in house.</p>
+                                        <ul class="bht-legend">
+                                            <li><span style="background:#414c5c;"></span>Vacant</li>
+                                            <li><span style="background:#C9D5DE;"></span>Occupied</li>
+                                            <li><span style="background:#E8E4DA;"></span>Being serviced</li>
+                                        </ul>
+                                    </article>
+                                    <article class="bht-cap">
+                                        <div class="bht-cap__meta"><span>Floor 9</span><span>03 / 05</span></div>
+                                        <h3>Open any floor</h3>
+                                        <p>The floors above lift away, so the front desk sees every room on the level.</p>
+                                        <ul class="bht-legend">
+                                            <li><span style="background:#6fbf8e;"></span>Vacant clean</li>
+                                            <li><span style="background:#7F9AAE;"></span>Occupied</li>
+                                            <li><span style="background:#B5C3CE;"></span>Dirty</li>
+                                        </ul>
+                                    </article>
+                                    <article class="bht-cap">
+                                        <div class="bht-cap__meta"><span>Room 904</span><span>04 / 05</span></div>
+                                        <h3>Rates follow the room type</h3>
+                                        <p>Deluxe King · BAR RM 350, with weekend and festive-season rates applied automatically.</p>
+                                    </article>
+                                    <article class="bht-cap">
+                                        <div class="bht-cap__meta"><span>Guest</span><span>05 / 05</span></div>
+                                        <h3>Check in. The folio opens.</h3>
+                                        <p>Passport captured, Tourism Tax flagged for a foreign guest, key card issued.</p>
+                                        <div class="bht-cap__done">
+                                            <span class="bht-cap__check"><i class="fa fa-check" aria-hidden="true"></i></span>
+                                            <div><strong>Checked in</strong><small>Folio F-10482 opened</small></div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ol class="bht-crumbs" aria-label="Hotel tour progress">
+                            <li class="is-active"><i class="fa fa-building" aria-hidden="true"></i> Property</li>
+                            <li>Tower A</li>
+                            <li>Floor 9</li>
+                            <li>Room 904</li>
+                            <li>Guest</li>
+                        </ol>
+
+                        <div class="bht-mode" role="group" aria-label="3D scene weather and lighting">
+                            <button type="button" class="bht-mode__btn is-active" data-mode="Day" aria-pressed="true"><i class="fa fa-sun-o" aria-hidden="true"></i> Day</button>
+                            <button type="button" class="bht-mode__btn" data-mode="Dusk" aria-pressed="false"><i class="fa fa-moon-o" aria-hidden="true"></i> Dusk</button>
+                            <button type="button" class="bht-mode__btn" data-mode="Monsoon" aria-pressed="false"><i class="fa fa-tint" aria-hidden="true"></i> Monsoon</button>
+                        </div>
+
+                        <div class="bht-hero__progress" aria-hidden="true"><span data-hero-bar=""></span></div>
+                        <div class="bht-hero__hint" aria-hidden="true"><span class="bht-hero__mouse"><span></span></span>Scroll to tour the hotel</div>
+                    </div>
+                </section>
+
+                
+                <section id="what-is-biznav-hotel-management" class="bht-about" aria-labelledby="bht-what-is">
+                    <div class="bht-wrap bht-about__grid">
+                        <div>
+                            <p class="bht-eyebrow">Hotel PMS for Malaysia</p>
+                            <h2 id="bht-what-is" class="bht-h2">What is BizNav Hotel Management?</h2>
+                            <p class="bht-about__answer">BizNav Hotel Management is a hotel property management system built on Odoo 19 by BizNav for Malaysian hotels, resorts and serviced apartments. Reservations, front desk, housekeeping, guest folios, outlets and accounting share one database, so every department works from the same booking.</p>
+                            <div class="bht-about__stats">
+                                <div class="bht-stat" data-rot="4"><strong>7</strong><span>departments on one database</span></div>
+                                <div class="bht-stat" data-rot="4"><strong>3</strong><span>languages: BM, EN and 中文</span></div>
+                                <div class="bht-stat" data-rot="4"><strong>0</strong><span>exports to separate accounting software</span></div>
+                            </div>
+                        </div>
+                        <dl class="bht-facts">
+                            <div><dt>Built on</dt><dd>Odoo 19, in any modern web browser</dd></div>
+                            <div><dt>Used by</dt><dd>Reservations, front office, housekeeping, F&B outlets and accounts</dd></div>
+                            <div><dt>Malaysian tax</dt><dd>10% service charge, 8% SST, and RM10 Tourism Tax per room night for foreign guests</dd></div>
+                            <div><dt>e-Invoicing</dt><dd>Settled folios submitted to LHDN MyInvois through Odoo's Malaysian localisation</dd></div>
+                            <div><dt>Property</dt><dd>Tower, floor, room type and room, with a live room rack and a 3D building view</dd></div>
+                        </dl>
+                    </div>
+                </section>
+
+                
+                <section id="guest-journey" class="bht-journey" data-bht-journey="" aria-labelledby="bht-journey-h">
+                    <div class="bht-journey__sticky">
+                        <div class="bht-wrap bht-journey__grid">
+                            <div class="bht-journey__copy">
+                                <p class="bht-eyebrow">Guest journey</p>
+                                <h2 id="bht-journey-h" class="bht-h2">From first booking to a validated e-invoice</h2>
+                                <ol class="bht-steps">
+                                    <li class="bht-steps__rail" aria-hidden="true"><span class="bht-steps__fill"></span></li>
+                                    <li class="bht-step is-active"><button type="button" class="bht-step__num">1</button><div><h3>Booking</h3><p>Taken on the hotel website or at the reservations desk. Room type, dates and rate plan are held on the tape chart.</p></div></li>
+                                    <li class="bht-step"><button type="button" class="bht-step__num">2</button><div><h3>Deposit & confirmation</h3><p>An online deposit confirms the booking, and a confirmation email goes out in the guest's language.</p></div></li>
+                                    <li class="bht-step"><button type="button" class="bht-step__num">3</button><div><h3>Check-in</h3><p>MyKad or passport details go on the registration card. The guest's residency decides Tourism Tax.</p></div></li>
+                                    <li class="bht-step"><button type="button" class="bht-step__num">4</button><div><h3>In house</h3><p>Room nights post every night. Restaurant, spa and minibar charges post to the room from Point of Sale.</p></div></li>
+                                    <li class="bht-step"><button type="button" class="bht-step__num">5</button><div><h3>Housekeeping</h3><p>Check-out marks the room dirty. Attendants clean it, supervisors inspect it, and it returns to the rack as vacant clean.</p></div></li>
+                                    <li class="bht-step"><button type="button" class="bht-step__num">6</button><div><h3>Check-out & taxes</h3><p>Service charge, SST and Tourism Tax are already on the bill when the guest reaches the counter.</p></div></li>
+                                    <li class="bht-step"><button type="button" class="bht-step__num">7</button><div><h3>MyInvois e-invoice</h3><p>The settled folio becomes an invoice submitted to LHDN MyInvois, and the validation QR prints on the guest copy.</p></div></li>
+                                </ol>
+                            </div>
+
+                            <div class="bht-mock" aria-hidden="true">
+                                <div class="bht-mock__rig" data-rot="5" data-ry="-14" data-rx="6">
+                                    <div class="bht-mock__layer bht-mock__layer--back"></div>
+                                    <div class="bht-mock__layer bht-mock__layer--mid"></div>
+                                    <div class="bht-mock__window">
+                                        <div class="bht-mock__bar"><span></span><span></span><span></span><em>Hotel · Palm Grand KL</em></div>
+                                        <div class="bht-mock__body">
+                                            <div class="bht-view is-active">
+                                                <div class="bht-pane__kicker">Reservations › New booking</div>
+                                                <div class="bht-pane__title">Booking BK-2041</div>
+                                                <div class="bht-tape">
+                                                    <div class="bht-tape__head"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+                                                    <div class="bht-tape__row"><em>903</em><i style="left:0%;width:48%;" class="is-in"></i></div>
+                                                    <div class="bht-tape__row"><em>904</em><i style="left:16%;width:50%;" class="is-new">BK-2041 · 3N</i></div>
+                                                    <div class="bht-tape__row"><em>905</em><i style="left:34%;width:40%;" class="is-conf"></i></div>
+                                                    <div class="bht-tape__row"><em>906</em><i style="left:50%;width:50%;" class="is-conf"></i></div>
+                                                </div>
+                                                <div class="bht-fields">
+                                                    <div><small>Room type</small><span>Deluxe King</span></div>
+                                                    <div><small>Rate plan</small><span>BAR · RM 350</span></div>
+                                                    <div><small>Source</small><span>Hotel website</span></div>
+                                                    <div><small>Guests</small><span>2 adults</span></div>
+                                                </div>
+                                                <div class="bht-pane__btn">Hold room <i class="fa fa-arrow-right"></i></div>
+                                            </div>
+                                            <div class="bht-view">
+                                                <div class="bht-pane__kicker">Reservations › Deposit</div>
+                                                <div class="bht-pane__title">Deposit received</div>
+                                                <div class="bht-stages">
+                                                    <div class="is-done"><span><i class="fa fa-check"></i></span>Tentative</div>
+                                                    <div class="is-done"><span><i class="fa fa-check"></i></span>Deposit paid</div>
+                                                    <div class="is-current"><span></span>Confirmed<em>Current stage</em></div>
+                                                    <div class="is-todo"><span></span>Checked in</div>
+                                                </div>
+                                                <div class="bht-pay"><i class="fa fa-credit-card"></i><div><strong>Online payment</strong><small>Deposit · 1 night</small></div><b>RM 350.00</b></div>
+                                                <div class="bht-tags"><span class="bht-tag bht-tag--on"><i class="fa fa-envelope"></i> Confirmation sent</span><span class="bht-tag">EN</span><span class="bht-tag">BM</span><span class="bht-tag">中文</span></div>
+                                            </div>
+                                            <div class="bht-view">
+                                                <div class="bht-pane__kicker">Front desk › Registration card</div>
+                                                <div class="bht-pane__title">Guest registration</div>
+                                                <div class="bht-seg"><span>Malaysian / PR</span><span class="is-on">Foreign guest</span></div>
+                                                <div class="bht-fields">
+                                                    <div><small>Passport no.</small><span>•••• ••••</span></div>
+                                                    <div><small>Nationality</small><span class="bht-skel" style="width:60%;"></span></div>
+                                                    <div><small>Room</small><span>904 · Deluxe King</span></div>
+                                                    <div><small>Key cards</small><span>2 issued</span></div>
+                                                </div>
+                                                <div class="bht-flagline"><i class="fa fa-info-circle"></i> Tourism Tax applies · RM10 per room night</div>
+                                                <div class="bht-pane__btn">Check in <i class="fa fa-key"></i></div>
+                                            </div>
+                                            <div class="bht-view">
+                                                <div class="bht-pane__kicker">Folio › Charges</div>
+                                                <div class="bht-pane__title">Folio F-10482 · Room 904</div>
+                                                <div class="bht-lines">
+                                                    <div><span><i class="fa fa-bed"></i> Room night · Deluxe King</span><b>350.00</b></div>
+                                                    <div><span><i class="fa fa-cutlery"></i> Restaurant · POS</span><b>86.00</b></div>
+                                                    <div><span><i class="fa fa-leaf"></i> Spa · POS</span><b>180.00</b></div>
+                                                    <div><span><i class="fa fa-glass"></i> Minibar</span><b>24.00</b></div>
+                                                </div>
+                                                <div class="bht-journal"><i class="fa fa-link"></i><div><strong>Charged to room</strong><small>Posted from Point of Sale</small></div><i class="fa fa-check-circle bht-journal__ok"></i></div>
+                                            </div>
+                                            <div class="bht-view">
+                                                <div class="bht-pane__kicker">Housekeeping › Room 904</div>
+                                                <div class="bht-pane__title">Room turnaround</div>
+                                                <div class="bht-stages">
+                                                    <div class="is-done"><span><i class="fa fa-check"></i></span>Dirty</div>
+                                                    <div class="is-done"><span><i class="fa fa-check"></i></span>Cleaning</div>
+                                                    <div class="is-current"><span></span>Inspection<em>Supervisor</em></div>
+                                                    <div class="is-todo"><span></span>Vacant clean</div>
+                                                </div>
+                                                <div class="bht-checks">
+                                                    <span><i class="fa fa-check"></i> Linen changed</span>
+                                                    <span><i class="fa fa-check"></i> Minibar restocked</span>
+                                                    <span><i class="fa fa-check"></i> Amenities replaced</span>
+                                                </div>
+                                            </div>
+                                            <div class="bht-view">
+                                                <div class="bht-pane__kicker">Front desk › Check-out</div>
+                                                <div class="bht-pane__title">Bill summary · 3 nights</div>
+                                                <div class="bht-lines">
+                                                    <div><span>Room charges</span><b>1,050.00</b></div>
+                                                    <div><span>Service charge 10%</span><b>105.00</b></div>
+                                                    <div><span>SST 8%</span><b>92.40</b></div>
+                                                    <div><span>Tourism Tax · RM10 × 3</span><b>30.00</b></div>
+                                                </div>
+                                                <div class="bht-total"><span>Total payable</span><strong>RM 1,277.40</strong></div>
+                                            </div>
+                                            <div class="bht-view">
+                                                <div class="bht-pane__kicker">Accounting › e-Invoice</div>
+                                                <div class="bht-pane__title">INV/2026/01482</div>
+                                                <div class="bht-einv">
+                                                    <div class="bht-einv__qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 23 23" focusable="false" aria-hidden="true" shape-rendering="crispEdges"><rect x="-1" y="-1" width="23" height="23" fill="#ffffff"></rect><path d="M8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM8 1h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM20 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM19 14h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM8 18h1v1h-1zM13 18h1v1h-1zM16 18h1v1h-1zM20 18h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1z" fill="#141E2D"></path><rect x="0" y="0" width="7" height="7" fill="#141E2D"></rect><rect x="1" y="1" width="5" height="5" fill="#ffffff"></rect><rect x="2" y="2" width="3" height="3" fill="#141E2D"></rect><rect x="14" y="0" width="7" height="7" fill="#141E2D"></rect><rect x="15" y="1" width="5" height="5" fill="#ffffff"></rect><rect x="16" y="2" width="3" height="3" fill="#141E2D"></rect><rect x="0" y="14" width="7" height="7" fill="#141E2D"></rect><rect x="1" y="15" width="5" height="5" fill="#ffffff"></rect><rect x="2" y="16" width="3" height="3" fill="#141E2D"></rect></svg></div>
+                                                    <div class="bht-einv__meta">
+                                                        <span class="bht-tag bht-tag--paid"><i class="fa fa-check"></i> Validated</span>
+                                                        <div><small>Submitted to</small><strong>LHDN MyInvois</strong></div>
+                                                        <div><small>Buyer</small><span class="bht-skel" style="width:70%;"></span></div>
+                                                        <div><small>Total</small><strong>RM 1,277.40</strong></div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bht-mock__step">Step <span data-step-no="">1</span> of 7</div>
+                                    <div class="bht-mock__status">
+                                        <span class="bht-mock__status-ic"><i class="fa fa-check"></i></span>
+                                        <div><small>Booking status</small><strong data-step-status="">Room held</strong></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="room-types" class="bht-rooms" data-bht-rooms="" aria-labelledby="bht-rooms-h">
+                    <div class="bht-wrap bht-rooms__grid">
+                        <div class="bht-rooms__copy">
+                            <p class="bht-eyebrow bht-eyebrow--light">Room types in 3D</p>
+                            <h2 id="bht-rooms-h" class="bht-h2">Sell the room your guest will actually get</h2>
+                            <p class="bht-rooms__lead">Each room type carries its own size, bed setup, amenities and rate plans. Drag the model to look around.</p>
+                            <div class="bht-rtabs" role="tablist" aria-label="Room type">
+                                <button type="button" class="bht-rtab is-active" role="tab" aria-selected="true" data-room="deluxe">Deluxe King</button>
+                                <button type="button" class="bht-rtab" role="tab" aria-selected="false" data-room="twin">Superior Twin</button>
+                                <button type="button" class="bht-rtab" role="tab" aria-selected="false" data-room="suite">Family Suite</button>
+                            </div>
+                            <dl class="bht-rspec" aria-live="polite">
+                                <div><dt>Size</dt><dd data-rspec="size">32 m²</dd></div>
+                                <div><dt>Sleeps</dt><dd data-rspec="guests">2 adults</dd></div>
+                                <div><dt>Beds</dt><dd data-rspec="beds">1 king</dd></div>
+                                <div><dt>BAR rate</dt><dd data-rspec="rate">RM 350</dd></div>
+                            </dl>
+                            <div class="bht-rprice">
+                                <div><small>All-in / night · Malaysian</small><strong data-rspec="local">RM 415.80</strong></div>
+                                <div><small>All-in / night · Foreign guest</small><strong data-rspec="foreign">RM 425.80</strong></div>
+                            </div>
+                            <p class="bht-rooms__note">Includes 10% service charge and 8% SST; Tourism Tax added for foreign guests. Sample rates.</p>
+                        </div>
+                        <div class="bht-rooms__stage">
+                            <div class="bht-rooms__canvas" data-bht-room-canvas="" aria-label="3D model of the selected room type" role="img"></div>
+                            <div class="bht-rooms__spots" aria-hidden="true">
+                                <span class="bht-spot" data-spot="0"><i></i><b>King bed</b></span>
+                                <span class="bht-spot" data-spot="1"><i></i><b>City view</b></span>
+                                <span class="bht-spot" data-spot="2"><i></i><b>Rain shower</b></span>
+                                <span class="bht-spot" data-spot="3"><i></i><b>Work desk</b></span>
+                            </div>
+                            <div class="bht-rooms__hint" aria-hidden="true"><i class="fa fa-hand-pointer-o"></i> Drag to rotate</div>
+                            <div class="bht-rooms__fallback">3D preview needs WebGL. Room details are listed alongside.</div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="malaysia-compliance" class="bht-tax" aria-labelledby="bht-tax-h">
+                    <div class="bht-wrap">
+                        <div class="bht-center">
+                            <p class="bht-eyebrow">Built for Malaysia</p>
+                            <h2 id="bht-tax-h" class="bht-h2">SST, Tourism Tax and MyInvois, handled on every folio</h2>
+                            <p class="bht-lead">Change the stay and watch the bill build itself the way the system posts it.</p>
+                        </div>
+                        <div class="bht-tax__grid">
+                            <div class="bht-calc" data-bht-calc="true">
+                                <div class="bht-calc__inputs">
+                                    <label class="bht-field">
+                                        <span class="bht-field__label">Room rate / night</span>
+                                        <span class="bht-field__control"><em>RM</em><input type="number" inputmode="decimal" min="0" max="100000" step="1" value="350" data-bht-input="rate" aria-label="Room rate per night in Ringgit"/></span>
+                                    </label>
+                                    <label class="bht-field">
+                                        <span class="bht-field__label">Nights</span>
+                                        <span class="bht-stepper">
+                                            <button type="button" data-bht-step="nights" data-delta="-1" aria-label="One night fewer">−</button>
+                                            <input type="number" inputmode="numeric" min="1" max="60" step="1" value="3" data-bht-input="nights" aria-label="Number of nights"/>
+                                            <button type="button" data-bht-step="nights" data-delta="1" aria-label="One more night">+</button>
+                                        </span>
+                                    </label>
+                                    <label class="bht-field">
+                                        <span class="bht-field__label">Rooms</span>
+                                        <span class="bht-stepper">
+                                            <button type="button" data-bht-step="rooms" data-delta="-1" aria-label="One room fewer">−</button>
+                                            <input type="number" inputmode="numeric" min="1" max="50" step="1" value="1" data-bht-input="rooms" aria-label="Number of rooms"/>
+                                            <button type="button" data-bht-step="rooms" data-delta="1" aria-label="One more room">+</button>
+                                        </span>
+                                    </label>
+                                </div>
+                                <div class="bht-segment" role="radiogroup" aria-label="Guest residency">
+                                    <label class="bht-segment__option"><input type="radio" name="bht-guest" value="local" data-bht-input="guest"/><span>Malaysian / PR</span></label>
+                                    <label class="bht-segment__option"><input type="radio" name="bht-guest" value="foreign" checked="checked" data-bht-input="guest"/><span>Foreign guest</span></label>
+                                </div>
+                                <label class="bht-toggle">
+                                    <input type="checkbox" checked="checked" data-bht-input="service"/>
+                                    <span class="bht-toggle__track" aria-hidden="true"><span class="bht-toggle__thumb"></span></span>
+                                    <span>Include 10% service charge</span>
+                                </label>
+                                <ul class="bht-tax__facts">
+                                    <li><i class="fa fa-percent" aria-hidden="true"></i><div><strong>SST on room and service charge</strong><span>Posted to its own tax account for the SST-02 return.</span></div></li>
+                                    <li><i class="fa fa-globe" aria-hidden="true"></i><div><strong>Tourism Tax by residency</strong><span>Foreign guests only, per room per night, outside the SST base.</span></div></li>
+                                    <li><i class="fa fa-qrcode" aria-hidden="true"></i><div><strong>MyInvois at settlement</strong><span>Consolidated e-invoice available for walk-in guests.</span></div></li>
+                                </ul>
+                            </div>
+
+                            <div class="bht-receipt" data-rot="4" data-ry="-10" data-rx="8">
+                                <div class="bht-receipt__paper">
+                                    <div class="bht-receipt__head">
+                                        <strong>PALM GRAND · KL</strong>
+                                        <small>Guest folio · <span data-bht-out="stay">3 nights · 1 room</span></small>
+                                    </div>
+                                    <dl class="bht-receipt__lines">
+                                        <div><dt>Room charges</dt><dd data-bht-out="room">RM 1,050.00</dd></div>
+                                        <div data-bht-row="service"><dt>Service charge 10%</dt><dd data-bht-out="service">RM 105.00</dd></div>
+                                        <div><dt>Service Tax (SST) 8%</dt><dd data-bht-out="sst">RM 92.40</dd></div>
+                                        <div data-bht-row="tourism"><dt>Tourism Tax <small data-bht-out="tourism-note">RM10 × 3 room nights</small></dt><dd data-bht-out="tourism">RM 30.00</dd></div>
+                                    </dl>
+                                    <div class="bht-receipt__total"><span>Total payable</span><strong data-bht-out="total" aria-live="polite">RM 1,277.40</strong></div>
+                                    <div class="bht-receipt__foot">
+                                        <div class="bht-receipt__qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-1 -1 23 23" focusable="false" aria-hidden="true" shape-rendering="crispEdges"><rect x="-1" y="-1" width="23" height="23" fill="#ffffff"></rect><path d="M8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM8 1h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM8 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM12 4h1v1h-1zM9 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM10 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM2 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM20 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM0 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM7 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM20 13h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM19 14h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM20 15h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM15 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM18 17h1v1h-1zM8 18h1v1h-1zM13 18h1v1h-1zM16 18h1v1h-1zM20 18h1v1h-1zM8 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM16 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1z" fill="#141E2D"></path><rect x="0" y="0" width="7" height="7" fill="#141E2D"></rect><rect x="1" y="1" width="5" height="5" fill="#ffffff"></rect><rect x="2" y="2" width="3" height="3" fill="#141E2D"></rect><rect x="14" y="0" width="7" height="7" fill="#141E2D"></rect><rect x="15" y="1" width="5" height="5" fill="#ffffff"></rect><rect x="16" y="2" width="3" height="3" fill="#141E2D"></rect><rect x="0" y="14" width="7" height="7" fill="#141E2D"></rect><rect x="1" y="15" width="5" height="5" fill="#ffffff"></rect><rect x="2" y="16" width="3" height="3" fill="#141E2D"></rect></svg></div>
+                                        <div><span class="bht-tag bht-tag--paid"><i class="fa fa-check"></i> MyInvois validated</span><small>Illustrative estimate. Rates are configurable and should follow current Royal Malaysian Customs guidance.</small></div>
+                                    </div>
+                                </div>
+                                <div class="bht-receipt__shadow" aria-hidden="true"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="screens" class="bht-screens" aria-labelledby="bht-screens-h">
+                    <div class="bht-wrap">
+                        <div class="bht-center">
+                            <p class="bht-eyebrow">Product screens</p>
+                            <h2 id="bht-screens-h" class="bht-h2">Front desk, rack, tape chart, folio and housekeeping</h2>
+                        </div>
+                        <div class="bht-cover">
+                            <div class="bht-cover__rig" data-rot="3" data-ry="0" data-rx="4">
+                                <figure class="bht-shot" data-title="Front desk dashboard" data-desc="Occupancy, arrivals, ADR and RevPAR at a glance."><svg xmlns="http://www.w3.org/2000/svg" class="bht-screen" viewBox="0 0 800 450" role="img" aria-label="Front desk dashboard preview with occupancy, arrivals, departures, average daily rate and revenue per available room, a 14-day occupancy chart and a room status donut">
+                                                    <rect width="800" height="450" fill="#ffffff"></rect>
+                                                    <text x="24" y="36" font-size="17" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Front Desk · Today</text>
+                                                    <rect x="652" y="18" width="124" height="26" rx="13" fill="#E9EEF2"></rect>
+                                                    <text x="714" y="35" text-anchor="middle" font-size="11" font-weight="600" fill="#3E5A6E" font-family="Work Sans, sans-serif">Kuala Lumpur · MYR</text>
+
+                                                    <rect x="24" y="56" width="142" height="72" rx="12" fill="#54768E"></rect>
+                                                    <text x="40" y="80" font-size="11" fill="#E9EEF2" font-family="Work Sans, sans-serif">Occupancy</text>
+                                                    <text x="40" y="112" font-size="26" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">82%</text>
+                                                    <rect x="176" y="56" width="142" height="72" rx="12" fill="#F6F3EB" stroke="#E8E4DA"></rect>
+                                                    <text x="192" y="80" font-size="11" fill="#99A8B3" font-family="Work Sans, sans-serif">Arrivals</text>
+                                                    <text x="192" y="112" font-size="26" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">24</text>
+                                                    <text x="300" y="112" text-anchor="end" font-size="11" fill="#15803d" font-family="Work Sans, sans-serif">9 in</text>
+                                                    <rect x="328" y="56" width="142" height="72" rx="12" fill="#F6F3EB" stroke="#E8E4DA"></rect>
+                                                    <text x="344" y="80" font-size="11" fill="#99A8B3" font-family="Work Sans, sans-serif">Departures</text>
+                                                    <text x="344" y="112" font-size="26" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">19</text>
+                                                    <text x="452" y="112" text-anchor="end" font-size="11" fill="#54768E" font-family="Work Sans, sans-serif">7 due</text>
+                                                    <rect x="480" y="56" width="142" height="72" rx="12" fill="#F6F3EB" stroke="#E8E4DA"></rect>
+                                                    <text x="496" y="80" font-size="11" fill="#99A8B3" font-family="Work Sans, sans-serif">ADR</text>
+                                                    <text x="496" y="112" font-size="24" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">RM 348</text>
+                                                    <rect x="632" y="56" width="144" height="72" rx="12" fill="#F6F3EB" stroke="#E8E4DA"></rect>
+                                                    <text x="648" y="80" font-size="11" fill="#99A8B3" font-family="Work Sans, sans-serif">RevPAR</text>
+                                                    <text x="648" y="112" font-size="24" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">RM 285</text>
+
+                                                    <rect x="24" y="142" width="480" height="290" rx="14" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <text x="44" y="170" font-size="13" font-weight="600" fill="#141E2D" font-family="Work Sans, sans-serif">Occupancy forecast · next 14 days</text>
+                                                    <g stroke="#EFECE4">
+                                                        <line x1="44" y1="200" x2="484" y2="200"></line>
+                                                        <line x1="44" y1="250" x2="484" y2="250"></line>
+                                                        <line x1="44" y1="300" x2="484" y2="300"></line>
+                                                        <line x1="44" y1="350" x2="484" y2="350"></line>
+                                                        <line x1="44" y1="400" x2="484" y2="400"></line>
+                                                    </g>
+                                                    <defs>
+                                                        <linearGradient id="bht-occ-fill" x1="0" y1="200" x2="0" y2="400" gradientUnits="userSpaceOnUse">
+                                                            <stop offset="0%" stop-color="#54768E" stop-opacity=".32"></stop>
+                                                            <stop offset="100%" stop-color="#54768E" stop-opacity="0"></stop>
+                                                        </linearGradient>
+                                                    </defs>
+                                                    <path d="M44 320 L77.8 304 L111.7 288 L145.5 312 L179.4 280 L213.2 256 L247.1 232 L280.9 248 L314.8 296 L348.6 304 L382.5 272 L416.3 240 L450.2 220 L484 264 L484 400 L44 400 Z" fill="url(#bht-occ-fill)"></path>
+                                                    <path class="bht-occ-line" d="M44 320 L77.8 304 L111.7 288 L145.5 312 L179.4 280 L213.2 256 L247.1 232 L280.9 248 L314.8 296 L348.6 304 L382.5 272 L416.3 240 L450.2 220 L484 264" fill="none" stroke="#54768E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></path>
+                                                    <circle cx="450.2" cy="220" r="5" fill="#ffffff" stroke="#54768E" stroke-width="3"></circle>
+                                                    <rect x="398" y="186" width="64" height="22" rx="6" fill="#141E2D"></rect>
+                                                    <text x="430" y="201" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">Sat · 95%</text>
+                                                    <text x="44" y="420" font-size="10" fill="#99A8B3" font-family="Work Sans, sans-serif">Mon</text>
+                                                    <text x="247" y="420" text-anchor="middle" font-size="10" fill="#99A8B3" font-family="Work Sans, sans-serif">Sun</text>
+                                                    <text x="484" y="420" text-anchor="end" font-size="10" fill="#99A8B3" font-family="Work Sans, sans-serif">Sun</text>
+
+                                                    <rect x="518" y="142" width="258" height="290" rx="14" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <text x="538" y="170" font-size="13" font-weight="600" fill="#141E2D" font-family="Work Sans, sans-serif">Room status · 120 rooms</text>
+                                                    <g transform="rotate(-90 647 262)" fill="none" stroke-width="22">
+                                                        <circle cx="647" cy="262" r="58" stroke="#54768E" stroke-dasharray="226 364.4"></circle>
+                                                        <circle cx="647" cy="262" r="58" stroke="#15803d" stroke-dasharray="73 364.4" stroke-dashoffset="-226"></circle>
+                                                        <circle cx="647" cy="262" r="58" stroke="#B5C3CE" stroke-dasharray="44 364.4" stroke-dashoffset="-299"></circle>
+                                                        <circle cx="647" cy="262" r="58" stroke="#cdd2d9" stroke-dasharray="21.4 364.4" stroke-dashoffset="-343"></circle>
+                                                    </g>
+                                                    <text x="647" y="260" text-anchor="middle" font-size="22" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">98</text>
+                                                    <text x="647" y="278" text-anchor="middle" font-size="10" fill="#99A8B3" font-family="Work Sans, sans-serif">in house</text>
+                                                    <rect x="540" y="354" width="10" height="10" rx="2" fill="#54768E"></rect>
+                                                    <text x="556" y="363" font-size="10.5" fill="#575757" font-family="Work Sans, sans-serif">Occupied 62%</text>
+                                                    <rect x="660" y="354" width="10" height="10" rx="2" fill="#15803d"></rect>
+                                                    <text x="676" y="363" font-size="10.5" fill="#575757" font-family="Work Sans, sans-serif">Clean 20%</text>
+                                                    <rect x="540" y="378" width="10" height="10" rx="2" fill="#B5C3CE"></rect>
+                                                    <text x="556" y="387" font-size="10.5" fill="#575757" font-family="Work Sans, sans-serif">Dirty 12%</text>
+                                                    <rect x="660" y="378" width="10" height="10" rx="2" fill="#cdd2d9"></rect>
+                                                    <text x="676" y="387" font-size="10.5" fill="#575757" font-family="Work Sans, sans-serif">Out of order 6%</text>
+                                                </svg><figcaption class="visually-hidden">Front desk dashboard</figcaption></figure>
+                                <figure class="bht-shot" data-title="Room rack" data-desc="Every room&#39;s live status, floor by floor."><svg xmlns="http://www.w3.org/2000/svg" class="bht-screen" viewBox="0 0 800 450" role="img" aria-label="Room rack preview showing rooms on floors 9 to 12, each coloured by status: occupied, vacant clean, dirty or out of order">
+                                                    <rect width="800" height="450" fill="#ffffff"></rect>
+                                                    <text x="24" y="36" font-size="17" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Room rack · Tower A</text>
+                                                    <rect x="628" y="18" width="148" height="26" rx="13" fill="#F6F3EB" stroke="#E8E4DA"></rect>
+                                                    <text x="702" y="35" text-anchor="middle" font-size="11" font-weight="600" fill="#575757" font-family="Work Sans, sans-serif">Floors 9 – 12 · 32 rooms</text>
+                                                    <text x="24" y="112" font-size="12" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Floor 12</text>
+                                                    <rect x="90" y="72" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="102" y="100" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1201</text>
+                                                    <text x="102" y="124" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="176" y="72" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="188" y="100" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1202</text>
+                                                    <text x="188" y="124" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="262" y="72" width="78" height="70" rx="10" fill="#e7f5ec" stroke="#15803d" stroke-width="1.2"></rect>
+                                                    <text x="274" y="100" font-size="15" font-weight="700" fill="#15803d" font-family="Work Sans, sans-serif">1203</text>
+                                                    <text x="274" y="124" font-size="9.5" fill="#15803d" font-family="Work Sans, sans-serif">Vacant clean</text>
+                                                    <rect x="348" y="72" width="78" height="70" rx="10" fill="#F6F3EB" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="360" y="100" font-size="15" font-weight="700" fill="#54768E" font-family="Work Sans, sans-serif">1204</text>
+                                                    <text x="360" y="124" font-size="9.5" fill="#54768E" font-family="Work Sans, sans-serif">Dirty</text>
+                                                    <rect x="434" y="72" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="446" y="100" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1205</text>
+                                                    <text x="446" y="124" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="520" y="72" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="532" y="100" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1206</text>
+                                                    <text x="532" y="124" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="606" y="72" width="78" height="70" rx="10" fill="#EFECE4" stroke="#cdd2d9" stroke-width="1.2"></rect>
+                                                    <text x="618" y="100" font-size="15" font-weight="700" fill="#99A8B3" font-family="Work Sans, sans-serif">1207</text>
+                                                    <text x="618" y="124" font-size="9.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Out of order</text>
+                                                    <rect x="692" y="72" width="78" height="70" rx="10" fill="#e7f5ec" stroke="#15803d" stroke-width="1.2"></rect>
+                                                    <text x="704" y="100" font-size="15" font-weight="700" fill="#15803d" font-family="Work Sans, sans-serif">1208</text>
+                                                    <text x="704" y="124" font-size="9.5" fill="#15803d" font-family="Work Sans, sans-serif">Vacant clean</text>
+                                                    <text x="24" y="198" font-size="12" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Floor 11</text>
+                                                    <rect x="90" y="158" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="102" y="186" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1101</text>
+                                                    <text x="102" y="210" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="176" y="158" width="78" height="70" rx="10" fill="#e7f5ec" stroke="#15803d" stroke-width="1.2"></rect>
+                                                    <text x="188" y="186" font-size="15" font-weight="700" fill="#15803d" font-family="Work Sans, sans-serif">1102</text>
+                                                    <text x="188" y="210" font-size="9.5" fill="#15803d" font-family="Work Sans, sans-serif">Vacant clean</text>
+                                                    <rect x="262" y="158" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="274" y="186" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1103</text>
+                                                    <text x="274" y="210" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="348" y="158" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="360" y="186" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1104</text>
+                                                    <text x="360" y="210" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="434" y="158" width="78" height="70" rx="10" fill="#F6F3EB" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="446" y="186" font-size="15" font-weight="700" fill="#54768E" font-family="Work Sans, sans-serif">1105</text>
+                                                    <text x="446" y="210" font-size="9.5" fill="#54768E" font-family="Work Sans, sans-serif">Dirty</text>
+                                                    <rect x="520" y="158" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="532" y="186" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1106</text>
+                                                    <text x="532" y="210" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="606" y="158" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="618" y="186" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1107</text>
+                                                    <text x="618" y="210" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="692" y="158" width="78" height="70" rx="10" fill="#e7f5ec" stroke="#15803d" stroke-width="1.2"></rect>
+                                                    <text x="704" y="186" font-size="15" font-weight="700" fill="#15803d" font-family="Work Sans, sans-serif">1108</text>
+                                                    <text x="704" y="210" font-size="9.5" fill="#15803d" font-family="Work Sans, sans-serif">Vacant clean</text>
+                                                    <text x="24" y="284" font-size="12" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Floor 10</text>
+                                                    <rect x="90" y="244" width="78" height="70" rx="10" fill="#F6F3EB" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="102" y="272" font-size="15" font-weight="700" fill="#54768E" font-family="Work Sans, sans-serif">1001</text>
+                                                    <text x="102" y="296" font-size="9.5" fill="#54768E" font-family="Work Sans, sans-serif">Dirty</text>
+                                                    <rect x="176" y="244" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="188" y="272" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1002</text>
+                                                    <text x="188" y="296" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="262" y="244" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="274" y="272" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1003</text>
+                                                    <text x="274" y="296" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="348" y="244" width="78" height="70" rx="10" fill="#e7f5ec" stroke="#15803d" stroke-width="1.2"></rect>
+                                                    <text x="360" y="272" font-size="15" font-weight="700" fill="#15803d" font-family="Work Sans, sans-serif">1004</text>
+                                                    <text x="360" y="296" font-size="9.5" fill="#15803d" font-family="Work Sans, sans-serif">Vacant clean</text>
+                                                    <rect x="434" y="244" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="446" y="272" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1005</text>
+                                                    <text x="446" y="296" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="520" y="244" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="532" y="272" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1006</text>
+                                                    <text x="532" y="296" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="606" y="244" width="78" height="70" rx="10" fill="#e7f5ec" stroke="#15803d" stroke-width="1.2"></rect>
+                                                    <text x="618" y="272" font-size="15" font-weight="700" fill="#15803d" font-family="Work Sans, sans-serif">1007</text>
+                                                    <text x="618" y="296" font-size="9.5" fill="#15803d" font-family="Work Sans, sans-serif">Vacant clean</text>
+                                                    <rect x="692" y="244" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="704" y="272" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">1008</text>
+                                                    <text x="704" y="296" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <text x="24" y="370" font-size="12" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Floor 9</text>
+                                                    <rect x="90" y="330" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="102" y="358" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">901</text>
+                                                    <text x="102" y="382" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="176" y="330" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="188" y="358" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">902</text>
+                                                    <text x="188" y="382" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="262" y="330" width="78" height="70" rx="10" fill="#F6F3EB" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="274" y="358" font-size="15" font-weight="700" fill="#54768E" font-family="Work Sans, sans-serif">903</text>
+                                                    <text x="274" y="382" font-size="9.5" fill="#54768E" font-family="Work Sans, sans-serif">Dirty</text>
+                                                    <rect x="348" y="330" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="360" y="358" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">904</text>
+                                                    <text x="360" y="382" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="434" y="330" width="78" height="70" rx="10" fill="#e7f5ec" stroke="#15803d" stroke-width="1.2"></rect>
+                                                    <text x="446" y="358" font-size="15" font-weight="700" fill="#15803d" font-family="Work Sans, sans-serif">905</text>
+                                                    <text x="446" y="382" font-size="9.5" fill="#15803d" font-family="Work Sans, sans-serif">Vacant clean</text>
+                                                    <rect x="520" y="330" width="78" height="70" rx="10" fill="#EFECE4" stroke="#cdd2d9" stroke-width="1.2"></rect>
+                                                    <text x="532" y="358" font-size="15" font-weight="700" fill="#99A8B3" font-family="Work Sans, sans-serif">906</text>
+                                                    <text x="532" y="382" font-size="9.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Out of order</text>
+                                                    <rect x="606" y="330" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="618" y="358" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">907</text>
+                                                    <text x="618" y="382" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="692" y="330" width="78" height="70" rx="10" fill="#54768E" stroke="#54768E" stroke-width="1.2"></rect>
+                                                    <text x="704" y="358" font-size="15" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">908</text>
+                                                    <text x="704" y="382" font-size="9.5" fill="#ffffff" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="90" y="424" width="12" height="12" rx="3" fill="#54768E" stroke="#54768E"></rect>
+                                                    <text x="108" y="434" font-size="11" fill="#575757" font-family="Work Sans, sans-serif">Occupied</text>
+                                                    <rect x="220" y="424" width="12" height="12" rx="3" fill="#e7f5ec" stroke="#15803d"></rect>
+                                                    <text x="238" y="434" font-size="11" fill="#575757" font-family="Work Sans, sans-serif">Vacant clean</text>
+                                                    <rect x="350" y="424" width="12" height="12" rx="3" fill="#F6F3EB" stroke="#54768E"></rect>
+                                                    <text x="368" y="434" font-size="11" fill="#575757" font-family="Work Sans, sans-serif">Dirty</text>
+                                                    <rect x="480" y="424" width="12" height="12" rx="3" fill="#EFECE4" stroke="#cdd2d9"></rect>
+                                                    <text x="498" y="434" font-size="11" fill="#575757" font-family="Work Sans, sans-serif">Out of order</text>
+                                                </svg><figcaption class="visually-hidden">Room rack</figcaption></figure>
+                                <figure class="bht-shot" data-title="Reservation tape chart" data-desc="Availability across rooms and dates, today marked."><svg xmlns="http://www.w3.org/2000/svg" class="bht-screen" viewBox="0 0 800 450" role="img" aria-label="Reservation tape chart preview: rooms as rows and ten days as columns, with booking bars coloured in house, confirmed, tentative or blocked and a line marking today">
+                                                    <rect width="800" height="450" fill="#ffffff"></rect>
+                                                    <text x="24" y="36" font-size="17" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Reservations · tape chart</text>
+                                                    <rect x="640" y="18" width="136" height="26" rx="13" fill="#54768E"></rect>
+                                                    <text x="708" y="35" text-anchor="middle" font-size="11" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">+ New booking</text>
+                                                    <text x="171.8" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Mon 5</text>
+                                                    <line x1="140.0" y1="88" x2="140.0" y2="406" stroke="#EFECE4"></line>
+                                                    <text x="235.4" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Tue 6</text>
+                                                    <line x1="203.6" y1="88" x2="203.6" y2="406" stroke="#EFECE4"></line>
+                                                    <text x="299.0" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Wed 7</text>
+                                                    <line x1="267.2" y1="88" x2="267.2" y2="406" stroke="#EFECE4"></line>
+                                                    <text x="362.6" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Thu 8</text>
+                                                    <line x1="330.8" y1="88" x2="330.8" y2="406" stroke="#EFECE4"></line>
+                                                    <text x="426.2" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Fri 9</text>
+                                                    <line x1="394.4" y1="88" x2="394.4" y2="406" stroke="#EFECE4"></line>
+                                                    <rect x="458.0" y="62" width="63.6" height="344" fill="#F6F3EB"></rect>
+                                                    <text x="489.8" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Sat 10</text>
+                                                    <line x1="458.0" y1="88" x2="458.0" y2="406" stroke="#EFECE4"></line>
+                                                    <rect x="521.6" y="62" width="63.6" height="344" fill="#F6F3EB"></rect>
+                                                    <text x="553.4" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Sun 11</text>
+                                                    <line x1="521.6" y1="88" x2="521.6" y2="406" stroke="#EFECE4"></line>
+                                                    <text x="617.0" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Mon 12</text>
+                                                    <line x1="585.2" y1="88" x2="585.2" y2="406" stroke="#EFECE4"></line>
+                                                    <text x="680.6" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Tue 13</text>
+                                                    <line x1="648.8" y1="88" x2="648.8" y2="406" stroke="#EFECE4"></line>
+                                                    <text x="744.2" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Wed 14</text>
+                                                    <line x1="712.4" y1="88" x2="712.4" y2="406" stroke="#EFECE4"></line>
+                                                    <text x="24" y="113" font-size="11" fill="#575757" font-family="Work Sans, sans-serif">1201 Deluxe K</text>
+                                                    <line x1="24" y1="128" x2="776" y2="128" stroke="#EFECE4"></line>
+                                                    <text x="24" y="153" font-size="11" fill="#575757" font-family="Work Sans, sans-serif">1202 Deluxe K</text>
+                                                    <line x1="24" y1="168" x2="776" y2="168" stroke="#EFECE4"></line>
+                                                    <text x="24" y="193" font-size="11" fill="#575757" font-family="Work Sans, sans-serif">1203 Twin</text>
+                                                    <line x1="24" y1="208" x2="776" y2="208" stroke="#EFECE4"></line>
+                                                    <text x="24" y="233" font-size="11" fill="#575757" font-family="Work Sans, sans-serif">1204 Twin</text>
+                                                    <line x1="24" y1="248" x2="776" y2="248" stroke="#EFECE4"></line>
+                                                    <text x="24" y="273" font-size="11" fill="#575757" font-family="Work Sans, sans-serif">1205 Family</text>
+                                                    <line x1="24" y1="288" x2="776" y2="288" stroke="#EFECE4"></line>
+                                                    <text x="24" y="313" font-size="11" fill="#575757" font-family="Work Sans, sans-serif">1206 Suite</text>
+                                                    <line x1="24" y1="328" x2="776" y2="328" stroke="#EFECE4"></line>
+                                                    <text x="24" y="353" font-size="11" fill="#575757" font-family="Work Sans, sans-serif">1207 Deluxe K</text>
+                                                    <line x1="24" y1="368" x2="776" y2="368" stroke="#EFECE4"></line>
+                                                    <text x="24" y="393" font-size="11" fill="#575757" font-family="Work Sans, sans-serif">1208 Twin</text>
+                                                    <line x1="24" y1="408" x2="776" y2="408" stroke="#EFECE4"></line>
+                                                    <rect class="bht-tape-bar" x="173.8" y="96" width="186.8" height="26" rx="7" fill="#54768E"></rect>
+                                                    <text x="182.8" y="113" font-size="10" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">BK-2041 · 3N</text>
+                                                    <rect class="bht-tape-bar" x="428.2" y="96" width="250.4" height="26" rx="7" fill="#7F9AAE"></rect>
+                                                    <text x="437.2" y="113" font-size="10" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">BK-2066 · 4N</text>
+                                                    <rect class="bht-tape-bar" x="237.4" y="136" width="123.2" height="26" rx="7" fill="#54768E"></rect>
+                                                    <text x="246.4" y="153" font-size="10" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">BK-2044 · 2N</text>
+                                                    <rect class="bht-tape-bar" x="491.8" y="136" width="186.8" height="26" rx="7" fill="#E9EEF2"></rect>
+                                                    <text x="500.8" y="153" font-size="10" font-weight="600" fill="#3E5A6E" font-family="Work Sans, sans-serif">BK-2071 · 3N</text>
+                                                    <rect class="bht-tape-bar" x="173.8" y="176" width="314.0" height="26" rx="7" fill="#54768E"></rect>
+                                                    <text x="182.8" y="193" font-size="10" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">BK-2032 · 5N</text>
+                                                    <rect class="bht-tape-bar" x="555.4" y="176" width="123.2" height="26" rx="7" fill="#7F9AAE"></rect>
+                                                    <text x="564.4" y="193" font-size="10" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">BK-2078 · 2N</text>
+                                                    <rect class="bht-tape-bar" x="301.0" y="216" width="186.8" height="26" rx="7" fill="#7F9AAE"></rect>
+                                                    <text x="310.0" y="233" font-size="10" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">BK-2052 · 3N</text>
+                                                    <rect class="bht-tape-bar" x="619.0" y="216" width="186.8" height="26" rx="7" fill="#7F9AAE"></rect>
+                                                    <text x="628.0" y="233" font-size="10" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">BK-2083 · 3N</text>
+                                                    <rect class="bht-tape-bar" x="173.8" y="256" width="123.2" height="26" rx="7" fill="#54768E"></rect>
+                                                    <text x="182.8" y="273" font-size="10" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">BK-2039 · 2N</text>
+                                                    <rect class="bht-tape-bar" x="364.6" y="256" width="250.4" height="26" rx="7" fill="#7F9AAE"></rect>
+                                                    <text x="373.6" y="273" font-size="10" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">Group · 4N</text>
+                                                    <rect class="bht-tape-bar" x="364.6" y="296" width="123.2" height="26" rx="7" fill="#E8E4DA"></rect>
+                                                    <text x="373.6" y="313" font-size="10" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">Maintenance</text>
+                                                    <rect class="bht-tape-bar" x="555.4" y="296" width="186.8" height="26" rx="7" fill="#E9EEF2"></rect>
+                                                    <text x="564.4" y="313" font-size="10" font-weight="600" fill="#3E5A6E" font-family="Work Sans, sans-serif">BK-2080 · 3N</text>
+                                                    <rect class="bht-tape-bar" x="237.4" y="336" width="250.4" height="26" rx="7" fill="#54768E"></rect>
+                                                    <text x="246.4" y="353" font-size="10" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">BK-2048 · 4N</text>
+                                                    <rect class="bht-tape-bar" x="555.4" y="336" width="250.4" height="26" rx="7" fill="#7F9AAE"></rect>
+                                                    <text x="564.4" y="353" font-size="10" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">BK-2082 · 4N</text>
+                                                    <rect class="bht-tape-bar" x="173.8" y="376" width="59.6" height="26" rx="7" fill="#54768E"></rect>
+                                                    <text x="182.8" y="393" font-size="10" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">BK-2030</text>
+                                                    <rect class="bht-tape-bar" x="301.0" y="376" width="314.0" height="26" rx="7" fill="#7F9AAE"></rect>
+                                                    <text x="310.0" y="393" font-size="10" font-weight="600" fill="#ffffff" font-family="Work Sans, sans-serif">BK-2055 · 5N</text>
+                                                    <line x1="299.0" y1="86" x2="299.0" y2="408" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"></line>
+                                                    <rect x="277.0" y="408" width="44" height="18" rx="9" fill="#dc2626"></rect>
+                                                    <text x="299.0" y="421" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">Today</text>
+                                                    <rect x="400" y="426" width="12" height="12" rx="3" fill="#54768E"></rect>
+                                                    <text x="417" y="436" font-size="10.5" fill="#575757" font-family="Work Sans, sans-serif">In house</text>
+                                                    <rect x="494" y="426" width="12" height="12" rx="3" fill="#7F9AAE"></rect>
+                                                    <text x="511" y="436" font-size="10.5" fill="#575757" font-family="Work Sans, sans-serif">Confirmed</text>
+                                                    <rect x="588" y="426" width="12" height="12" rx="3" fill="#E9EEF2"></rect>
+                                                    <text x="605" y="436" font-size="10.5" fill="#575757" font-family="Work Sans, sans-serif">Tentative</text>
+                                                    <rect x="682" y="426" width="12" height="12" rx="3" fill="#E8E4DA"></rect>
+                                                    <text x="699" y="436" font-size="10.5" fill="#575757" font-family="Work Sans, sans-serif">Blocked</text>
+                                                </svg><figcaption class="visually-hidden">Reservation tape chart</figcaption></figure>
+                                <figure class="bht-shot" data-title="Guest folio" data-desc="Service charge, SST and Tourism Tax, then MyInvois."><svg xmlns="http://www.w3.org/2000/svg" class="bht-screen" viewBox="0 0 800 450" role="img" aria-label="Guest folio preview for a three-night foreign guest stay: room charges RM 1,050.00, 10% service charge RM 105.00, SST 8% RM 92.40, Tourism Tax RM 30.00, total RM 1,277.40, with a MyInvois validated badge and QR code">
+                                                    <rect width="800" height="450" fill="#ffffff"></rect>
+                                                    <text x="24" y="36" font-size="17" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Folio F-10482 · Room 1207</text>
+                                                    <rect x="600" y="18" width="176" height="26" rx="13" fill="#e7f5ec"></rect>
+                                                    <circle cx="618" cy="31" r="5" fill="#15803d"></circle>
+                                                    <text x="700" y="35" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d" font-family="Work Sans, sans-serif">MyInvois · Validated</text>
+
+                                                    <rect x="24" y="56" width="610" height="54" rx="12" fill="#F6F3EB"></rect>
+                                                    <text x="42" y="78" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Guest type</text>
+                                                    <text x="42" y="97" font-size="13" font-weight="600" fill="#141E2D" font-family="Work Sans, sans-serif">Foreign guest</text>
+                                                    <text x="190" y="78" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Room type</text>
+                                                    <text x="190" y="97" font-size="13" font-weight="600" fill="#141E2D" font-family="Work Sans, sans-serif">Deluxe King</text>
+                                                    <text x="330" y="78" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Stay</text>
+                                                    <text x="330" y="97" font-size="13" font-weight="600" fill="#141E2D" font-family="Work Sans, sans-serif">3 nights</text>
+                                                    <text x="450" y="78" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Rate plan</text>
+                                                    <text x="450" y="97" font-size="13" font-weight="600" fill="#141E2D" font-family="Work Sans, sans-serif">BAR · RM 350</text>
+
+                                                    <text x="42" y="140" font-size="10.5" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">DESCRIPTION</text>
+                                                    <text x="614" y="140" text-anchor="end" font-size="10.5" font-weight="600" fill="#99A8B3" font-family="Work Sans, sans-serif">AMOUNT (RM)</text>
+                                                    <line x1="24" y1="150" x2="634" y2="150" stroke="#E8E4DA"></line>
+                                                    <g class="bht-folio-lines" font-family="Work Sans, sans-serif" font-size="13">
+                                                        <text class="bht-folio-line bht-folio-line--1" x="42" y="182" fill="#575757">Room charge · Deluxe King × 3 nights</text>
+                                                        <text class="bht-folio-line bht-folio-line--1" x="614" y="182" text-anchor="end" fill="#141E2D">1,050.00</text>
+                                                        <text class="bht-folio-line bht-folio-line--2" x="42" y="216" fill="#575757">Service charge 10%</text>
+                                                        <text class="bht-folio-line bht-folio-line--2" x="614" y="216" text-anchor="end" fill="#141E2D">105.00</text>
+                                                        <text class="bht-folio-line bht-folio-line--3" x="42" y="250" fill="#575757">Service Tax (SST) 8%</text>
+                                                        <text class="bht-folio-line bht-folio-line--3" x="614" y="250" text-anchor="end" fill="#141E2D">92.40</text>
+                                                        <text class="bht-folio-line bht-folio-line--4" x="42" y="284" fill="#575757">Tourism Tax · RM10 × 3 room nights</text>
+                                                        <text class="bht-folio-line bht-folio-line--4" x="614" y="284" text-anchor="end" fill="#141E2D">30.00</text>
+                                                    </g>
+                                                    <line x1="24" y1="304" x2="634" y2="304" stroke="#E8E4DA"></line>
+                                                    <rect x="24" y="318" width="610" height="60" rx="12" fill="#141E2D"></rect>
+                                                    <text x="44" y="354" font-size="13" fill="#cdd2d9" font-family="Work Sans, sans-serif">Total payable</text>
+                                                    <text x="614" y="357" text-anchor="end" font-size="22" font-weight="700" fill="#ffffff" font-family="Work Sans, sans-serif">RM 1,277.40</text>
+                                                    <text x="24" y="410" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">SST is charged on room and service charge; Tourism Tax applies to foreign guests only.</text>
+
+                                                    <rect x="650" y="56" width="126" height="376" rx="14" fill="#F6F3EB"></rect>
+                                                    <text x="713" y="84" text-anchor="middle" font-size="11" font-weight="600" fill="#141E2D" font-family="Work Sans, sans-serif">e-Invoice</text>
+                                                    <text x="713" y="104" text-anchor="middle" font-size="10" fill="#99A8B3" font-family="Work Sans, sans-serif">INV/2026/01482</text>
+                                                    <rect x="668" y="120" width="90" height="22" rx="11" fill="#e7f5ec"></rect>
+                                                    <text x="713" y="135" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d" font-family="Work Sans, sans-serif">Validated</text>
+                                                    <text x="713" y="172" text-anchor="middle" font-size="10" fill="#99A8B3" font-family="Work Sans, sans-serif">Submitted to</text>
+                                                    <text x="713" y="188" text-anchor="middle" font-size="11" font-weight="600" fill="#575757" font-family="Work Sans, sans-serif">LHDN MyInvois</text>
+                                                    <text x="713" y="296" text-anchor="middle" font-size="10" fill="#99A8B3" font-family="Work Sans, sans-serif">Scan to verify</text>
+                                                    <rect x="662" y="312" width="83.4" height="83.4" rx="6" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <path d="M695.2 318.0h3.4v3.4h-3.4zM698.6 318.0h3.4v3.4h-3.4zM702.0 318.0h3.4v3.4h-3.4zM705.4 318.0h3.4v3.4h-3.4zM708.8 318.0h3.4v3.4h-3.4zM695.2 321.4h3.4v3.4h-3.4zM705.4 324.8h3.4v3.4h-3.4zM708.8 324.8h3.4v3.4h-3.4zM695.2 328.2h3.4v3.4h-3.4zM705.4 328.2h3.4v3.4h-3.4zM708.8 328.2h3.4v3.4h-3.4zM708.8 331.6h3.4v3.4h-3.4zM698.6 335.0h3.4v3.4h-3.4zM705.4 335.0h3.4v3.4h-3.4zM708.8 335.0h3.4v3.4h-3.4zM702.0 338.4h3.4v3.4h-3.4zM705.4 338.4h3.4v3.4h-3.4zM708.8 338.4h3.4v3.4h-3.4zM695.2 341.8h3.4v3.4h-3.4zM705.4 341.8h3.4v3.4h-3.4zM674.8 345.2h3.4v3.4h-3.4zM685.0 345.2h3.4v3.4h-3.4zM688.4 345.2h3.4v3.4h-3.4zM695.2 345.2h3.4v3.4h-3.4zM698.6 345.2h3.4v3.4h-3.4zM702.0 345.2h3.4v3.4h-3.4zM712.2 345.2h3.4v3.4h-3.4zM715.6 345.2h3.4v3.4h-3.4zM719.0 345.2h3.4v3.4h-3.4zM722.4 345.2h3.4v3.4h-3.4zM736.0 345.2h3.4v3.4h-3.4zM671.4 348.6h3.4v3.4h-3.4zM674.8 348.6h3.4v3.4h-3.4zM678.2 348.6h3.4v3.4h-3.4zM681.6 348.6h3.4v3.4h-3.4zM688.4 348.6h3.4v3.4h-3.4zM691.8 348.6h3.4v3.4h-3.4zM698.6 348.6h3.4v3.4h-3.4zM702.0 348.6h3.4v3.4h-3.4zM708.8 348.6h3.4v3.4h-3.4zM715.6 348.6h3.4v3.4h-3.4zM719.0 348.6h3.4v3.4h-3.4zM668.0 352.0h3.4v3.4h-3.4zM678.2 352.0h3.4v3.4h-3.4zM685.0 352.0h3.4v3.4h-3.4zM688.4 352.0h3.4v3.4h-3.4zM691.8 352.0h3.4v3.4h-3.4zM695.2 352.0h3.4v3.4h-3.4zM698.6 352.0h3.4v3.4h-3.4zM715.6 352.0h3.4v3.4h-3.4zM719.0 352.0h3.4v3.4h-3.4zM722.4 352.0h3.4v3.4h-3.4zM729.2 352.0h3.4v3.4h-3.4zM732.6 352.0h3.4v3.4h-3.4zM674.8 355.4h3.4v3.4h-3.4zM678.2 355.4h3.4v3.4h-3.4zM688.4 355.4h3.4v3.4h-3.4zM695.2 355.4h3.4v3.4h-3.4zM698.6 355.4h3.4v3.4h-3.4zM705.4 355.4h3.4v3.4h-3.4zM708.8 355.4h3.4v3.4h-3.4zM712.2 355.4h3.4v3.4h-3.4zM722.4 355.4h3.4v3.4h-3.4zM729.2 355.4h3.4v3.4h-3.4zM668.0 358.8h3.4v3.4h-3.4zM674.8 358.8h3.4v3.4h-3.4zM681.6 358.8h3.4v3.4h-3.4zM685.0 358.8h3.4v3.4h-3.4zM691.8 358.8h3.4v3.4h-3.4zM702.0 358.8h3.4v3.4h-3.4zM708.8 358.8h3.4v3.4h-3.4zM712.2 358.8h3.4v3.4h-3.4zM715.6 358.8h3.4v3.4h-3.4zM722.4 358.8h3.4v3.4h-3.4zM729.2 358.8h3.4v3.4h-3.4zM732.6 358.8h3.4v3.4h-3.4zM702.0 362.2h3.4v3.4h-3.4zM705.4 362.2h3.4v3.4h-3.4zM722.4 362.2h3.4v3.4h-3.4zM725.8 362.2h3.4v3.4h-3.4zM736.0 362.2h3.4v3.4h-3.4zM698.6 365.6h3.4v3.4h-3.4zM708.8 365.6h3.4v3.4h-3.4zM715.6 365.6h3.4v3.4h-3.4zM719.0 365.6h3.4v3.4h-3.4zM732.6 365.6h3.4v3.4h-3.4zM708.8 369.0h3.4v3.4h-3.4zM715.6 369.0h3.4v3.4h-3.4zM722.4 369.0h3.4v3.4h-3.4zM729.2 369.0h3.4v3.4h-3.4zM736.0 369.0h3.4v3.4h-3.4zM702.0 372.4h3.4v3.4h-3.4zM705.4 372.4h3.4v3.4h-3.4zM708.8 372.4h3.4v3.4h-3.4zM719.0 372.4h3.4v3.4h-3.4zM722.4 372.4h3.4v3.4h-3.4zM725.8 372.4h3.4v3.4h-3.4zM732.6 372.4h3.4v3.4h-3.4zM695.2 375.8h3.4v3.4h-3.4zM698.6 375.8h3.4v3.4h-3.4zM708.8 375.8h3.4v3.4h-3.4zM712.2 375.8h3.4v3.4h-3.4zM715.6 375.8h3.4v3.4h-3.4zM719.0 375.8h3.4v3.4h-3.4zM729.2 375.8h3.4v3.4h-3.4zM695.2 379.2h3.4v3.4h-3.4zM712.2 379.2h3.4v3.4h-3.4zM722.4 379.2h3.4v3.4h-3.4zM736.0 379.2h3.4v3.4h-3.4zM695.2 382.6h3.4v3.4h-3.4zM705.4 382.6h3.4v3.4h-3.4zM708.8 382.6h3.4v3.4h-3.4zM712.2 382.6h3.4v3.4h-3.4zM722.4 382.6h3.4v3.4h-3.4zM732.6 382.6h3.4v3.4h-3.4zM736.0 382.6h3.4v3.4h-3.4zM705.4 386.0h3.4v3.4h-3.4zM712.2 386.0h3.4v3.4h-3.4zM715.6 386.0h3.4v3.4h-3.4zM719.0 386.0h3.4v3.4h-3.4zM725.8 386.0h3.4v3.4h-3.4zM732.6 386.0h3.4v3.4h-3.4zM736.0 386.0h3.4v3.4h-3.4z" fill="#141E2D"></path>
+                                                    <rect x="668.0" y="318.0" width="23.8" height="23.8" fill="#141E2D"></rect>
+                                                    <rect x="671.4" y="321.4" width="17.0" height="17.0" fill="#ffffff"></rect>
+                                                    <rect x="674.8" y="324.8" width="10.2" height="10.2" fill="#141E2D"></rect>
+                                                    <rect x="715.6" y="318.0" width="23.8" height="23.8" fill="#141E2D"></rect>
+                                                    <rect x="719.0" y="321.4" width="17.0" height="17.0" fill="#ffffff"></rect>
+                                                    <rect x="722.4" y="324.8" width="10.2" height="10.2" fill="#141E2D"></rect>
+                                                    <rect x="668.0" y="365.6" width="23.8" height="23.8" fill="#141E2D"></rect>
+                                                    <rect x="671.4" y="369.0" width="17.0" height="17.0" fill="#ffffff"></rect>
+                                                    <rect x="674.8" y="372.4" width="10.2" height="10.2" fill="#141E2D"></rect>
+                                                </svg><figcaption class="visually-hidden">Guest folio</figcaption></figure>
+                                <figure class="bht-shot" data-title="Housekeeping board" data-desc="Dirty to ready, with the front desk kept in sync."><svg xmlns="http://www.w3.org/2000/svg" class="bht-screen" viewBox="0 0 800 450" role="img" aria-label="Housekeeping board preview with four columns of room cards: dirty, in progress, inspection and ready">
+                                                    <rect width="800" height="450" fill="#ffffff"></rect>
+                                                    <text x="24" y="36" font-size="17" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Housekeeping · Today</text>
+                                                    <rect x="644" y="18" width="132" height="26" rx="13" fill="#E9EEF2"></rect>
+                                                    <text x="710" y="35" text-anchor="middle" font-size="11" font-weight="600" fill="#3E5A6E" font-family="Work Sans, sans-serif">13 rooms to turn</text>
+                                                    <rect x="24" y="62" width="179" height="370" rx="12" fill="#F6F3EB"></rect>
+                                                    <circle cx="42" cy="84" r="5" fill="#54768E"></circle>
+                                                    <text x="54" y="88" font-size="12" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Dirty</text>
+                                                    <rect x="165" y="74" width="26" height="18" rx="9" fill="#F6F3EB"></rect>
+                                                    <text x="178" y="87" text-anchor="middle" font-size="10" font-weight="700" fill="#54768E" font-family="Work Sans, sans-serif">4</text>
+                                                    <rect x="34" y="104" width="159" height="68" rx="10" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <rect x="34" y="104" width="5" height="68" rx="2.5" fill="#54768E"></rect>
+                                                    <text x="50" y="131" font-size="14" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Room 1204</text>
+                                                    <text x="50" y="153" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Checkout</text>
+                                                    <rect x="143" y="144" width="38" height="14" rx="7" fill="#F6F3EB"></rect>
+                                                    <rect x="34" y="184" width="159" height="68" rx="10" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <rect x="34" y="184" width="5" height="68" rx="2.5" fill="#54768E"></rect>
+                                                    <text x="50" y="211" font-size="14" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Room 1107</text>
+                                                    <text x="50" y="233" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Checkout</text>
+                                                    <rect x="143" y="224" width="38" height="14" rx="7" fill="#F6F3EB"></rect>
+                                                    <rect x="34" y="264" width="159" height="68" rx="10" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <rect x="34" y="264" width="5" height="68" rx="2.5" fill="#54768E"></rect>
+                                                    <text x="50" y="291" font-size="14" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Room 1011</text>
+                                                    <text x="50" y="313" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Stayover</text>
+                                                    <rect x="143" y="304" width="38" height="14" rx="7" fill="#F6F3EB"></rect>
+                                                    <rect x="34" y="344" width="159" height="68" rx="10" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <rect x="34" y="344" width="5" height="68" rx="2.5" fill="#54768E"></rect>
+                                                    <text x="50" y="371" font-size="14" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Room 0903</text>
+                                                    <text x="50" y="393" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Checkout</text>
+                                                    <rect x="143" y="384" width="38" height="14" rx="7" fill="#F6F3EB"></rect>
+                                                    <rect x="215" y="62" width="179" height="370" rx="12" fill="#F6F3EB"></rect>
+                                                    <circle cx="233" cy="84" r="5" fill="#54768E"></circle>
+                                                    <text x="245" y="88" font-size="12" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">In progress</text>
+                                                    <rect x="356" y="74" width="26" height="18" rx="9" fill="#E9EEF2"></rect>
+                                                    <text x="369" y="87" text-anchor="middle" font-size="10" font-weight="700" fill="#54768E" font-family="Work Sans, sans-serif">3</text>
+                                                    <rect x="225" y="104" width="159" height="68" rx="10" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <rect x="225" y="104" width="5" height="68" rx="2.5" fill="#54768E"></rect>
+                                                    <text x="241" y="131" font-size="14" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Room 1208</text>
+                                                    <text x="241" y="153" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Attendant 2</text>
+                                                    <rect x="334" y="144" width="38" height="14" rx="7" fill="#E9EEF2"></rect>
+                                                    <rect x="225" y="184" width="159" height="68" rx="10" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <rect x="225" y="184" width="5" height="68" rx="2.5" fill="#54768E"></rect>
+                                                    <text x="241" y="211" font-size="14" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Room 1102</text>
+                                                    <text x="241" y="233" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Attendant 1</text>
+                                                    <rect x="334" y="224" width="38" height="14" rx="7" fill="#E9EEF2"></rect>
+                                                    <rect x="225" y="264" width="159" height="68" rx="10" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <rect x="225" y="264" width="5" height="68" rx="2.5" fill="#54768E"></rect>
+                                                    <text x="241" y="291" font-size="14" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Room 1005</text>
+                                                    <text x="241" y="313" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Attendant 3</text>
+                                                    <rect x="334" y="304" width="38" height="14" rx="7" fill="#E9EEF2"></rect>
+                                                    <rect x="406" y="62" width="179" height="370" rx="12" fill="#F6F3EB"></rect>
+                                                    <circle cx="424" cy="84" r="5" fill="#22303F"></circle>
+                                                    <text x="436" y="88" font-size="12" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Inspection</text>
+                                                    <rect x="547" y="74" width="26" height="18" rx="9" fill="#EFECE4"></rect>
+                                                    <text x="560" y="87" text-anchor="middle" font-size="10" font-weight="700" fill="#22303F" font-family="Work Sans, sans-serif">2</text>
+                                                    <rect x="416" y="104" width="159" height="68" rx="10" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <rect x="416" y="104" width="5" height="68" rx="2.5" fill="#22303F"></rect>
+                                                    <text x="432" y="131" font-size="14" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Room 1203</text>
+                                                    <text x="432" y="153" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Supervisor</text>
+                                                    <rect x="525" y="144" width="38" height="14" rx="7" fill="#EFECE4"></rect>
+                                                    <rect x="416" y="184" width="159" height="68" rx="10" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <rect x="416" y="184" width="5" height="68" rx="2.5" fill="#22303F"></rect>
+                                                    <text x="432" y="211" font-size="14" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Room 1110</text>
+                                                    <text x="432" y="233" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Supervisor</text>
+                                                    <rect x="525" y="224" width="38" height="14" rx="7" fill="#EFECE4"></rect>
+                                                    <rect x="597" y="62" width="179" height="370" rx="12" fill="#F6F3EB"></rect>
+                                                    <circle cx="615" cy="84" r="5" fill="#15803d"></circle>
+                                                    <text x="627" y="88" font-size="12" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Ready</text>
+                                                    <rect x="738" y="74" width="26" height="18" rx="9" fill="#e7f5ec"></rect>
+                                                    <text x="751" y="87" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d" font-family="Work Sans, sans-serif">4</text>
+                                                    <rect x="607" y="104" width="159" height="68" rx="10" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <rect x="607" y="104" width="5" height="68" rx="2.5" fill="#15803d"></rect>
+                                                    <text x="623" y="131" font-size="14" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Room 1201</text>
+                                                    <text x="623" y="153" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Vacant clean</text>
+                                                    <rect x="716" y="144" width="38" height="14" rx="7" fill="#e7f5ec"></rect>
+                                                    <rect x="607" y="184" width="159" height="68" rx="10" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <rect x="607" y="184" width="5" height="68" rx="2.5" fill="#15803d"></rect>
+                                                    <text x="623" y="211" font-size="14" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Room 1206</text>
+                                                    <text x="623" y="233" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Vacant clean</text>
+                                                    <rect x="716" y="224" width="38" height="14" rx="7" fill="#e7f5ec"></rect>
+                                                    <rect x="607" y="264" width="159" height="68" rx="10" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <rect x="607" y="264" width="5" height="68" rx="2.5" fill="#15803d"></rect>
+                                                    <text x="623" y="291" font-size="14" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Room 1008</text>
+                                                    <text x="623" y="313" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Vacant clean</text>
+                                                    <rect x="716" y="304" width="38" height="14" rx="7" fill="#e7f5ec"></rect>
+                                                    <rect x="607" y="344" width="159" height="68" rx="10" fill="#ffffff" stroke="#E8E4DA"></rect>
+                                                    <rect x="607" y="344" width="5" height="68" rx="2.5" fill="#15803d"></rect>
+                                                    <text x="623" y="371" font-size="14" font-weight="700" fill="#141E2D" font-family="Work Sans, sans-serif">Room 0907</text>
+                                                    <text x="623" y="393" font-size="10.5" fill="#99A8B3" font-family="Work Sans, sans-serif">Vacant clean</text>
+                                                    <rect x="716" y="384" width="38" height="14" rx="7" fill="#e7f5ec"></rect>
+                                                </svg><figcaption class="visually-hidden">Housekeeping board</figcaption></figure>
+                            </div>
+                        </div>
+                        <p class="bht-cover__cap" aria-live="polite"><strong data-shot-title="">Front desk dashboard</strong><span data-shot-desc="">Occupancy, arrivals, ADR and RevPAR at a glance.</span></p>
+                        <div class="bht-tabs" role="tablist" aria-label="Choose product screen">
+                            <button type="button" class="bht-tab is-active" role="tab" aria-selected="true">Front desk</button>
+                            <button type="button" class="bht-tab" role="tab" aria-selected="false">Room rack</button>
+                            <button type="button" class="bht-tab" role="tab" aria-selected="false">Tape chart</button>
+                            <button type="button" class="bht-tab" role="tab" aria-selected="false">Folio</button>
+                            <button type="button" class="bht-tab" role="tab" aria-selected="false">Housekeeping</button>
+                        </div>
+                        <p class="bht-cover__note">Illustrative previews with sample data.</p>
+                    </div>
+                </section>
+
+                
+                <section id="modules" class="bht-mods" data-bht-modules="" aria-labelledby="bht-mods-h">
+                    <div class="bht-mods__sticky">
+                        <div class="bht-wrap bht-mods__head">
+                            <div>
+                                <p class="bht-eyebrow">Hotel modules</p>
+                                <h2 id="bht-mods-h" class="bht-h2">Every department, in the same system</h2>
+                                <p class="bht-lead">From the reservations desk to night audit, each team works on the same guest and the same folio.</p>
+                            </div>
+                            <div class="bht-mods__meter" aria-hidden="true"><span data-mod-idx="">01</span><em>/ 08</em><i><b data-mod-bar=""></b></i></div>
+                        </div>
+                        <div class="bht-mods__viewport">
+                            <ol class="bht-mods__track">
+                                <li class="bht-mcard"><div><span class="bht-mcard__no">01</span><span class="bht-mcard__ic"><i class="fa fa-calendar"></i></span><h3>Reservations & tape chart</h3><p>Bookings by room type and date on a live tape chart, with tentative, confirmed and guaranteed holds and overbooking warnings.</p></div></li>
+                                <li class="bht-mcard"><div><span class="bht-mcard__no">02</span><span class="bht-mcard__ic"><i class="fa fa-tags"></i></span><h3>Rates, seasons & packages</h3><p>Best-available, weekend and festive rates for Hari Raya, Chinese New Year, Deepavali and school holidays, plus breakfast and corporate packages.</p></div></li>
+                                <li class="bht-mcard"><div><span class="bht-mcard__no">03</span><span class="bht-mcard__ic"><i class="fa fa-id-card-o"></i></span><h3>Front desk & registration</h3><p>Arrivals and departures, MyKad or passport registration, room assignment, room moves and one-click check-out.</p></div></li>
+                                <li class="bht-mcard"><div><span class="bht-mcard__no">04</span><span class="bht-mcard__ic"><i class="fa fa-magic"></i></span><h3>Housekeeping & maintenance</h3><p>A daily board from departures and stayovers, inspection by supervisors, and out-of-order blocks for maintenance.</p></div></li>
+                                <li class="bht-mcard"><div><span class="bht-mcard__no">05</span><span class="bht-mcard__ic"><i class="fa fa-cutlery"></i></span><h3>Restaurant, spa & outlets</h3><p>Outlets run on Odoo Point of Sale, and any bill can be charged to an in-house guest's room folio.</p></div></li>
+                                <li class="bht-mcard"><div><span class="bht-mcard__no">06</span><span class="bht-mcard__ic"><i class="fa fa-line-chart"></i></span><h3>Night audit & reports</h3><p>Nightly room posting, plus occupancy, ADR, RevPAR, SST and Tourism Tax reports straight from the ledger.</p></div></li>
+                                <li class="bht-mcard"><div><span class="bht-mcard__no">07</span><span class="bht-mcard__ic"><i class="fa fa-sitemap"></i></span><h3>Multi-property groups</h3><p>Each hotel runs as its own company with its own SST registration, and group reports are consolidated.</p></div></li>
+                                <li class="bht-mcard"><div><span class="bht-mcard__no">08</span><span class="bht-mcard__ic"><i class="fa fa-envelope-o"></i></span><h3>Guest communication</h3><p>Confirmation, pre-arrival and thank-you emails in English, Bahasa Malaysia or Chinese, matched to the guest.</p></div></li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="faq" class="bht-faqx" data-bht-faq="" aria-labelledby="bht-faq-h">
+                    <div class="bht-wrap">
+                        <div class="bht-faqx__head">
+                            <p class="bht-eyebrow">What hotel owners and GMs ask first</p>
+                            <h2 id="bht-faq-h" class="bht-h2">Frequently asked <em>questions</em></h2>
+                            <p class="bht-faqx__lead">Take a key from the front desk. The door opens on the answer.</p>
+                        </div>
+                        <div class="bht-faqx__grid">
+                            <div class="bht-cabinet">
+                                <p class="bht-cabinet__title" aria-hidden="true"><span>Front desk</span><span>Keys</span></p>
+                                <div class="bht-cabinet__grid" role="tablist" aria-orientation="vertical" aria-label="Questions">
+                                <button type="button" class="bht-key is-active" role="tab" id="bht-faq-q1" aria-controls="bht-faq-a1" aria-selected="true" tabindex="0" data-room="101">
+                                    <span class="bht-key__no" aria-hidden="true">101</span>
+                                    <span class="bht-key__hook" aria-hidden="true"></span>
+                                    <span class="bht-key__hang">
+                                        <span class="bht-key__ring" aria-hidden="true"></span>
+                                        <span class="bht-key__fob"><b aria-hidden="true">101</b><span class="bht-key__q">What is Hotel Management?</span></span>
+                                    </span>
+                                </button>
+                                <button type="button" class="bht-key" role="tab" id="bht-faq-q2" aria-controls="bht-faq-a2" aria-selected="false" tabindex="-1" data-room="102">
+                                    <span class="bht-key__no" aria-hidden="true">102</span>
+                                    <span class="bht-key__hook" aria-hidden="true"></span>
+                                    <span class="bht-key__hang">
+                                        <span class="bht-key__ring" aria-hidden="true"></span>
+                                        <span class="bht-key__fob"><b aria-hidden="true">102</b><span class="bht-key__q">SST and Tourism Tax</span></span>
+                                    </span>
+                                </button>
+                                <button type="button" class="bht-key" role="tab" id="bht-faq-q3" aria-controls="bht-faq-a3" aria-selected="false" tabindex="-1" data-room="103">
+                                    <span class="bht-key__no" aria-hidden="true">103</span>
+                                    <span class="bht-key__hook" aria-hidden="true"></span>
+                                    <span class="bht-key__hang">
+                                        <span class="bht-key__ring" aria-hidden="true"></span>
+                                        <span class="bht-key__fob"><b aria-hidden="true">103</b><span class="bht-key__q">MyInvois e-invoices</span></span>
+                                    </span>
+                                </button>
+                                <button type="button" class="bht-key" role="tab" id="bht-faq-q4" aria-controls="bht-faq-a4" aria-selected="false" tabindex="-1" data-room="104">
+                                    <span class="bht-key__no" aria-hidden="true">104</span>
+                                    <span class="bht-key__hook" aria-hidden="true"></span>
+                                    <span class="bht-key__hang">
+                                        <span class="bht-key__ring" aria-hidden="true"></span>
+                                        <span class="bht-key__fob"><b aria-hidden="true">104</b><span class="bht-key__q">Live room status</span></span>
+                                    </span>
+                                </button>
+                                <button type="button" class="bht-key" role="tab" id="bht-faq-q5" aria-controls="bht-faq-a5" aria-selected="false" tabindex="-1" data-room="105">
+                                    <span class="bht-key__no" aria-hidden="true">105</span>
+                                    <span class="bht-key__hook" aria-hidden="true"></span>
+                                    <span class="bht-key__hang">
+                                        <span class="bht-key__ring" aria-hidden="true"></span>
+                                        <span class="bht-key__fob"><b aria-hidden="true">105</b><span class="bht-key__q">Charge to the room</span></span>
+                                    </span>
+                                </button>
+                                <button type="button" class="bht-key" role="tab" id="bht-faq-q6" aria-controls="bht-faq-a6" aria-selected="false" tabindex="-1" data-room="106">
+                                    <span class="bht-key__no" aria-hidden="true">106</span>
+                                    <span class="bht-key__hook" aria-hidden="true"></span>
+                                    <span class="bht-key__hang">
+                                        <span class="bht-key__ring" aria-hidden="true"></span>
+                                        <span class="bht-key__fob"><b aria-hidden="true">106</b><span class="bht-key__q">Several properties</span></span>
+                                    </span>
+                                </button>
+                                <button type="button" class="bht-key" role="tab" id="bht-faq-q7" aria-controls="bht-faq-a7" aria-selected="false" tabindex="-1" data-room="107">
+                                    <span class="bht-key__no" aria-hidden="true">107</span>
+                                    <span class="bht-key__hook" aria-hidden="true"></span>
+                                    <span class="bht-key__hang">
+                                        <span class="bht-key__ring" aria-hidden="true"></span>
+                                        <span class="bht-key__fob"><b aria-hidden="true">107</b><span class="bht-key__q">Languages and currencies</span></span>
+                                    </span>
+                                </button>
+                                </div>
+                                <span class="bht-cabinet__bell" aria-hidden="true"><i></i></span>
+                            </div>
+                            <div class="bht-room is-open is-unlocked">
+                                <div class="bht-room__frame">
+                                    <div class="bht-room__inside">
+                                        <span class="bht-room__lamp" aria-hidden="true"></span>
+                                        <svg class="bht-room__bed" viewBox="0 0 360 150" aria-hidden="true">
+                                            <rect x="70" y="10" width="250" height="70" rx="14" class="bht-room__headboard"></rect>
+                                            <rect x="56" y="70" width="278" height="56" rx="12" class="bht-room__mattress"></rect>
+                                            <rect x="56" y="98" width="278" height="28" rx="10" class="bht-room__throw"></rect>
+                                            <rect x="92" y="52" width="96" height="30" rx="14" class="bht-room__pillow"></rect>
+                                            <rect x="202" y="52" width="96" height="30" rx="14" class="bht-room__pillow"></rect>
+                                            <rect x="2" y="84" width="44" height="46" rx="6" class="bht-room__side"></rect>
+                                            <path d="M12 54h24l-6 20h-12z" class="bht-room__shade"></path>
+                                            <rect x="22" y="74" width="4" height="10" class="bht-room__side"></rect>
+                                            <rect x="40" y="126" width="310" height="10" rx="5" class="bht-room__legs"></rect>
+                                        </svg>
+                                        <p class="bht-room__tag"><span>Room <b data-room-no="">101</b></span><span><b data-room-q="">01</b> / 07</span></p>
+                                        <div class="bht-room__panels">
+                                            <div class="bht-room__panel is-active" role="tabpanel" id="bht-faq-a1" aria-labelledby="bht-faq-q1">
+                                                <h3>What is BizNav Hotel Management?</h3>
+                                                <p>BizNav Hotel Management is a hotel property management system built on Odoo 19 by BizNav for Malaysian hotels. Reservations, front desk, housekeeping, guest folios, outlets and accounting share one database.</p>
+                                            </div>
+                                            <div class="bht-room__panel" role="tabpanel" id="bht-faq-a2" aria-labelledby="bht-faq-q2">
+                                                <h3>Does it calculate SST and Tourism Tax automatically?</h3>
+                                                <p>Yes. Service charge and SST are applied to every room night, and Tourism Tax is added per room per night when the guest is registered as a foreign guest. Rates are tax settings, so a rate change is a configuration update.</p>
+                                            </div>
+                                            <div class="bht-room__panel" role="tabpanel" id="bht-faq-a3" aria-labelledby="bht-faq-q3">
+                                                <h3>Can it issue e-invoices through MyInvois?</h3>
+                                                <p>Yes. A settled folio becomes a standard Odoo invoice, which Odoo 19's Malaysian localisation submits to LHDN MyInvois, keeping the validation status and QR link on the invoice.</p>
+                                            </div>
+                                            <div class="bht-room__panel" role="tabpanel" id="bht-faq-a4" aria-labelledby="bht-faq-q4">
+                                                <h3>Does housekeeping see room status in real time?</h3>
+                                                <p>Yes. Check-out marks the room dirty straight away; housekeeping moves it through cleaning and inspection, and the front desk sees it return to vacant clean on the room rack.</p>
+                                            </div>
+                                            <div class="bht-room__panel" role="tabpanel" id="bht-faq-a5" aria-labelledby="bht-faq-q5">
+                                                <h3>Can restaurant and spa bills be charged to the room?</h3>
+                                                <p>Yes. Outlets run on Odoo Point of Sale, and a bill can be charged to an in-house guest's room so it appears on the folio immediately.</p>
+                                            </div>
+                                            <div class="bht-room__panel" role="tabpanel" id="bht-faq-a6" aria-labelledby="bht-faq-q6">
+                                                <h3>Can one group run several properties?</h3>
+                                                <p>Yes. Each property runs as its own company in the same database, with its own rooms, rates and SST registration, and reports can be consolidated across the group.</p>
+                                            </div>
+                                            <div class="bht-room__panel" role="tabpanel" id="bht-faq-a7" aria-labelledby="bht-faq-q7">
+                                                <h3>Which languages and currencies are supported?</h3>
+                                                <p>Staff screens and guest documents can be used in English, Bahasa Malaysia and Chinese. Books are kept in Ringgit, and foreign-currency payments are recorded at the exchange rate of the day.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="bht-door" aria-hidden="true">
+                                        <span class="bht-door__panel bht-door__panel--top"></span>
+                                        <span class="bht-door__panel bht-door__panel--bottom"></span>
+                                        <span class="bht-door__plate" data-door-no="">101</span>
+                                        <span class="bht-door__peep"></span>
+                                        <span class="bht-door__reader"><i></i></span>
+                                        <span class="bht-door__lever"></span>
+                                        <span class="bht-door__hanger">Please make up room</span>
+                                    </div>
+                                </div>
+                                <span class="bht-room__floor" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+        <section class="bsx-more" aria-labelledby="bsx-more-h">
+            <div class="bsx-wrap">
+                <div class="bsx-more__head">
+                    <p class="bsx-eyebrow">More from BizNav</p>
+                    <h2 id="bsx-more-h" class="bsx-h2">Other industries we run <em>on Odoo</em></h2>
+                    <p class="bsx-more__lead">Each one is built the same way: one system for the whole business, made for how that industry really works.</p>
+                </div>
+                <ul class="bsx-more__grid">
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-school.html">
+                                <i aria-hidden="true" class="fa fa-graduation-cap bsx-more__ic"></i>
+                                <b>School Management</b>
+                                <span>Admissions, fees, exams and hostels</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-salon.html">
+                                <i aria-hidden="true" class="fa fa-scissors bsx-more__ic"></i>
+                                <b>Salon Management</b>
+                                <span>Bookings, stylists and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-attendance.html">
+                                <i aria-hidden="true" class="fa fa-id-badge bsx-more__ic"></i>
+                                <b>Smart Attendance</b>
+                                <span>Face scan and NFC check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-gym.html">
+                                <i aria-hidden="true" class="fa fa-heartbeat bsx-more__ic"></i>
+                                <b>Gym Management</b>
+                                <span>Members, classes and QR check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-storeops.html">
+                                <i aria-hidden="true" class="fa fa-shopping-basket bsx-more__ic"></i>
+                                <b>StoreOps</b>
+                                <span>Petrol stations and convenience stores</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carwash.html">
+                                <i aria-hidden="true" class="fa fa-car bsx-more__ic"></i>
+                                <b>Car Wash Management</b>
+                                <span>Bays, live queue, QC and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-travel.html">
+                                <i aria-hidden="true" class="fa fa-plane bsx-more__ic"></i>
+                                <b>Tour and Travel</b>
+                                <span>Departures, suppliers and agencies</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-construction.html">
+                                <i aria-hidden="true" class="fa fa-building bsx-more__ic"></i>
+                                <b>Construction Management</b>
+                                <span>BOQ, tenders, site progress and progress claims</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-lawfirm.html">
+                                <i aria-hidden="true" class="fa fa-balance-scale bsx-more__ic"></i>
+                                <b>Law Firm Management</b>
+                                <span>Matters, hearings, billing and a client portal</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carloan.html">
+                                <i aria-hidden="true" class="fa fa-credit-card bsx-more__ic"></i>
+                                <b>Car Loan Management</b>
+                                <span>Applications, credit checks, approval and instalments</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-restaurant.html">
+                                <i aria-hidden="true" class="fa fa-cutlery bsx-more__ic"></i>
+                                <b>Restaurant Management</b>
+                                <span>Tables, kitchen display and recipe stock</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                </ul>
+            </div>
+        </section>
+
+                
+                <section id="contact" class="bht-cta" aria-labelledby="bht-cta-h">
+                    <div class="bht-wrap bht-cta__grid">
+                        <div class="bht-cta__copy">
+                            <h2 id="bht-cta-h">See it running with your own rooms and rates</h2>
+                            <p>Talk to BizNav about a walkthrough of BizNav Hotel Management, configured for your property, room types and Malaysian tax registration.</p>
+                            <div class="bht-cta__actions">
+                                <a href="contact.html" class="bht-btn bht-btn--primary">Contact Us <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                            <p class="bht-cta__email">Or write to us directly at
+                                <a href="contact.html">our team</a>
+                            </p>
+                            <p class="bht-cta__more">Check out
+                                <a href="apps.html">BizNav's best work in our portfolio</a>.
+                            </p>
+                        </div>
+                        <div class="bht-keycard" aria-hidden="true">
+                            <div class="bht-keycard__card">
+                                <div class="bht-keycard__face bht-keycard__face--front">
+                                    <span class="bht-keycard__brand">PALM GRAND</span>
+                                    <span class="bht-keycard__chip"></span>
+                                    <span class="bht-keycard__room">Room 904</span>
+                                    <span class="bht-keycard__city">Kuala Lumpur</span>
+                                </div>
+                                <div class="bht-keycard__face bht-keycard__face--back">
+                                    <span class="bht-keycard__stripe"></span>
+                                    <span class="bht-keycard__txt">Selamat datang · Welcome · 欢迎</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </div>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-white.svg" alt="BizNav"><p style="font-size:14px;max-width:280px">Business &amp; digital navigation. We help organisations find direction in digital chaos — business logic leads, technology follows.</p></div>
 <div><h6>Services</h6><a href="erp.html">ERP — Odoo</a><a href="osapp.html">OsApp</a><a href="apps.html">Industry apps</a><a href="services.html">AI &amp; Automation</a></div>
@@ -410,4 +1505,4 @@ if(sw){const msgs={sl:'Slovenska različica bo pripravljena v polni izvedbi — 
 document.querySelectorAll('.sched').forEach(s=>{const rows=s.querySelectorAll('.row');let i=0;
  setInterval(()=>{if(i<rows.length){rows[i++].classList.add('ok')}else{rows.forEach(r=>r.classList.remove('ok'));i=0}},1400)});
 });
-</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script></body></html>
+</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script><script src="assets/gren/js/gren_runtime.js"></script><script src="assets/gren/js/bsi_page_cursors.js"></script><script src="assets/gren/js/bsx_premium.js"></script><script src="assets/gren/js/bsi_hotel_web_page.js"></script><script>GrenRuntime.mount()</script></body></html>

@@ -1,9 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Smart Attendance — BizNav industry app</title><meta name="description" content="Smart Attendance on Odoo, delivered the BizNav way: analysis first, then a phased implementation.">
+<title>Smart Attendance — BizNav industry app</title><meta name="description" content="Staff check in with a face scan or an NFC card. Every punch lands in Odoo with the method, confidence, device and location, and works offline.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
 :root{--bg:#0A101B;--bg2:#0D1420;--navy:#141E2D;--card:#111a28;--ink:#EAF0F7;--mut:#9AA8BA;--line:rgba(255,255,255,.09);
 --teal:#00C2BE;--sky:#7FB2D6;--coral:#FF6F67;--amber:#F5B04C;--green:#3FC97C;--violet:#A585D1;--slate:#6F93AF;
@@ -302,67 +303,621 @@ nav .links .mega .allrow a{display:inline-flex;font-weight:700;color:#54768E}
 .appgrid .ico{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(84,118,142,.1);color:#54768E;border-radius:9px;margin-bottom:14px}
 .devrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .devrow span{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#575757}
-</style></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
-<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
-<style>/* APPDETAIL v1 */
-.factrow .card{padding:22px 22px}
-.factrow h3{margin:0 0 6px;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:#54768E}
-.factrow p{margin:0;font-size:15px}
-.fgrid .card h3{margin:0 0 8px;font-size:17px}
-.fgrid .card p{margin:0 0 10px;font-size:14.5px}
-.wfsteps{max-width:660px;margin:0 auto;display:grid;gap:0;text-align:left}
-.wfstep{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.wfstep:last-child{border-bottom:none}
-.wfn{flex:0 0 32px;height:32px;border-radius:50%;background:#141E2D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.wfstep h4{margin:2px 0 4px;font-size:16px}
-.wfstep p{margin:0;color:var(--mut);font-size:14.5px}
-.qa{max-width:720px;margin:0 auto;text-align:left}
-.qa .qaq{border-top:1px solid var(--line);padding:18px 0}
-.qa .qaq:first-child{border-top:none}
-.qa h4{margin:0 0 6px;font-size:16.5px}
-.qa p{margin:0;color:var(--mut);font-size:14.5px}
-.otherapps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.otherapps a{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#141E2D}
-.otherapps a:hover{border-color:#54768E;color:#54768E}
+
+/* GREN v10 — neutralise the BizNav shell's element rules inside the app content
+   (equal specificity, later in the cascade; every page rule carries a class so still wins) */
+.gren{padding-top:70px;background:#fff;color:#141E2D;font-family:'Work Sans',system-ui,sans-serif;line-height:1.5;font-size:16px}
+:where(.gren) section{padding:0;position:revert}
+:where(.gren) h1,:where(.gren) h2,:where(.gren) h3,:where(.gren) h4,:where(.gren) h5,:where(.gren) h6{margin:0 0 .5rem;font-weight:500;line-height:1.2;letter-spacing:normal;color:inherit}
+:where(.gren) p{margin:0 0 1rem;color:inherit}
+:where(.gren) ul,:where(.gren) ol{padding-left:2rem;margin:0 0 1rem}
+:where(.gren) dl{margin:0 0 1rem}:where(.gren) dd{margin:0 0 .5rem}
+:where(.gren) img,:where(.gren) svg{display:revert;vertical-align:middle}
+:where(.gren) img{max-width:100%}
+:where(.gren) a{color:#54768E;text-decoration:none}
+:where(.gren) label{display:inline-block;font-size:inherit;font-weight:inherit;color:inherit;margin:0}
+:where(.gren) summary{display:list-item;padding:0;font-size:inherit;font-weight:inherit;justify-content:normal}
+:where(.gren) summary::after{content:none}
+:where(.gren) details p{padding:0;font-size:inherit}
+:where(.gren) input,:where(.gren) select,:where(.gren) textarea,:where(.gren) button{font:inherit;margin:0}
+:where(.gren) button{cursor:pointer}
+:where(.gren) .btn{display:inline-block;padding:.5rem 1rem;border-radius:9px;font-weight:600;line-height:1.5;text-align:center;border:1px solid transparent;cursor:pointer;gap:normal;box-shadow:none}
+:where(.gren) .btn-lg{padding:.75rem 1.5rem;font-size:1.1rem}
+.gren .container{width:100%;max-width:1320px;margin:0 auto;padding:0 12px}
+.gren .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 </style>
-<section class="hero" style="min-height:58vh"><div class="wrap"><div>
-<div class="chip sky" data-rv>Industry app · Smart Attendance</div>
-<h1 class="h1" data-rv>Attendance that<br><span class='gx'>records itself.</span></h1>
-<p class="lead" data-rv style="font-size:18px;margin:24px 0 32px;max-width:580px">Biometric, face-scan and NFC check-in for staff and students — hours flow straight into payroll instead of a handwritten register.</p>
-<div class="btns" data-rv><a class="btn primary" href="contact.html">Book a free consultation</a><a class="btn ghost" href="apps.html">All apps</a></div>
-</div></div></section>
+<link rel="stylesheet" href="assets/gren/css/attendance.css"></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
+<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html" class="on">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
+<div class="gren">
+                    
 
-<section><div class="wrap"><div class="grid g3 factrow appgrid"><div class="card" data-rv><h3>Access</h3><p>Devices at the door, records in the browser.</p></div><div class="card" data-rv><h3>Used by</h3><p>HR, administrators, teachers and site supervisors.</p></div><div class="card" data-rv><h3>Payroll</h3><p>Logged hours feed salary and hourly-wage calculation directly.</p></div></div></div></section>
+            
 
-<section class="light"><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip" data-rv>Everyday features</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">What the team uses daily</h2>
-<p data-rv style="margin:0;color:var(--mut)">The registers and records the team touches every day — in one database instead of separate spreadsheets.</p></div>
-<div class="grid g3 fgrid"><div class="card" data-rv><h3>Biometric check-in</h3><p>Fingerprint or face scan marks the person in, with device time as the record.</p><p class="cap" style="margin:0">Used by: Everyone at the door</p></div><div class="card" data-rv><h3>NFC &amp; QR check-in</h3><p>Cards or phone codes where biometrics don't fit — same log, same reports.</p><p class="cap" style="margin:0">Used by: Staff, members</p></div><div class="card" data-rv><h3>Punch log</h3><p>Every in and out on one dated log per person, visible the moment it happens.</p><p class="cap" style="margin:0">Used by: HR</p></div><div class="card" data-rv><h3>Shift rules</h3><p>Late marks, overtime and grace periods calculated from the rules you set once.</p><p class="cap" style="margin:0">Used by: HR</p></div><div class="card" data-rv><h3>Hourly wages</h3><p>Visiting and external staff paid from logged time × their rate — no sheets.</p><p class="cap" style="margin:0">Used by: Accounts</p></div><div class="card" data-rv><h3>Reports</h3><p>Daily presence, lateness trends and absence summaries per team or class.</p><p class="cap" style="margin:0">Used by: Management</p></div></div></div></section>
+            <div id="wrap" class="bsa">
 
-<section><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip sky" data-rv>Connected, not separate</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">Where departments meet</h2>
-<p data-rv style="margin:0;color:var(--mut)">The capabilities that link operations to accounting and management, instead of leaving each as its own island.</p></div>
-<div class="grid g3 appgrid"><div class="card" data-rv><div class="ico">◷</div><h3 style="margin:0 0 8px;font-size:17px">Hours to payroll</h3><p style="margin:0;font-size:14.5px">The same punch log that marks presence calculates payable hours — one source for HR and accounts.</p></div><div class="card" data-rv><div class="ico">◷</div><h3 style="margin:0 0 8px;font-size:17px">Works for students too</h3><p style="margin:0;font-size:14.5px">Classes marked automatically as students scan in; teachers stop calling the roll.</p></div><div class="card" data-rv><div class="ico">◷</div><h3 style="margin:0 0 8px;font-size:17px">Device-agnostic</h3><p style="margin:0;font-size:14.5px">Biometric devices, NFC readers and QR codes write to the same attendance record.</p></div></div></div></section>
+                
+                <section id="attendance-hero" class="bsa-stage" data-bsa-hero="" data-attend3d-url="assets/gren/lib/bsi_attend3d/attend3d.js" aria-labelledby="bsa-h1">
+                    <div class="bsa-stage__sticky">
+                        <div class="bsa-stage__bg" aria-hidden="true"></div>
+                        <div class="bsa-stage__grid-lines" aria-hidden="true"></div>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>How it works</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Scan to salary</h2>
-<div class="wfsteps"><div class="wfstep" data-rv><div class="wfn">1</div><div><h4>Scan</h4><p>A person checks in at the device; the punch is logged with device time.</p></div></div><div class="wfstep" data-rv><div class="wfn">2</div><div><h4>Match</h4><p>The punch attaches to the person's record and today's shift.</p></div></div><div class="wfstep" data-rv><div class="wfn">3</div><div><h4>Rules</h4><p>Late, overtime and grace rules evaluate automatically.</p></div></div><div class="wfstep" data-rv><div class="wfn">4</div><div><h4>Hours</h4><p>Worked hours accumulate per day and week.</p></div></div><div class="wfstep" data-rv><div class="wfn">5</div><div><h4>Payroll</h4><p>Hours feed salary or hourly-wage calculation without re-entry.</p></div></div></div></div></section>
+                        <p class="visually-hidden">Animation: employees queue at the attendance kiosk by the door. The camera finds and matches a face with a confidence score, or an NFC card is tapped instead. Each check-in is written to Odoo with the method, device and location, appears on the live attendance board, and is buffered and synced later when the network is down.</p>
 
-<section><div class="wrap" style="text-align:center">
-<div class="chip sky" data-rv>Questions owners ask first</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Frequently asked</h2>
-<div class="qa"><div class="qaq" data-rv><h4>Which devices are supported?</h4><p>Device integration is confirmed in the analysis phase against the hardware you have or plan to buy.</p></div><div class="qaq" data-rv><h4>Can it handle multiple sites?</h4><p>Yes — devices at each site write to one central record with per-site reporting.</p></div><div class="qaq" data-rv><h4>What about missed punches?</h4><p>Supervisors can correct with an audited manual entry, so the log stays trustworthy.</p></div></div></div></section>
+                        
+                        <div class="bsa-stage__poster" aria-hidden="true"></div>
+                        <div class="bsa-stage__canvas" data-bsa-canvas="" aria-hidden="true"></div>
+                        
+                        <div class="bsa-stage__scrim" aria-hidden="true"></div>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>More industries</div>
-<h2 class="h2" data-rv style="margin:14px 0 26px">Other apps, built the same way</h2>
-<div class="otherapps" data-rv><a href="app-school.html">✎&nbsp; School Management</a><a href="app-hotel.html">⌂&nbsp; Hotel Management</a><a href="app-salon.html">✣&nbsp; Salon &amp; Spa</a><a href="app-gym.html">◎&nbsp; Gym Management</a><a href="app-storeops.html">▣&nbsp; StoreOps — C-store &amp; Fuel</a><a href="app-carwash.html">⇄&nbsp; Car Wash</a><a href="app-travel.html">➤&nbsp; Tour &amp; Travel</a><a href="app-construction.html">⚒&nbsp; Construction</a><a href="app-lawfirm.html">§&nbsp; Law Firm</a><a href="app-carloan.html">€&nbsp; Car Loan</a><a href="app-restaurant.html">♨&nbsp; Restaurant</a></div>
-<p class="cap" style="margin:26px auto 0;max-width:560px">Example portfolio for this concept — the final BizNav app list and each app's scope are agreed together.</p></div></section>
-<section class="cta">
-<div class="ov"><div class="wrap"><img class="mark" src="assets/logo-white.svg" alt="BizNav" data-rv><h2 data-rv>Question not here?</h2><p data-rv style="max-width:540px;margin:16px auto 34px">Ask us directly — the intro consultation is free and without obligation.</p><div data-rv><a class="btn primary" href="contact.html">Book a free consultation</a></div></div></div></section>
+                        
+                        <div class="bsa-chips3" aria-hidden="true">
+                            <div class="bsa-chip3" data-chip="door"><span class="bsa-chip3__stem"></span><span class="bsa-chip3__dot"></span><span class="bsa-chip3__pill"><i class="fa fa-sign-in" aria-hidden="true"></i><span>Staff arriving</span></span></div>
+                            <div class="bsa-chip3" data-chip="reader"><span class="bsa-chip3__stem"></span><span class="bsa-chip3__dot"></span><span class="bsa-chip3__pill"><i class="fa fa-credit-card" aria-hidden="true"></i><span>NFC card · tap</span></span></div>
+                            <div class="bsa-chip3" data-chip="kiosk"><span class="bsa-chip3__stem"></span><span class="bsa-chip3__dot"></span><span class="bsa-chip3__pill"><i class="fa fa-user-circle-o" aria-hidden="true"></i><span data-chip-kiosk="">Reading face</span></span></div>
+                            <div class="bsa-chip3" data-chip="board"><span class="bsa-chip3__stem"></span><span class="bsa-chip3__dot"></span><span class="bsa-chip3__pill"><i class="fa fa-database" aria-hidden="true"></i><span>Written to Odoo</span></span></div>
+                            <div class="bsa-chip3" data-chip="ring"><span class="bsa-chip3__stem"></span><span class="bsa-chip3__dot"></span><span class="bsa-chip3__pill"><i class="fa fa-map-marker" aria-hidden="true"></i><span>Inside geofence</span></span></div>
+                        </div>
+
+                        
+
+                        <div class="bsa-stage__layer">
+                            <div class="bsa-wrap">
+                                <div class="bsa-stage__intro">
+                                    <p class="bsa-eyebrow"><span class="bsa-eyebrow__dot"></span>Two seconds to clock in</p>
+                                    <h1 id="bsa-h1">Every shift, <em><span class="bsx-script">clocked</span> and accounted for</em></h1>
+                                    <p class="bsa-lead">Staff check in with a face scan or an NFC card. Every punch lands in Odoo with the method, the confidence score, the device and the location, and it keeps working when the network does not.</p>
+                                    <div class="bsa-stage__ctas">
+                                        <a class="bsa-btn bsa-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                                        <a class="bsa-btn bsa-btn--ghost" href="#what-is-biznav-smart-attendance">See what it does <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                                    </div>
+                                    <ul class="bsa-stage__stats" aria-label="At a glance">
+                                        <li><strong>2</strong><span>ways to punch: face or card</span></li>
+                                        <li><strong>0</strong><span>photographs stored</span></li>
+                                        <li><strong>2</strong><span>apps: kiosk and self-service</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        
+                        <div class="bsa-stage__layer bsa-stage__layer--caps">
+                            <div class="bsa-wrap">
+                                <h2 class="visually-hidden">How a check-in happens, step by step</h2>
+                                <div class="bsa-caps">
+                                    <article class="bsa-cap">
+                                        <div class="bsa-cap__meta"><span>At the gate</span><span>01 / 05</span></div>
+                                        <h3>No register, no queue</h3>
+                                        <p>The kiosk sits by the door. Nobody signs a sheet and nobody waits for a shared terminal.</p>
+                                    </article>
+                                    <article class="bsa-cap">
+                                        <div class="bsa-cap__meta"><span>Capture</span><span>02 / 05</span></div>
+                                        <h3>The camera finds the face</h3>
+                                        <p>Detection and the face embedding both run on the device itself.</p>
+                                    </article>
+                                    <article class="bsa-cap">
+                                        <div class="bsa-cap__meta"><span>Match</span><span>03 / 05</span></div>
+                                        <h3>Matched, with a score</h3>
+                                        <p>The embedding is compared against enrolled employees and returns a confidence score, not a yes or no.</p>
+                                    </article>
+                                    <article class="bsa-cap">
+                                        <div class="bsa-cap__meta"><span>Record</span><span>04 / 05</span></div>
+                                        <h3>Straight into Odoo</h3>
+                                        <p>A check-in on <b>hr.attendance</b> carrying the method, the score, the device id and the coordinates.</p>
+                                    </article>
+                                    <article class="bsa-cap">
+                                        <div class="bsa-cap__meta"><span>Audit</span><span>05 / 05</span></div>
+                                        <h3>Every attempt is kept</h3>
+                                        <p>Successes and failures alike are appended to a log that cannot be edited after the fact.</p>
+                                        <div class="bsa-cap__done">
+                                            <span class="bsa-cap__check"><i class="fa fa-check" aria-hidden="true"></i></span>
+                                            <div><strong>Logged</strong><small>method, score, device, reason</small></div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ol class="bsa-crumbs" aria-label="Check-in progress">
+                            <li><i class="fa fa-sign-in" aria-hidden="true"></i> Arrive</li>
+                            <li>Scan</li>
+                            <li>Match</li>
+                            <li>Punch</li>
+                            <li>Synced</li>
+                        </ol>
+                        <div class="bsa-ticker" aria-hidden="true">
+                            <div class="bsa-ticker__live"><i></i><span>Live</span><small>attendance board</small></div>
+                            <strong data-tick-n="">0</strong>
+                            <span class="bsa-ticker__txt">punches recorded today: face, card and offline</span>
+                            <a class="bsa-ticker__cta" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right"></i></a>
+                        </div>
+
+                        <div class="bsa-stage__hint" aria-hidden="true"><span class="bsa-mouse"><span></span></span>Scroll to watch a check-in</div>
+                    </div>
+                </section>
+
+                
+                <section id="what-is-biznav-smart-attendance" class="bsa-about" aria-labelledby="bsa-what-is">
+                    <div class="bsa-wrap bsa-about__grid">
+                        <div>
+                            <p class="bsa-eyebrow">Attendance, on one record</p>
+                            <h2 id="bsa-what-is" class="bsa-h2">What is BizNav <em>Smart Attendance?</em></h2>
+                            <p class="bsa-about__answer">BizNav Smart Attendance is an Android app and an Odoo module that record staff attendance by face recognition or NFC card. Enrolment, identification and the punch itself happen in the app; the resulting check-in is written straight into Odoo HR Attendance, so worked hours, reports and payroll keep reading the records they already read.</p>
+                            <div class="bsa-about__stats">
+                                <div class="bsa-stat"><strong>Face</strong><span>matched on the device from a stored embedding</span></div>
+                                <div class="bsa-stat"><strong>NFC</strong><span>a card or tag against the phone</span></div>
+                                <div class="bsa-stat"><strong>Offline</strong><span>queued on device, synced when the signal returns</span></div>
+                            </div>
+                        </div>
+                        <dl class="bsa-facts">
+                            <div><dt>Runs on</dt><dd>An Android phone or a tablet kiosk, against your own Odoo server</dd></div>
+                            <div><dt>Methods</dt><dd>Face recognition, NFC card or tag, and manual entry for the exceptions</dd></div>
+                            <div><dt>Stored</dt><dd>A numeric face embedding against the employee, never a photograph</dd></div>
+                            <div><dt>Each punch</dt><dd>Method, confidence score, device id, latitude and longitude</dd></div>
+                            <div><dt>Audit</dt><dd>An append-only biometric log of every attempt, successful or not</dd></div>
+                        </dl>
+                    </div>
+                </section>
+
+                
+                <section id="how-a-punch-happens" class="bsa-journey" data-bsa-journey="" aria-labelledby="bsa-journey-h">
+                    <div class="bsa-journey__sticky">
+                        <div class="bsa-wrap bsa-journey__grid">
+                            <div class="bsa-journey__copy">
+                                <p class="bsa-eyebrow">From the door to the payslip</p>
+                                <h2 id="bsa-journey-h" class="bsa-h2">How a punch happens</h2>
+                                <p class="bsa-lead bsa-lead--tight">Six steps, none of which involve a sheet of paper.</p>
+                                <ol class="bsa-steps" aria-label="Steps in a check-in">
+                                    <li class="bsa-step"><span class="bsa-step__num">1</span>
+                                        <div><strong>Enrol once</strong><p>An admin captures the face or reads the card against the employee record.</p></div>
+                                    </li>
+                                    <li class="bsa-step"><span class="bsa-step__num">2</span>
+                                        <div><strong>Walk up</strong><p>The kiosk is awake at the door, or the employee opens their own app.</p></div>
+                                    </li>
+                                    <li class="bsa-step"><span class="bsa-step__num">3</span>
+                                        <div><strong>Scan</strong><p>The camera finds the face, or the card is tapped against the phone.</p></div>
+                                    </li>
+                                    <li class="bsa-step"><span class="bsa-step__num">4</span>
+                                        <div><strong>Match</strong><p>Compared against enrolled staff and returned with a confidence score.</p></div>
+                                    </li>
+                                    <li class="bsa-step"><span class="bsa-step__num">5</span>
+                                        <div><strong>Punch</strong><p>A check-in or check-out on hr.attendance, with method, device and location.</p></div>
+                                    </li>
+                                    <li class="bsa-step"><span class="bsa-step__num">6</span>
+                                        <div><strong>Audit</strong><p>The attempt is appended to the biometric log, whether it succeeded or not.</p></div>
+                                    </li>
+                                </ol>
+                                <div class="bsa-steps__rail"><span class="bsa-steps__fill"></span></div>
+                            </div>
+
+                            <div class="bsa-mock" aria-hidden="true">
+                                <div class="bsa-mock__rig" data-rot="5" data-ry="-12" data-rx="5">
+                                    <div class="bsa-mock__layer bsa-mock__layer--back"></div>
+                                    <div class="bsa-mock__layer bsa-mock__layer--mid"></div>
+                                    <div class="bsa-mock__window">
+                                        <div class="bsa-mock__bar"><span></span><span></span><span></span><em>Odoo · Attendances</em></div>
+                                        <div class="bsa-mock__body">
+
+                                            <div class="bsa-view is-active">
+                                                <p class="bsa-pane__kicker">Employee · enrolment</p>
+                                                <p class="bsa-pane__title">Nurul Aina</p>
+                                                <div class="bsa-rows">
+                                                    <div><small>Face enrolled</small><b class="bsa-ok">Yes · 14 Oct</b></div>
+                                                    <div><small>NFC tag</small><b>04:A2:9C:11</b></div>
+                                                    <div><small>Status</small><b class="bsa-ok">Ready</b></div>
+                                                </div>
+                                                <p class="bsa-note">Stored as a 128-number embedding, not an image.</p>
+                                            </div>
+
+                                            <div class="bsa-view">
+                                                <p class="bsa-pane__kicker">Kiosk · idle</p>
+                                                <p class="bsa-pane__title">KIOSK-01 · Main gate</p>
+                                                <div class="bsa-idle"><span class="bsa-idle__pulse"></span><span>Waiting for the next person</span></div>
+                                                <div class="bsa-rows"><div><small>Shift</small><b>09:00 to 18:00</b></div><div><small>On shift now</small><b>34</b></div></div>
+                                            </div>
+
+                                            <div class="bsa-view">
+                                                <p class="bsa-pane__kicker">Camera · capture</p>
+                                                <p class="bsa-pane__title">Finding a face</p>
+                                                <div class="bsa-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                                                <p class="bsa-note">Detection and the embedding both run on the handset.</p>
+                                            </div>
+
+                                            <div class="bsa-view">
+                                                <p class="bsa-pane__kicker">Match</p>
+                                                <p class="bsa-pane__title">Nurul Aina</p>
+                                                <div class="bsa-score"><strong>0.94</strong><span>confidence</span></div>
+                                                <div class="bsa-meter"><i></i></div>
+                                                <p class="bsa-note">Below your threshold it is refused and logged as a failure.</p>
+                                            </div>
+
+                                            <div class="bsa-view">
+                                                <p class="bsa-pane__kicker">hr.attendance</p>
+                                                <p class="bsa-pane__title">Check-in 09:02</p>
+                                                <div class="bsa-rows">
+                                                    <div><small>Method</small><b>Face recognition</b></div>
+                                                    <div><small>Score</small><b>0.94</b></div>
+                                                    <div><small>Device</small><b>KIOSK-01</b></div>
+                                                    <div><small>Location</small><b>3.1390, 101.6869</b></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="bsa-view">
+                                                <p class="bsa-pane__kicker">hr.biometric.log</p>
+                                                <p class="bsa-pane__title">Append-only audit</p>
+                                                <div class="bsa-log">
+                                                    <div class="bsa-log__row bsa-log__row--ok"><span>09:02</span><span>Nurul A.</span><span>face</span><b>0.94</b></div>
+                                                    <div class="bsa-log__row bsa-log__row--ok"><span>09:01</span><span>Tan W.</span><span>nfc</span><b>·</b></div>
+                                                    <div class="bsa-log__row bsa-log__row--bad"><span>08:58</span><span>unknown</span><span>face</span><b>0.41</b></div>
+                                                </div>
+                                                <p class="bsa-note">The refused attempt is kept too, with its reason.</p>
+                                            </div>
+
+                                        </div>
+                                        <div class="bsa-mock__step">Step <span data-step-no="">1</span> of 6</div>
+                                        <div class="bsa-mock__status"><span class="bsa-mock__status-ic"><i class="fa fa-check" aria-hidden="true"></i></span><span data-step-status="">Enrolled</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="face-to-numbers" class="bsa-ftn" data-bsa-ftn="" data-face3d-url="assets/gren/lib/bsi_attend3d/face3d.js" aria-labelledby="bsa-ftn-h">
+                    <div class="bsa-ftn__sticky">
+                        <div class="bsa-wrap bsa-ftn__grid">
+                            <div class="bsa-ftn__copy">
+                                <p class="bsa-eyebrow bsa-eyebrow--light">Privacy by design</p>
+                                <h2 id="bsa-ftn-h" class="bsa-h2 bsa-h2--light">A face becomes <em>numbers</em>, never a stored photo</h2>
+                                <ol class="bsa-ftn__steps">
+                                    <li class="bsa-ftn__step is-active">
+                                        <span class="bsa-ftn__n" aria-hidden="true">01</span>
+                                        <div><h3>The camera finds a face</h3><p>The app looks for one face in the frame and checks it is sharp and well lit before it reads anything.</p></div>
+                                    </li>
+                                    <li class="bsa-ftn__step">
+                                        <span class="bsa-ftn__n" aria-hidden="true">02</span>
+                                        <div><h3>Blink once</h3><p>A live person blinks. A printed photo or a face on another screen does not, so the punch waits for one blink before it goes any further.</p></div>
+                                    </li>
+                                    <li class="bsa-ftn__step">
+                                        <span class="bsa-ftn__n" aria-hidden="true">03</span>
+                                        <div><h3>Three frames, 512 numbers</h3><p>Three frames are read and each becomes 512 numbers. They are averaged into one face template.</p></div>
+                                    </li>
+                                    <li class="bsa-ftn__step">
+                                        <span class="bsa-ftn__n" aria-hidden="true">04</span>
+                                        <div><h3>Compared, not looked at</h3><p>The template is compared with the one saved at enrolment. It must score at least 0.86, and when the kiosk is choosing between staff it must also beat the next closest person by a clear margin.</p></div>
+                                    </li>
+                                    <li class="bsa-ftn__step">
+                                        <span class="bsa-ftn__n" aria-hidden="true">05</span>
+                                        <div><h3>The photo is never kept</h3><p>Only the numbers are used. The picture is not stored, the numbers cannot be turned back into a face, and the punch is saved with its match score.</p></div>
+                                    </li>
+                                </ol>
+                                <div class="bsa-ftn__bar" aria-hidden="true"><i data-ftn-fill=""></i></div>
+                            </div>
+                            <div class="bsa-ftn__stage">
+                                <div class="bsa-ftn__poster" aria-hidden="true"></div>
+                                <div class="bsa-ftn__canvas" data-ftn-canvas=""></div>
+                                <div class="bsa-ftn__readout" aria-hidden="true">
+                                    <div class="bsa-ftn__row" data-ftn-row="0"><span>Face</span><b data-ftn-v="face">Searching</b><small>one face, in focus</small></div>
+                                    <div class="bsa-ftn__row" data-ftn-row="1"><span>Liveness</span><b data-ftn-v="blink">Waiting</b><small>blink once</small></div>
+                                    <div class="bsa-ftn__row" data-ftn-row="2"><span>Template</span><b><span data-ftn-v="nums">0</span> numbers</b><small><span data-ftn-v="frames">0</span> of 3 frames</small></div>
+                                    <div class="bsa-ftn__row bsa-ftn__row--score" data-ftn-row="3"><span>Match</span><b data-ftn-v="score">Waiting</b><span class="bsa-ftn__meter"><i data-ftn-v="meter"></i><em></em></span><small>gate 0.86</small></div>
+                                    <div class="bsa-ftn__row" data-ftn-row="4"><span>Stored</span><b data-ftn-v="kept">Numbers</b><small>no photo kept</small></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="screens" class="bsa-screens" aria-labelledby="bsa-screens-h">
+                    <div class="bsa-wrap">
+                        <div class="bsa-center">
+                            <p class="bsa-eyebrow bsa-eyebrow--light">The app itself</p>
+                            <h2 id="bsa-screens-h" class="bsa-h2 bsa-h2--light">Screens your team will <em>actually see</em></h2>
+                        </div>
+                        <div class="bsa-cover">
+                            <div class="bsa-cover__rig" data-rot="3" data-ry="0" data-rx="4">
+                                <figure class="bsa-shot is-active" data-title="Dashboard" data-desc="On shift, elapsed time today, and the two ways to punch: face or NFC card.">
+                                    <img src="assets/gren/src/attendance_web_page/img/screenshots/01-dashboard-light.webp" alt="Smart Attendance dashboard: on-shift status, elapsed time and Face or NFC check-out buttons" width="540" height="1140" loading="lazy"/>
+                                </figure>
+                                <figure class="bsa-shot" data-title="Dashboard, dark" data-desc="The same dashboard in the dark theme. Both themes are fully designed, not auto-inverted.">
+                                    <img src="assets/gren/src/attendance_web_page/img/screenshots/02-dashboard-dark.webp" alt="Smart Attendance dashboard in dark theme" width="540" height="1140" loading="lazy"/>
+                                </figure>
+                                <figure class="bsa-shot" data-title="Employees" data-desc="Who is enrolled, by which method, and who is on shift right now.">
+                                    <img src="assets/gren/src/attendance_web_page/img/screenshots/03-employees-light.webp" alt="Smart Attendance employee list showing enrolment status per employee" width="540" height="1140" loading="lazy"/>
+                                </figure>
+                                <figure class="bsa-shot" data-title="Employees, dark" data-desc="The roster in the dark theme, with the same hue coding for face, NFC and on shift.">
+                                    <img src="assets/gren/src/attendance_web_page/img/screenshots/04-employees-dark.webp" alt="Smart Attendance employee list in dark theme" width="540" height="1140" loading="lazy"/>
+                                </figure>
+                                <figure class="bsa-shot" data-title="Profile" data-desc="An employee&#39;s own enrolment state and their recent punches.">
+                                    <img src="assets/gren/src/attendance_web_page/img/screenshots/05-profile-light.webp" alt="Smart Attendance employee profile with enrolment state and recent attendance" width="540" height="1140" loading="lazy"/>
+                                </figure>
+                            </div>
+                            <p class="bsa-cover__caption" aria-live="polite"><strong data-shot-title="">Dashboard</strong><span data-shot-desc="">On shift, elapsed time today, and the two ways to punch: face or NFC card.</span></p>
+                            <div class="bsa-tabs" role="tablist" aria-label="App screens">
+                                <button type="button" class="bsa-tab is-active" role="tab" aria-selected="true">Dashboard</button>
+                                <button type="button" class="bsa-tab" role="tab" aria-selected="false">Dark</button>
+                                <button type="button" class="bsa-tab" role="tab" aria-selected="false">Employees</button>
+                                <button type="button" class="bsa-tab" role="tab" aria-selected="false">Roster dark</button>
+                                <button type="button" class="bsa-tab" role="tab" aria-selected="false">Profile</button>
+                            </div>
+                            <p class="bsa-cover__note">Screens from the shipped Android build.</p>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="modules" class="bsa-mods" data-bsa-modules="" aria-labelledby="bsa-mods-h">
+                    <div class="bsa-mods__sticky">
+                        <div class="bsa-wrap bsa-mods__head">
+                            <div>
+                                <p class="bsa-eyebrow bsa-eyebrow--light">What is inside</p>
+                                <h2 id="bsa-mods-h" class="bsa-h2 bsa-h2--light">Everything the system <em>keeps track of</em></h2>
+                                <p class="bsa-mods__lead">From the first enrolment to the audit trail a manager opens three months later.</p>
+                            </div>
+                            <div class="bsa-mods__count"><strong data-mod-idx="">01</strong><span>/ 08</span><div class="bsa-mods__bar"><i data-mod-bar=""></i></div></div>
+                        </div>
+                        <div class="bsa-mods__viewport">
+                            <ol class="bsa-mods__track">
+                                <li class="bsa-mcard"><div><span class="bsa-mcard__no">01</span><span class="bsa-mcard__ic"><i class="fa fa-user-circle-o" aria-hidden="true"></i></span><h3>Face recognition</h3><p>Enrol once, then match on the device. The face is held as a numeric embedding against the employee, never as a picture.</p></div></li>
+                                <li class="bsa-mcard"><div><span class="bsa-mcard__no">02</span><span class="bsa-mcard__ic"><i class="fa fa-credit-card" aria-hidden="true"></i></span><h3>NFC cards and tags</h3><p>For gloved hands, shared kiosks and anyone who would rather not be scanned. A tag maps to exactly one employee.</p></div></li>
+                                <li class="bsa-mcard"><div><span class="bsa-mcard__no">03</span><span class="bsa-mcard__ic"><i class="fa fa-map-marker" aria-hidden="true"></i></span><h3>Geofencing</h3><p>Switch it on and draw it as a circle with a radius or as a polygon. Every punch stores the coordinates it was taken at.</p></div></li>
+                                <li class="bsa-mcard"><div><span class="bsa-mcard__no">04</span><span class="bsa-mcard__ic"><i class="fa fa-wifi" aria-hidden="true"></i></span><h3>Works offline</h3><p>Punches are cached on the handset and sent when the connection returns, so a dead spot at the gate costs you nothing.</p></div></li>
+                                <li class="bsa-mcard"><div><span class="bsa-mcard__no">05</span><span class="bsa-mcard__ic"><i class="fa fa-list-alt" aria-hidden="true"></i></span><h3>Immutable audit log</h3><p>Every attempt, successful or refused, with the method, confidence, device, IP and the reason it failed.</p></div></li>
+                                <li class="bsa-mcard"><div><span class="bsa-mcard__no">06</span><span class="bsa-mcard__ic"><i class="fa fa-calendar" aria-hidden="true"></i></span><h3>Attendance reports</h3><p>Records land on hr.attendance, so Odoo's worked hours, reports and payroll read them without a second integration.</p></div></li>
+                                <li class="bsa-mcard"><div><span class="bsa-mcard__no">07</span><span class="bsa-mcard__ic"><i class="fa fa-mobile" aria-hidden="true"></i></span><h3>Two apps, one system</h3><p>An admin kiosk build for enrolment and identification, and an employee self-service build. They install side by side.</p></div></li>
+                                <li class="bsa-mcard"><div><span class="bsa-mcard__no">08</span><span class="bsa-mcard__ic"><i class="fa fa-code" aria-hidden="true"></i></span><h3>REST API</h3><p>Authentication, employees, attendance, enrolment and geofence over <b>/api/v1</b>, with a bearer token per device.</p></div></li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="faq" class="bsa-faqx" data-bsa-faq="" aria-labelledby="bsa-faq-h">
+                    <div class="bsa-wrap">
+                        <div class="bsa-faqx__head">
+                            <p class="bsa-eyebrow">What HR asks first</p>
+                            <h2 id="bsa-faq-h" class="bsa-h2">Frequently asked <em>questions</em></h2>
+                            <p class="bsa-faqx__lead">Every question is a badge. Tap one on the reader and the answer is logged, the same way a punch is.</p>
+                        </div>
+                        <div class="bsa-faqx__grid">
+                            <div class="bsa-wall" role="tablist" aria-orientation="vertical" aria-label="Questions">
+                                <button type="button" class="bsa-tag is-active" role="tab" id="bsa-faq-q1" aria-controls="bsa-faq-a1" aria-selected="true" tabindex="0">
+                                    <span class="bsa-tag__clip" aria-hidden="true"></span>
+                                    <span class="bsa-tag__card">
+                                        <span class="bsa-tag__photo" aria-hidden="true"><b>01</b></span>
+                                        <span class="bsa-tag__txt"><small>HR question</small><span class="bsa-tag__q">What is Smart Attendance?</span></span>
+                                        <span class="bsa-tag__chip" aria-hidden="true"></span>
+                                    </span>
+                                </button>
+                                <button type="button" class="bsa-tag" role="tab" id="bsa-faq-q2" aria-controls="bsa-faq-a2" aria-selected="false" tabindex="-1">
+                                    <span class="bsa-tag__clip" aria-hidden="true"></span>
+                                    <span class="bsa-tag__card">
+                                        <span class="bsa-tag__photo" aria-hidden="true"><b>02</b></span>
+                                        <span class="bsa-tag__txt"><small>HR question</small><span class="bsa-tag__q">Are photos stored?</span></span>
+                                        <span class="bsa-tag__chip" aria-hidden="true"></span>
+                                    </span>
+                                </button>
+                                <button type="button" class="bsa-tag" role="tab" id="bsa-faq-q3" aria-controls="bsa-faq-a3" aria-selected="false" tabindex="-1">
+                                    <span class="bsa-tag__clip" aria-hidden="true"></span>
+                                    <span class="bsa-tag__card">
+                                        <span class="bsa-tag__photo" aria-hidden="true"><b>03</b></span>
+                                        <span class="bsa-tag__txt"><small>HR question</small><span class="bsa-tag__q">Does it work offline?</span></span>
+                                        <span class="bsa-tag__chip" aria-hidden="true"></span>
+                                    </span>
+                                </button>
+                                <button type="button" class="bsa-tag" role="tab" id="bsa-faq-q4" aria-controls="bsa-faq-a4" aria-selected="false" tabindex="-1">
+                                    <span class="bsa-tag__clip" aria-hidden="true"></span>
+                                    <span class="bsa-tag__card">
+                                        <span class="bsa-tag__photo" aria-hidden="true"><b>04</b></span>
+                                        <span class="bsa-tag__txt"><small>HR question</small><span class="bsa-tag__q">Check in from anywhere?</span></span>
+                                        <span class="bsa-tag__chip" aria-hidden="true"></span>
+                                    </span>
+                                </button>
+                                <button type="button" class="bsa-tag" role="tab" id="bsa-faq-q5" aria-controls="bsa-faq-a5" aria-selected="false" tabindex="-1">
+                                    <span class="bsa-tag__clip" aria-hidden="true"></span>
+                                    <span class="bsa-tag__card">
+                                        <span class="bsa-tag__photo" aria-hidden="true"><b>05</b></span>
+                                        <span class="bsa-tag__txt"><small>HR question</small><span class="bsa-tag__q">Stopping buddy punching</span></span>
+                                        <span class="bsa-tag__chip" aria-hidden="true"></span>
+                                    </span>
+                                </button>
+                                <button type="button" class="bsa-tag" role="tab" id="bsa-faq-q6" aria-controls="bsa-faq-a6" aria-selected="false" tabindex="-1">
+                                    <span class="bsa-tag__clip" aria-hidden="true"></span>
+                                    <span class="bsa-tag__card">
+                                        <span class="bsa-tag__photo" aria-hidden="true"><b>06</b></span>
+                                        <span class="bsa-tag__txt"><small>HR question</small><span class="bsa-tag__q">A separate admin app?</span></span>
+                                        <span class="bsa-tag__chip" aria-hidden="true"></span>
+                                    </span>
+                                </button>
+                                <button type="button" class="bsa-tag" role="tab" id="bsa-faq-q7" aria-controls="bsa-faq-a7" aria-selected="false" tabindex="-1">
+                                    <span class="bsa-tag__clip" aria-hidden="true"></span>
+                                    <span class="bsa-tag__card">
+                                        <span class="bsa-tag__photo" aria-hidden="true"><b>07</b></span>
+                                        <span class="bsa-tag__txt"><small>HR question</small><span class="bsa-tag__q">Replace Odoo attendance?</span></span>
+                                        <span class="bsa-tag__chip" aria-hidden="true"></span>
+                                    </span>
+                                </button>
+                            </div>
+                            <div class="bsa-reader">
+                                <div class="bsa-reader__screen">
+                                    <div class="bsa-reader__bar"><span><i class="bsa-reader__live"></i>Reader, main gate</span><span class="bsa-reader__state" data-reader-state="">Verified</span></div>
+                                    <div class="bsa-reader__panels">
+                                    <div class="bsa-reader__panel is-active" role="tabpanel" id="bsa-faq-a1" aria-labelledby="bsa-faq-q1">
+                                        <h3>What is BizNav Smart Attendance?</h3>
+                                        <p>BizNav Smart Attendance is an Android app and an Odoo module that record staff attendance by face recognition or NFC card. Each punch is written into Odoo HR Attendance with the method, confidence score, device and location.</p>
+                                    </div>
+                                    <div class="bsa-reader__panel" role="tabpanel" id="bsa-faq-a2" aria-labelledby="bsa-faq-q2">
+                                        <h3>Are employee photographs stored anywhere?</h3>
+                                        <p>No. Enrolment converts the face into a numeric embedding, a list of numbers held against the employee record. The original image is not kept, and an embedding cannot be turned back into a photograph.</p>
+                                    </div>
+                                    <div class="bsa-reader__panel" role="tabpanel" id="bsa-faq-a3" aria-labelledby="bsa-faq-q3">
+                                        <h3>Does it work without a network connection?</h3>
+                                        <p>Yes. Punches are cached on the device and sent to Odoo when the connection returns, so a dropped signal at the gate does not cost you the record.</p>
+                                    </div>
+                                    <div class="bsa-reader__panel" role="tabpanel" id="bsa-faq-a4" aria-labelledby="bsa-faq-q4">
+                                        <h3>Can staff check in from anywhere?</h3>
+                                        <p>Only where you allow it. Geofencing can be switched on and drawn as a circle with a radius, or as a polygon, and each attendance record stores the latitude and longitude it was taken at.</p>
+                                    </div>
+                                    <div class="bsa-reader__panel" role="tabpanel" id="bsa-faq-a5" aria-labelledby="bsa-faq-q5">
+                                        <h3>How do you stop one employee punching for another?</h3>
+                                        <p>A face or card has to be presented for every punch, and every attempt is appended to an immutable biometric log with the method, confidence score, device id and the reason for any failure.</p>
+                                    </div>
+                                    <div class="bsa-reader__panel" role="tabpanel" id="bsa-faq-a6" aria-labelledby="bsa-faq-q6">
+                                        <h3>Is there a separate app for employees and administrators?</h3>
+                                        <p>Yes. The admin build runs as a shared kiosk for enrolment and identification, and the employee build is self-service for a personal phone. They install side by side on the same device.</p>
+                                    </div>
+                                    <div class="bsa-reader__panel" role="tabpanel" id="bsa-faq-a7" aria-labelledby="bsa-faq-q7">
+                                        <h3>Does it replace Odoo attendance or sit on top of it?</h3>
+                                        <p>It sits on top. The module extends hr.attendance and hr.employee, so existing Odoo attendance reports, worked hours and payroll continue to read the same records.</p>
+                                    </div>
+                                    </div>
+                                    <div class="bsa-reader__log"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.4l2.9 2.9 6.1-6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Logged <b data-reader-time="">09:00:00</b>, NFC, question <b data-reader-no="">01</b> of 07</span></div>
+                                </div>
+                                <div class="bsa-reader__pad">
+                                    <span class="bsa-reader__waves" aria-hidden="true"><i></i><i></i><i></i></span>
+                                    <span class="bsa-reader__dock" aria-hidden="true"><b data-dock-no="">01</b><span data-dock-q="">What is Smart Attendance?</span></span>
+                                    <span class="bsa-reader__hint" aria-hidden="true">Tap a badge</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+        <section class="bsx-more" aria-labelledby="bsx-more-h">
+            <div class="bsx-wrap">
+                <div class="bsx-more__head">
+                    <p class="bsx-eyebrow">More from BizNav</p>
+                    <h2 id="bsx-more-h" class="bsx-h2">Other industries we run <em>on Odoo</em></h2>
+                    <p class="bsx-more__lead">Each one is built the same way: one system for the whole business, made for how that industry really works.</p>
+                </div>
+                <ul class="bsx-more__grid">
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-school.html">
+                                <i aria-hidden="true" class="fa fa-graduation-cap bsx-more__ic"></i>
+                                <b>School Management</b>
+                                <span>Admissions, fees, exams and hostels</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-hotel.html">
+                                <i aria-hidden="true" class="fa fa-bed bsx-more__ic"></i>
+                                <b>Hotel Management</b>
+                                <span>Reservations, front desk and guest folios</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-salon.html">
+                                <i aria-hidden="true" class="fa fa-scissors bsx-more__ic"></i>
+                                <b>Salon Management</b>
+                                <span>Bookings, stylists and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-gym.html">
+                                <i aria-hidden="true" class="fa fa-heartbeat bsx-more__ic"></i>
+                                <b>Gym Management</b>
+                                <span>Members, classes and QR check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-storeops.html">
+                                <i aria-hidden="true" class="fa fa-shopping-basket bsx-more__ic"></i>
+                                <b>StoreOps</b>
+                                <span>Petrol stations and convenience stores</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carwash.html">
+                                <i aria-hidden="true" class="fa fa-car bsx-more__ic"></i>
+                                <b>Car Wash Management</b>
+                                <span>Bays, live queue, QC and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-travel.html">
+                                <i aria-hidden="true" class="fa fa-plane bsx-more__ic"></i>
+                                <b>Tour and Travel</b>
+                                <span>Departures, suppliers and agencies</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-construction.html">
+                                <i aria-hidden="true" class="fa fa-building bsx-more__ic"></i>
+                                <b>Construction Management</b>
+                                <span>BOQ, tenders, site progress and progress claims</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-lawfirm.html">
+                                <i aria-hidden="true" class="fa fa-balance-scale bsx-more__ic"></i>
+                                <b>Law Firm Management</b>
+                                <span>Matters, hearings, billing and a client portal</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carloan.html">
+                                <i aria-hidden="true" class="fa fa-credit-card bsx-more__ic"></i>
+                                <b>Car Loan Management</b>
+                                <span>Applications, credit checks, approval and instalments</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-restaurant.html">
+                                <i aria-hidden="true" class="fa fa-cutlery bsx-more__ic"></i>
+                                <b>Restaurant Management</b>
+                                <span>Tables, kitchen display and recipe stock</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                </ul>
+            </div>
+        </section>
+                <section id="contact" class="bsa-cta" aria-labelledby="bsa-cta-h">
+                    <div class="bsa-wrap bsa-cta__grid">
+                        <div class="bsa-cta__copy">
+                            <h2 id="bsa-cta-h">Put the register away for good.</h2>
+                            <p>Talk to BizNav about a walkthrough of Smart Attendance, set up against your own Odoo with your sites, shifts and kiosks.</p>
+                            <div class="bsa-cta__actions">
+                                <a href="contact.html" class="bsa-btn bsa-btn--primary">Contact Us <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                            </div>
+                            <p class="bsa-cta__email">Or write to us directly at
+                                <a href="contact.html">our team</a>
+                            </p>
+                            <p class="bsa-cta__more">Check out
+                                <a href="apps.html">BizNav's best work in our portfolio</a>.
+                            </p>
+                        </div>
+                        <div class="bsa-badge" aria-hidden="true">
+                            <div class="bsa-badge__card">
+                                <div class="bsa-badge__top"><span>Attendance pass</span><span class="bsa-badge__ok">On shift</span></div>
+                                <div class="bsa-badge__face"><i class="fa fa-user" aria-hidden="true"></i></div>
+                                <div class="bsa-badge__rows">
+                                    <div><small>Method</small><strong>Face · 0.94</strong></div>
+                                    <div><small>In</small><strong>09:02</strong></div>
+                                    <div><small>Device</small><strong>KIOSK-01</strong></div>
+                                </div>
+                                <span class="bsa-badge__strip"></span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </div>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-white.svg" alt="BizNav"><p style="font-size:14px;max-width:280px">Business &amp; digital navigation. We help organisations find direction in digital chaos — business logic leads, technology follows.</p></div>
 <div><h6>Services</h6><a href="erp.html">ERP — Odoo</a><a href="osapp.html">OsApp</a><a href="apps.html">Industry apps</a><a href="services.html">AI &amp; Automation</a></div>
@@ -410,4 +965,4 @@ if(sw){const msgs={sl:'Slovenska različica bo pripravljena v polni izvedbi — 
 document.querySelectorAll('.sched').forEach(s=>{const rows=s.querySelectorAll('.row');let i=0;
  setInterval(()=>{if(i<rows.length){rows[i++].classList.add('ok')}else{rows.forEach(r=>r.classList.remove('ok'));i=0}},1400)});
 });
-</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script></body></html>
+</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script><script src="assets/gren/js/gren_runtime.js"></script><script src="assets/gren/js/bsi_page_cursors.js"></script><script src="assets/gren/js/bsx_premium.js"></script><script src="assets/gren/js/bsi_attendance_web_page.js"></script><script>GrenRuntime.mount()</script></body></html>

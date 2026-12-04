@@ -1,9 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Car Loan — BizNav industry app</title><meta name="description" content="Car Loan on Odoo, delivered the BizNav way: analysis first, then a phased implementation.">
+<title>Car Loan Management — BizNav industry app</title><meta name="description" content="Car loan and hire purchase software on Odoo: enquiries, KYC documents with IC number checks, a credit bureau soft pull, DSR eligibility, bank approval, dealer commission and instalment schedules.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
 :root{--bg:#0A101B;--bg2:#0D1420;--navy:#141E2D;--card:#111a28;--ink:#EAF0F7;--mut:#9AA8BA;--line:rgba(255,255,255,.09);
 --teal:#00C2BE;--sky:#7FB2D6;--coral:#FF6F67;--amber:#F5B04C;--green:#3FC97C;--violet:#A585D1;--slate:#6F93AF;
@@ -302,67 +303,746 @@ nav .links .mega .allrow a{display:inline-flex;font-weight:700;color:#54768E}
 .appgrid .ico{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(84,118,142,.1);color:#54768E;border-radius:9px;margin-bottom:14px}
 .devrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .devrow span{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#575757}
-</style></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
-<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
-<style>/* APPDETAIL v1 */
-.factrow .card{padding:22px 22px}
-.factrow h3{margin:0 0 6px;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:#54768E}
-.factrow p{margin:0;font-size:15px}
-.fgrid .card h3{margin:0 0 8px;font-size:17px}
-.fgrid .card p{margin:0 0 10px;font-size:14.5px}
-.wfsteps{max-width:660px;margin:0 auto;display:grid;gap:0;text-align:left}
-.wfstep{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.wfstep:last-child{border-bottom:none}
-.wfn{flex:0 0 32px;height:32px;border-radius:50%;background:#141E2D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.wfstep h4{margin:2px 0 4px;font-size:16px}
-.wfstep p{margin:0;color:var(--mut);font-size:14.5px}
-.qa{max-width:720px;margin:0 auto;text-align:left}
-.qa .qaq{border-top:1px solid var(--line);padding:18px 0}
-.qa .qaq:first-child{border-top:none}
-.qa h4{margin:0 0 6px;font-size:16.5px}
-.qa p{margin:0;color:var(--mut);font-size:14.5px}
-.otherapps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.otherapps a{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#141E2D}
-.otherapps a:hover{border-color:#54768E;color:#54768E}
+
+/* GREN v10 — neutralise the BizNav shell's element rules inside the app content
+   (equal specificity, later in the cascade; every page rule carries a class so still wins) */
+.gren{padding-top:70px;background:#fff;color:#141E2D;font-family:'Work Sans',system-ui,sans-serif;line-height:1.5;font-size:16px}
+:where(.gren) section{padding:0;position:revert}
+:where(.gren) h1,:where(.gren) h2,:where(.gren) h3,:where(.gren) h4,:where(.gren) h5,:where(.gren) h6{margin:0 0 .5rem;font-weight:500;line-height:1.2;letter-spacing:normal;color:inherit}
+:where(.gren) p{margin:0 0 1rem;color:inherit}
+:where(.gren) ul,:where(.gren) ol{padding-left:2rem;margin:0 0 1rem}
+:where(.gren) dl{margin:0 0 1rem}:where(.gren) dd{margin:0 0 .5rem}
+:where(.gren) img,:where(.gren) svg{display:revert;vertical-align:middle}
+:where(.gren) img{max-width:100%}
+:where(.gren) a{color:#54768E;text-decoration:none}
+:where(.gren) label{display:inline-block;font-size:inherit;font-weight:inherit;color:inherit;margin:0}
+:where(.gren) summary{display:list-item;padding:0;font-size:inherit;font-weight:inherit;justify-content:normal}
+:where(.gren) summary::after{content:none}
+:where(.gren) details p{padding:0;font-size:inherit}
+:where(.gren) input,:where(.gren) select,:where(.gren) textarea,:where(.gren) button{font:inherit;margin:0}
+:where(.gren) button{cursor:pointer}
+:where(.gren) .btn{display:inline-block;padding:.5rem 1rem;border-radius:9px;font-weight:600;line-height:1.5;text-align:center;border:1px solid transparent;cursor:pointer;gap:normal;box-shadow:none}
+:where(.gren) .btn-lg{padding:.75rem 1.5rem;font-size:1.1rem}
+.gren .container{width:100%;max-width:1320px;margin:0 auto;padding:0 12px}
+.gren .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 </style>
-<section class="hero" style="min-height:58vh"><div class="wrap"><div>
-<div class="chip sky" data-rv>Industry app · Car Loan</div>
-<h1 class="h1" data-rv>Application to<br><span class='gx'>final instalment.</span></h1>
-<p class="lead" data-rv style="font-size:18px;margin:24px 0 32px;max-width:580px">Loan origination, credit checks, approvals, instalment schedules, collections and dealer commissions — the whole lending book in one system.</p>
-<div class="btns" data-rv><a class="btn primary" href="contact.html">Book a free consultation</a><a class="btn ghost" href="apps.html">All apps</a></div>
-</div></div></section>
+<link rel="stylesheet" href="assets/gren/css/carloan.css"></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
+<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html" class="on">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
+<div class="gren">
+                    
+            <div id="wrap" class="bcl" data-bsx-premium="">
 
-<section><div class="wrap"><div class="grid g3 factrow appgrid"><div class="card" data-rv><h3>Access</h3><p>Browser-based for branches and head office.</p></div><div class="card" data-rv><h3>Used by</h3><p>Loan officers, credit team, collections and accounts.</p></div><div class="card" data-rv><h3>Accounting</h3><p>Disbursements, instalments and penalties post automatically.</p></div></div></div></section>
+                
+                <section id="loan-hero" class="bcl-stage" data-bcl-hero="" data-loan3d-url="assets/gren/lib/bsi_carloan3d/carloan3d.js" aria-labelledby="bcl-h1">
+                    <div class="bcl-stage__sticky">
+                        <p class="visually-hidden">Animation: a bright miniature town floats over the page with a car dealer's showroom, the loan desk, a credit bureau mast, a bank and the customer's home. The customer applies for the new SUV on the showroom turntable and five documents fly to the loan desk, where each one is ticked as verified. The bureau mast beams a score of 720 to a gauge above the 650 threshold and eligibility is confirmed. The bank approves RM70,920 at 5.5% for 60 months, a commission coin goes to the dealer, the funds follow and the car drives out of the showroom. At home, sixty instalment squares fill one by one until the loan is closed.</p>
+                        <div class="bcl-stage__poster" aria-hidden="true"></div>
+                        <div class="bcl-stage__canvas" data-bcl-canvas="" aria-hidden="true"></div>
+                        <div class="bcl-stage__scrim" aria-hidden="true"></div>
+                        <div class="bcl-chips" aria-hidden="true">
+                            <div class="bcl-chip" data-chip="enquiry"><span class="bcl-chip__pill"><b>Lead Captured</b><span>City 1.5 V · <em>RM88,650</em> on-road</span></span><i class="bcl-chip__stem"></i><i class="bcl-chip__dot"></i></div>
+                            <div class="bcl-chip" data-chip="docs"><span class="bcl-chip__pill"><b>Required documents</b><span><em data-chip-v="docs">0</em> of 5 verified</span></span><i class="bcl-chip__stem"></i><i class="bcl-chip__dot"></i></div>
+                            <div class="bcl-chip" data-chip="credit"><span class="bcl-chip__pill"><b>Bureau soft pull</b><span>score <em data-chip-v="score">720</em> · threshold 650</span></span><i class="bcl-chip__stem"></i><i class="bcl-chip__dot"></i></div>
+                            <div class="bcl-chip" data-chip="bank"><span class="bcl-chip__pill"><b>Lender Approved</b><span><em>RM70,920</em> · 5.5% · 60 months</span></span><i class="bcl-chip__stem"></i><i class="bcl-chip__dot"></i></div>
+                            <div class="bcl-chip" data-chip="emi"><span class="bcl-chip__pill"><b>Instalment RM1,354.65</b><span><em data-chip-v="paid">0</em> of 60 paid</span></span><i class="bcl-chip__stem"></i><i class="bcl-chip__dot"></i></div>
+                        </div>
+                        <div class="bcl-stage__layer">
+                            <div class="bcl-wrap">
+                                <div class="bcl-stage__intro">
+                                    <ul class="bcl-tags" aria-label="Built for">
+                                        <li class="is-main"><span class="bcl-tags__dot" aria-hidden="true"></span><span>Car loan management</span></li>
+                                        <li>Loan desks</li><li>Car dealers</li><li>Banks and finance companies</li>
+                                    </ul>
+                                    <h1 id="bcl-h1">Car loans, from <em>enquiry to closure</em></h1>
+                                    <p class="bcl-lead">BizNav Car Loan Management is car loan management and loan origination software on Odoo 19: website enquiries and dealer listings, KYC documents with IC number checks, a credit bureau soft pull, DSR eligibility, bank submissions, dealer commission, instalment schedules, invoices and overdue follow-up.</p>
+                                    <div class="bcl-stage__ctas">
+                                        <a class="bcl-btn bcl-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                                        <a class="bcl-btn bcl-btn--ghost" href="#emi-schedule">Work out an instalment <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                                    </div>
+                                    <ul class="bcl-stage__stats" aria-label="At a glance">
+                                        <li><strong>11</strong><span>loan stages, each one gated</span></li>
+                                        <li><strong>5</strong><span>required documents on every loan</span></li>
+                                        <li><strong>60</strong><span>instalments built the moment you disburse</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bcl-stage__layer bcl-stage__layer--caps">
+                            <div class="bcl-wrap">
+                                <h2 class="visually-hidden">One car loan through the platform</h2>
+                                <div class="bcl-caps">
+                                    <article class="bcl-cap"><div class="bcl-cap__meta"><span>Apply</span><span>01 / 05</span></div><h3>One enquiry, one loan file</h3><p>A website enquiry becomes a CRM lead and a loan application in Lead Captured. Applying from the car's page caps the amount at the on-road price, records credit check consent and moves the loan to KYC Submitted.</p></article>
+                                    <article class="bcl-cap"><div class="bcl-cap__meta"><span>KYC</span><span>02 / 05</span></div><h3>Five documents, each checked</h3><p>MyKad (IC), driving licence, address proof, salary slip and bank statement are required on every loan. Operations verify each file, and the IC number can be checked through the KYC API before Verify Documents.</p></article>
+                                    <article class="bcl-cap"><div class="bcl-cap__meta"><span>Credit</span><span>03 / 05</span></div><h3>A soft pull, then eligibility</h3><p>With consent and an IC number on file, the bureau soft pull logs the score. Under the 650 threshold the loan is escalated as Urgent; above it, Operations set the eligibility amount and confirm it.</p></article>
+                                    <article class="bcl-cap"><div class="bcl-cap__meta"><span>Approval</span><span>04 / 05</span></div><h3>The bank decides, the dealer earns</h3><p>The bank submission is approved at RM70,920, 5.5% for 60 months, and copied onto the loan. The dealer's 1.5% commission is drafted, and Disburse builds the instalment schedule.</p></article>
+                                    <article class="bcl-cap"><div class="bcl-cap__meta"><span>Repay</span><span>05 / 05</span></div><h3>Sixty instalments down to zero</h3><p>Each instalment of RM1,354.65 is invoiced two days before it is due, and unpaid ones past their date are flagged overdue every day. At zero outstanding the loan closes and locks.</p></article>
+                                </div>
+                            </div>
+                        </div>
+                        <ol class="bcl-crumbs" aria-label="Loan stages">
+                            <li>Apply</li>
+                            <li>KYC</li>
+                            <li>Credit</li>
+                            <li>Approval</li>
+                            <li>Repay</li>
+                        </ol>
+                        <div class="bcl-ticker" aria-hidden="true">
+                            <div class="bcl-ticker__live"><i></i><span>Stage</span></div>
+                            <strong data-tick-stage="">Lead Captured</strong>
+                            <span class="bcl-ticker__txt" data-tick-next="">Upload required KYC files, then click Submit KYC.</span>
+                            <a class="bcl-ticker__cta" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                        <div class="bcl-stage__hint" aria-hidden="true"><span class="bcl-mouse"><span></span></span>Scroll to follow the loan</div>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip" data-rv>Everyday features</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">What the team uses daily</h2>
-<p data-rv style="margin:0;color:var(--mut)">The registers and records the team touches every day — in one database instead of separate spreadsheets.</p></div>
-<div class="grid g3 fgrid"><div class="card" data-rv><h3>Applications</h3><p>Applicant, vehicle and requested terms captured once at the dealer or branch.</p><p class="cap" style="margin:0">Used by: Loan officers</p></div><div class="card" data-rv><h3>Credit evaluation</h3><p>Documents and checks recorded against the application with a clear verdict.</p><p class="cap" style="margin:0">Used by: Credit team</p></div><div class="card" data-rv><h3>Approval workflow</h3><p>Applications move draft → evaluated → approved with authority limits.</p><p class="cap" style="margin:0">Used by: Credit managers</p></div><div class="card" data-rv><h3>Instalment schedules</h3><p>Tenure, rate and schedule generated per loan; every due date known.</p><p class="cap" style="margin:0">Used by: Operations</p></div><div class="card" data-rv><h3>Collections</h3><p>Due and overdue instalments as a worked list with promises and follow-ups.</p><p class="cap" style="margin:0">Used by: Collections team</p></div><div class="card" data-rv><h3>Dealer commissions</h3><p>Commission per originated loan tracked and settled to dealers.</p><p class="cap" style="margin:0">Used by: Accounts</p></div></div></div></section>
+                
+                <section id="what-is-biznav-car-loan" class="bsx-ans" aria-labelledby="bcl-what-h">
+                    <div class="bsx-wrap bsx-ans__grid">
+                        <div class="bsx-ans__copy" data-reveal="">
+                            <p class="bsx-ans__tag"><b><i class="fa fa-check" aria-hidden="true"></i></b>Software for car-loan desks, dealers and lenders</p>
+                            <p class="bsx-eyebrow">The whole loan, on one system</p>
+                            <h2 id="bcl-what-h" class="bsx-h2">What is BizNav <em>Car Loan Management</em>?</h2>
+                            <p class="bsx-ans__lead">BizNav Car Loan Management is car-loan origination software built on Odoo 19 by BizNav. It takes a loan from the website enquiry or the dealer's listing, through KYC, the credit check, eligibility and the bank's approval, to disbursement, sixty monthly instalments and closure, with dealer commission and accounting behind it.</p>
+                            <p>It is made for car-loan desks working with dealers and banks or finance companies. Customers apply and upload documents online, dealers list cars and follow their applications, operations move each file through gated stages, and accounts invoice the instalments and pay the dealers.</p>
+                            <a class="bsx-ans__link" href="#faq">The questions lenders ask first <i class="fa fa-arrow-down" aria-hidden="true"></i></a>
+                        </div>
+                        <dl class="bsx-bento">
+                            <div class="bsx-tile bsx-tile--hero" data-spot="" data-reveal=""><i class="fa fa-cubes" aria-hidden="true"></i><dt>Runs on</dt><dd>Odoo 19 Community, with CRM, Fleet, Accounting, Website and the customer portal</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-car" aria-hidden="true"></i><dt>Finances</dt><dd>New cars on their on-road price and used cars on their valuation</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-id-card-o" aria-hidden="true"></i><dt>Checks</dt><dd>KYC documents, IC numbers through a KYC API and a bureau soft pull</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-university" aria-hidden="true"></i><dt>Lenders</dt><dd>Bank submissions, approved amount, rate and tenure</dd></div>
+                            <div class="bsx-tile bsx-tile--wide" data-spot="" data-reveal=""><i class="fa fa-money" aria-hidden="true"></i><dt>Money</dt><dd>Instalment schedules, instalment invoices and payments, overdue follow-up and dealer commission bills</dd></div>
+                        </dl>
+                    </div>
+                </section>
 
-<section><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip sky" data-rv>Connected, not separate</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">Where departments meet</h2>
-<p data-rv style="margin:0;color:var(--mut)">The capabilities that link operations to accounting and management, instead of leaving each as its own island.</p></div>
-<div class="grid g3 appgrid"><div class="card" data-rv><div class="ico">€</div><h3 style="margin:0 0 8px;font-size:17px">Portfolio visibility</h3><p style="margin:0;font-size:14.5px">Outstanding, overdue and collected across the book — per branch, dealer and officer.</p></div><div class="card" data-rv><div class="ico">€</div><h3 style="margin:0 0 8px;font-size:17px">Collections as a pipeline</h3><p style="margin:0;font-size:14.5px">Every overdue instalment is someone's task with a history, not a line in a spreadsheet.</p></div><div class="card" data-rv><div class="ico">€</div><h3 style="margin:0 0 8px;font-size:17px">Clean accounting</h3><p style="margin:0;font-size:14.5px">Disbursement, instalment income and penalties post to the right accounts without re-entry.</p></div></div></div></section>
+                
+                <section id="loan-journey" class="bcl-line" data-bcl-line="" aria-labelledby="bcl-line-h">
+                    <div class="bcl-wrap">
+                        <div class="bcl-head2" data-reveal="">
+                            <div><p class="bcl-eyebrow">Eleven stages, each with a gate</p><h2 id="bcl-line-h" class="bcl-h2">Move a loan, and <em>hit the real guards</em></h2></div>
+                            <p class="bcl-head2__lead">These are the buttons on the loan form, with the checks the module runs behind each one. Untick something on the file and press the button: you get the same message an operations user would.</p>
+                        </div>
+                        <div class="bcl-line__grid">
+                            <ol class="bcl-line__map" data-line-map="" aria-label="Loan stages">
+                                <li data-st="0"><i></i><b>Lead Captured</b><span>10</span></li>
+                                <li data-st="1"><i></i><b>KYC Submitted</b><span>20</span></li>
+                                <li data-st="2"><i></i><b>Documents Verified</b><span>30</span></li>
+                                <li data-st="3"><i></i><b>Credit Checked</b><span>40</span></li>
+                                <li data-st="4"><i></i><b>Eligibility Confirmed</b><span>50</span></li>
+                                <li data-st="5"><i></i><b>Bank Submitted</b><span>60</span></li>
+                                <li data-st="6"><i></i><b>Lender Approved</b><span>70</span></li>
+                                <li data-st="7"><i></i><b>Disbursed</b><span>80</span></li>
+                                <li data-st="8"><i></i><b>Active Repayment</b><span>90</span></li>
+                                <li data-st="9" class="is-won"><i></i><b>Closed</b><span>100 · won</span></li>
+                                <li data-st="10" class="is-lost"><i></i><b>Lender Rejected</b><span>110 · lost</span></li>
+                            </ol>
+                            <div class="bcl-line__form">
+                                <div class="bcl-line__top"><span>LOAN/2026/00042 · 2025 Honda City 1.5 V</span><b data-line-stage="">Lead Captured</b><em data-line-lock="" hidden="hidden"><i class="fa fa-lock" aria-hidden="true"></i> Locked</em></div>
+                                <div class="bcl-line__btns" data-line-btns="" role="group" aria-label="Form buttons"></div>
+                                <p class="bcl-line__next"><span>What to do next</span><b data-line-next="">Upload required KYC files, then click Submit KYC.</b></p>
+                                <fieldset class="bcl-line__conds">
+                                    <legend>On the loan file</legend>
+                                    <label class="bcl-tg"><input type="checkbox" data-cond="docs"/><span>All five required documents submitted</span></label>
+                                    <label class="bcl-tg"><input type="checkbox" data-cond="consent" checked="checked"/><span>Customer gave credit check consent</span></label>
+                                    <label class="bcl-tg"><input type="checkbox" data-cond="elig"/><span>Eligibility Amount set on the Credit tab</span></label>
+                                    <label class="bcl-tg"><input type="checkbox" data-cond="lender" checked="checked"/><span>Lender selected</span></label>
+                                    <label class="bcl-tg"><input type="checkbox" data-cond="bank"/><span>Bank submission Approved, with an amount</span></label>
+                                    <label class="bcl-tg"><input type="checkbox" data-cond="emis"/><span>Every instalment paid</span></label>
+                                </fieldset>
+                                <p class="bcl-line__toast" data-line-toast="" role="status" aria-live="polite"></p>
+                                <ol class="bcl-line__chat" data-line-chat="" aria-label="Chatter"></ol>
+                                <button type="button" class="bcl-btn bcl-btn--line bcl-btn--sm" data-line-reset=""><i class="fa fa-undo" aria-hidden="true"></i> Start a new loan</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>How it works</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Application to closure</h2>
-<div class="wfsteps"><div class="wfstep" data-rv><div class="wfn">1</div><div><h4>Application</h4><p>The applicant and vehicle enter at the dealer or branch.</p></div></div><div class="wfstep" data-rv><div class="wfn">2</div><div><h4>Evaluation</h4><p>Credit checks and documents produce a verdict.</p></div></div><div class="wfstep" data-rv><div class="wfn">3</div><div><h4>Approval &amp; disbursal</h4><p>Approved terms generate the schedule; funds disburse.</p></div></div><div class="wfstep" data-rv><div class="wfn">4</div><div><h4>Instalments</h4><p>Payments reconcile against due dates; arrears surface for collections.</p></div></div><div class="wfstep" data-rv><div class="wfn">5</div><div><h4>Closure</h4><p>The final instalment closes the loan; the vehicle releases.</p></div></div></div></div></section>
+                
+                <section id="car-price-and-ltv" class="bcl-ltv" data-bcl-ltv="" aria-labelledby="bcl-ltv-h">
+                    <div class="bcl-wrap">
+                        <div class="bcl-head2" data-reveal="">
+                            <div><p class="bcl-eyebrow">New on-road, used on valuation</p><h2 id="bcl-ltv-h" class="bcl-h2">How much can a car <em>be financed for?</em></h2></div>
+                            <p class="bcl-head2__lead">Up to its ceiling: a new car's on-road price (ex-showroom plus road tax and registration plus insurance), or a used car's valuation rather than its asking price. Ask for more and the loan will not save, so pick a demo listing and try.</p>
+                        </div>
+                        <div class="bcl-ltv__grid">
+                            <div class="bcl-ltv__ctl">
+                                <div class="bcl-seg" role="radiogroup" aria-label="Vehicle category">
+                                    <button type="button" role="radio" aria-checked="true" class="is-on" data-cat="new">New car</button>
+                                    <button type="button" role="radio" aria-checked="false" data-cat="used">Used car</button>
+                                </div>
+                                <div class="bcl-ltv__cars" data-ltv-cars="" role="radiogroup" aria-label="Demo listings"></div>
+                                <label class="bcl-range"><span>Loan amount requested <b data-ltv-req-v="">RM88,650.00</b></span><input type="range" min="50" max="115" step="1" value="100" data-ltv-req="" aria-label="Loan amount requested, as a share of the ceiling"/></label>
+                                <label class="bcl-range"><span>Bank approved amount <b data-ltv-appr-v="">RM70,920.00</b></span><input type="range" min="40" max="100" step="1" value="80" data-ltv-appr="" aria-label="Bank approved amount, as a share of the car&#39;s value"/></label>
+                                <label class="bcl-tg"><input type="checkbox" data-ltv-ins=""/><span>Finance the insurance premium in the loan</span></label>
+                            </div>
+                            <div class="bcl-ltv__viz">
+                                <div class="bcl-tower" data-ltv-tower="" aria-hidden="true">
+                                    <div class="bcl-tower__stack" data-ltv-stack=""></div>
+                                    <i class="bcl-tower__mark bcl-tower__mark--req" data-ltv-mreq=""><span>requested</span></i>
+                                    <i class="bcl-tower__mark bcl-tower__mark--appr" data-ltv-mappr=""><span>approved</span></i>
+                                </div>
+                                <dl class="bcl-ltv__out">
+                                    <div><dt data-ltv-base-k="">On-road price (ceiling)</dt><dd data-ltv-base="">RM88,650.00</dd></div>
+                                    <div><dt>LTV</dt><dd data-ltv-ltv="">80.00%</dd></div>
+                                    <div><dt>Finance amount (instalment base)</dt><dd data-ltv-fin="">RM70,920.00</dd></div>
+                                    <div><dt>Paid upfront</dt><dd data-ltv-dp="">RM17,730.00</dd></div>
+                                </dl>
+                                <p class="bcl-ltv__msg" data-ltv-msg="" role="status" aria-live="polite"></p>
+                            </div>
+                        </div>
+                        <p class="bcl-note">Demo listings from the product: new cars carry ex-showroom 88%, road tax and registration 7% and insurance 3.5% of the list price; used cars a valuation at 92%. The demo approves 80% on new and 70% on used.</p>
+                    </div>
+                </section>
 
-<section><div class="wrap" style="text-align:center">
-<div class="chip sky" data-rv>Questions owners ask first</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Frequently asked</h2>
-<div class="qa"><div class="qaq" data-rv><h4>Credit bureau integration?</h4><p>Bureau connections are scoped per lender in the analysis phase; the evaluation workflow stands either way.</p></div><div class="qaq" data-rv><h4>Early settlement?</h4><p>Early settlement recalculates per your rules and closes the schedule cleanly.</p></div><div class="qaq" data-rv><h4>Repossession cases?</h4><p>Default cases carry their own status and history until resolution.</p></div></div></div></section>
+                
+                <section id="documents-and-kyc" class="bcl-docs" data-bcl-docs="" aria-labelledby="bcl-docs-h">
+                    <div class="bcl-wrap">
+                        <div class="bcl-head2 bcl-head2--light" data-reveal="">
+                            <div><p class="bcl-eyebrow bcl-eyebrow--light">Seven types, five required</p><h2 id="bcl-docs-h" class="bcl-h2 bcl-h2--light">The document file, <em>checked like Ops does</em></h2></div>
+                            <p class="bcl-head2__lead">Every new loan opens with its five required documents in Draft. Upload, submit, verify or reject them, and run the KYC API check in practice mode. Reject a required one late in the file and watch the loan roll back.</p>
+                        </div>
+                        <div class="bcl-docs__grid">
+                            <div class="bcl-folder">
+                                <div class="bcl-folder__top"><span>LOAN/2026/00042</span><b>Stage <em data-doc-stage="">KYC Submitted</em></b></div>
+                                <ul class="bcl-folder__list" data-doc-list="" role="listbox" aria-label="Documents"></ul>
+                                <div class="bcl-folder__foot">
+                                    <label class="bcl-tg bcl-tg--light"><input type="checkbox" data-doc-late=""/><span>The loan has already reached Credit Checked</span></label>
+                                    <button type="button" class="bcl-btn bcl-btn--primary bcl-btn--sm" data-doc-verify-all="">Verify Documents</button>
+                                </div>
+                            </div>
+                            <div class="bcl-doc" data-doc-card="">
+                                <div class="bcl-doc__head"><div><b data-doc-name="">MyKad (IC)</b><span data-doc-cat="">KYC · required</span></div><em class="bcl-state" data-doc-state="">Draft</em></div>
+                                <dl class="bcl-doc__meta">
+                                    <div><dt>KYC API check</dt><dd data-doc-check="">ic_number</dd></div>
+                                    <div><dt>Version</dt><dd data-doc-ver="">1</dd></div>
+                                    <div><dt>File</dt><dd data-doc-file="">none yet</dd></div>
+                                </dl>
+                                <p class="bcl-doc__k">Choose a file to upload</p>
+                                <div class="bcl-doc__files" role="group" aria-label="Files">
+                                    <button type="button" data-file="pdf">scan.pdf <small>1.2 MB</small></button>
+                                    <button type="button" data-file="png">photo.png <small>7.8 MB</small></button>
+                                    <button type="button" data-file="docx">form.docx <small>0.3 MB</small></button>
+                                </div>
+                                <label class="bcl-doc__pan" data-doc-pan=""><span>IC number on the customer</span><input type="text" maxlength="14" value="900101-14-5678" data-doc-pan-in="" spellcheck="false" autocomplete="off"/></label>
+                                <div class="bcl-doc__acts">
+                                    <button type="button" class="bcl-btn bcl-btn--line bcl-btn--sm" data-act="submit">Submit</button>
+                                    <button type="button" class="bcl-btn bcl-btn--line bcl-btn--sm" data-act="api">Verify via KYC API</button>
+                                    <button type="button" class="bcl-btn bcl-btn--ok bcl-btn--sm" data-act="verify">Verify</button>
+                                    <button type="button" class="bcl-btn bcl-btn--bad bcl-btn--sm" data-act="reject">Reject</button>
+                                </div>
+                                <ol class="bcl-doc__log" data-doc-log="" aria-live="polite" aria-label="Activity"></ol>
+                            </div>
+                        </div>
+                        <p class="bcl-note bcl-note--light">Practice mode is the module's local check: the IC number must follow the YYMMDD-PB-#### pattern, as in 900101-14-5678; other check types need a live provider or a manual Verify. Live mode calls your KYC provider's URL. The IC number is stored masked in the logs.</p>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>More industries</div>
-<h2 class="h2" data-rv style="margin:14px 0 26px">Other apps, built the same way</h2>
-<div class="otherapps" data-rv><a href="app-school.html">✎&nbsp; School Management</a><a href="app-hotel.html">⌂&nbsp; Hotel Management</a><a href="app-salon.html">✣&nbsp; Salon &amp; Spa</a><a href="app-attendance.html">◷&nbsp; Smart Attendance</a><a href="app-gym.html">◎&nbsp; Gym Management</a><a href="app-storeops.html">▣&nbsp; StoreOps — C-store &amp; Fuel</a><a href="app-carwash.html">⇄&nbsp; Car Wash</a><a href="app-travel.html">➤&nbsp; Tour &amp; Travel</a><a href="app-construction.html">⚒&nbsp; Construction</a><a href="app-lawfirm.html">§&nbsp; Law Firm</a><a href="app-restaurant.html">♨&nbsp; Restaurant</a></div>
-<p class="cap" style="margin:26px auto 0;max-width:560px">Example portfolio for this concept — the final BizNav app list and each app's scope are agreed together.</p></div></section>
-<section class="cta">
-<div class="ov"><div class="wrap"><img class="mark" src="assets/logo-white.svg" alt="BizNav" data-rv><h2 data-rv>Question not here?</h2><p data-rv style="max-width:540px;margin:16px auto 34px">Ask us directly — the intro consultation is free and without obligation.</p><div data-rv><a class="btn primary" href="contact.html">Book a free consultation</a></div></div></div></section>
+                
+                <section id="credit-bureau" class="bcl-bur" data-bcl-bur="" aria-labelledby="bcl-bur-h">
+                    <div class="bcl-wrap">
+                        <div class="bcl-head2" data-reveal="">
+                            <div><p class="bcl-eyebrow">Soft pull, logged and masked</p><h2 id="bcl-bur-h" class="bcl-h2">Run the bureau check, <em>see the escalation</em></h2></div>
+                            <p class="bcl-head2__lead">Run Credit Check needs the customer's consent and an IC number on the profile, and a score below the threshold escalates the loan as Urgent. Practice mode always returns 720; in live mode your bureau answers, played here by the slider.</p>
+                        </div>
+                        <div class="bcl-bur__grid">
+                            <div class="bcl-bur__ctl">
+                                <p class="bcl-k">Bureau</p>
+                                <div class="bcl-seg bcl-seg--wrap" role="radiogroup" aria-label="Bureau" data-bur-prov="">
+                                    <button type="button" role="radio" aria-checked="true" class="is-on" data-v="cibil">Bureau 1</button>
+                                    <button type="button" role="radio" aria-checked="false" data-v="crif">Bureau 2</button>
+                                    <button type="button" role="radio" aria-checked="false" data-v="experian">Bureau 3</button>
+                                </div>
+                                <p class="bcl-k">Mode</p>
+                                <div class="bcl-seg" role="radiogroup" aria-label="Mode" data-bur-mode="">
+                                    <button type="button" role="radio" aria-checked="true" class="is-on" data-v="sandbox">Practice (test score)</button>
+                                    <button type="button" role="radio" aria-checked="false" data-v="live">Live (real API)</button>
+                                </div>
+                                <label class="bcl-range" data-bur-live-wrap="" hidden="hidden"><span>Score the bureau returns <b data-bur-live-v="">612</b></span><input type="range" min="300" max="900" step="1" value="612" data-bur-live="" aria-label="Score the bureau returns"/></label>
+                                <label class="bcl-tg"><input type="checkbox" checked="checked" data-bur-consent=""/><span>Credit check consent on the application</span></label>
+                                <label class="bcl-tg"><input type="checkbox" checked="checked" data-bur-pan=""/><span>IC number saved on the customer</span></label>
+                                <label class="bcl-num"><span>Score threshold</span><input type="number" min="300" max="900" step="10" value="650" data-bur-thr="" aria-label="Score threshold"/></label>
+                                <button type="button" class="bcl-btn bcl-btn--primary" data-bur-run=""><i class="fa fa-search" aria-hidden="true"></i> Run Credit Check</button>
+                            </div>
+                            <div class="bcl-bur__gauge">
+                                <svg viewBox="0 0 320 190" class="bcl-gauge" aria-hidden="true">
+                                    <path class="bcl-gauge__bg" d="M30 170 A130 130 0 0 1 290 170"></path>
+                                    <path class="bcl-gauge__low" data-bur-low="" d=""></path>
+                                    <path class="bcl-gauge__ok" data-bur-ok="" d=""></path>
+                                    <line class="bcl-gauge__tick" data-bur-tick="" x1="0" y1="0" x2="0" y2="0"></line>
+                                    <g class="bcl-gauge__needle" data-bur-needle=""><line x1="160" y1="170" x2="160" y2="62"></line><circle cx="160" cy="170" r="9"></circle></g>
+                                    <text x="30" y="188" class="bcl-gauge__lim">300</text><text x="290" y="188" class="bcl-gauge__lim" text-anchor="end">900</text>
+                                </svg>
+                                <div class="bcl-bur__read"><b data-bur-score="">...</b><span data-bur-verdict="">Press Run Credit Check</span></div>
+                                <div class="bcl-bur__flags"><span data-bur-pri="">Priority Normal</span><span data-bur-esc="">Not escalated</span></div>
+                            </div>
+                            <div class="bcl-bur__log">
+                                <p class="bcl-k">Credit check log · request, as stored</p>
+                                <pre class="bcl-json" data-bur-json="" aria-live="polite">{ }</pre>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="eligibility" class="bcl-foir" data-bcl-foir="" aria-labelledby="bcl-foir-h">
+                    <div class="bcl-wrap">
+                        <div class="bcl-head2" data-reveal="">
+                            <div><p class="bcl-eyebrow">The eligibility engine</p><h2 id="bcl-foir-h" class="bcl-h2">What can this customer <em>afford each month?</em></h2></div>
+                            <p class="bcl-head2__lead">The debt service ratio (DSR) decides it: 40% of monthly income for salaried applicants and 35% otherwise, minus the instalments they already pay. That new instalment times 36 months is the recommended loan amount.</p>
+                        </div>
+                        <div class="bcl-foir__grid">
+                            <div class="bcl-foir__ctl">
+                                <div class="bcl-foir__people" role="radiogroup" aria-label="Demo customers" data-foir-people="">
+                                    <button type="button" role="radio" aria-checked="true" class="is-on" data-p="0"><b>Aisyah Rahman</b><span>Salaried · RM4,000</span></button>
+                                    <button type="button" role="radio" aria-checked="false" data-p="1"><b>Tan Wei Ming</b><span>Business · RM5,900</span></button>
+                                    <button type="button" role="radio" aria-checked="false" data-p="2"><b>Priya Nair</b><span>Self employed · RM5,000</span></button>
+                                    <button type="button" role="radio" aria-checked="false" data-p="3"><b>Muhammad Hafiz</b><span>Salaried · RM3,400</span></button>
+                                </div>
+                                <div class="bcl-seg" role="radiogroup" aria-label="Employment type" data-foir-emp="">
+                                    <button type="button" role="radio" aria-checked="true" class="is-on" data-v="salaried">Salaried</button>
+                                    <button type="button" role="radio" aria-checked="false" data-v="self_employed">Self Employed</button>
+                                    <button type="button" role="radio" aria-checked="false" data-v="business">Business</button>
+                                </div>
+                                <label class="bcl-range"><span>Monthly income <b data-foir-inc-v="">RM4,000</b></span><input type="range" min="1000" max="20000" step="100" value="4000" data-foir-inc="" aria-label="Monthly income"/></label>
+                                <label class="bcl-range"><span>Existing instalments each month <b data-foir-emi-v="">RM0</b></span><input type="range" min="0" max="8000" step="50" value="0" data-foir-emi="" aria-label="Existing instalments"/></label>
+                            </div>
+                            <div class="bcl-foir__out">
+                                <div class="bcl-pay" aria-hidden="true">
+                                    <i class="bcl-pay__e" data-foir-be=""></i><i class="bcl-pay__n" data-foir-bn=""></i><i class="bcl-pay__r"></i>
+                                    <span class="bcl-pay__cap" data-foir-cap="">DSR 40%</span>
+                                </div>
+                                <ul class="bcl-pay__key"><li class="e">existing instalments</li><li class="n">new instalment allowed</li><li class="r">rest of income</li></ul>
+                                <dl class="bcl-foir__kv">
+                                    <div><dt>Max new instalment</dt><dd data-foir-max="">RM1,600.00</dd></div>
+                                    <div class="is-big"><dt>Recommended amount <small>max instalment × 36</small></dt><dd data-foir-rec="">RM57,600.00</dd></div>
+                                </dl>
+                                <ol class="bcl-band" data-foir-band="" aria-label="Eligibility band">
+                                    <li data-b="not_eligible">Not Eligible<small>no room</small></li>
+                                    <li data-b="low">Low<small>under RM25,000</small></li>
+                                    <li data-b="medium">Medium<small>from RM25,000</small></li>
+                                    <li data-b="high">High<small>from RM60,000</small></li>
+                                </ol>
+                                <p class="bcl-foir__fit" data-foir-fit="" aria-live="polite"></p>
+                            </div>
+                        </div>
+                        <p class="bcl-note">On the loan itself, Operations type the Eligibility Amount on the Credit tab; Confirm Eligibility will not run without it. The bank's approved amount comes later, from the bank submission.</p>
+                    </div>
+                </section>
+
+                
+                <section id="emi-schedule" class="bcl-emi" data-bcl-emi="" aria-labelledby="bcl-emi-h">
+                    <div class="bcl-wrap">
+                        <div class="bcl-head2 bcl-head2--light" data-reveal="">
+                            <div><p class="bcl-eyebrow bcl-eyebrow--light">Reducing balance, to the sen</p><h2 id="bcl-emi-h" class="bcl-h2 bcl-h2--light">The instalment schedule, <em>row by row</em></h2></div>
+                            <p class="bcl-head2__lead">The same formula and rounding the module uses when you press Disburse: interest on the opening balance, the rest of the instalment to principal, and the last instalment absorbing what rounding leaves. Due dates fall one calendar month apart from disbursement.</p>
+                        </div>
+                        <div class="bcl-emi__grid">
+                            <div class="bcl-emi__ctl">
+                                <label class="bcl-range bcl-range--light"><span>Approved amount <b data-emi-p-v="">RM70,920</b></span><input type="range" min="5000" max="200000" step="10" value="70920" data-emi-p="" aria-label="Approved amount"/></label>
+                                <label class="bcl-range bcl-range--light"><span>Interest rate a year <b data-emi-r-v="">5.50%</b></span><input type="range" min="2" max="20" step="0.05" value="5.5" data-emi-r="" aria-label="Interest rate a year"/></label>
+                                <p class="bcl-k bcl-k--light">Tenure, months</p>
+                                <div class="bcl-seg bcl-seg--dark bcl-seg--wrap" role="radiogroup" aria-label="Tenure in months" data-emi-n="">
+                                    <button type="button" role="radio" aria-checked="false" data-v="12">12</button>
+                                    <button type="button" role="radio" aria-checked="false" data-v="24">24</button>
+                                    <button type="button" role="radio" aria-checked="false" data-v="36">36</button>
+                                    <button type="button" role="radio" aria-checked="false" data-v="48">48</button>
+                                    <button type="button" role="radio" aria-checked="true" class="is-on" data-v="60">60</button>
+                                    <button type="button" role="radio" aria-checked="false" data-v="72">72</button>
+                                    <button type="button" role="radio" aria-checked="false" data-v="84">84</button>
+                                </div>
+                                <label class="bcl-tg bcl-tg--light"><input type="checkbox" data-emi-ins=""/><span>Finance the RM3,150 insurance premium too</span></label>
+                                <div class="bcl-emi__big"><span>Monthly instalment</span><b data-emi-v="">RM1,354.65</b><small data-emi-fa="">on a finance amount of RM70,920.00</small></div>
+                                <dl class="bcl-emi__kv">
+                                    <div><dt>Total interest</dt><dd data-emi-int="">RM10,359.24</dd></div>
+                                    <div><dt>Total paid</dt><dd data-emi-tot="">RM81,279.00</dd></div>
+                                </dl>
+                            </div>
+                            <div class="bcl-emi__right">
+                                <svg class="bcl-emi__chart" viewBox="0 0 600 220" preserveAspectRatio="none" data-emi-chart="" aria-hidden="true">
+                                    <path class="bcl-emi__area" data-emi-area="" d=""></path>
+                                    <g data-emi-bars=""></g>
+                                </svg>
+                                <ul class="bcl-emi__legend"><li class="a">balance after each instalment</li><li class="i">interest in each instalment</li></ul>
+                                <div class="bcl-emi__table" tabindex="0" role="region" aria-label="Instalment schedule">
+                                    <table>
+                                        <thead><tr><th>No.</th><th>Due</th><th>Opening</th><th>Interest</th><th>Principal</th><th>Instalment</th><th>Closing</th></tr></thead>
+                                        <tbody data-emi-rows=""></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="bcl-note bcl-note--light">Disbursed on 30 Nov 2026 in this example. The website's instalment calculator on the car pages uses the same formula for its estimate.</p>
+                    </div>
+                </section>
+
+                
+                <section id="bank-and-sanction" class="bcl-bank" data-bcl-bank="" aria-labelledby="bcl-bank-h">
+                    <div class="bcl-wrap">
+                        <div class="bcl-head2" data-reveal="">
+                            <div><p class="bcl-eyebrow">The lender's answer</p><h2 id="bcl-bank-h" class="bcl-h2">From submission to <em>Lender Approved</em></h2></div>
+                            <p class="bcl-head2__lead">Submit to Bank opens a bank submission. Move it the way the lender answers, fill the approved amount, rate and tenure, then press Lender Approved once to copy the offer onto the loan, which also drafts the dealer's commission.</p>
+                        </div>
+                        <div class="bcl-bank__grid">
+                            <div class="bcl-slip">
+                                <div class="bcl-slip__top"><span>Bank submission</span><b>LOAN/2026/00042 / Lender</b></div>
+                                <ol class="bcl-slip__track" data-bk-track="">
+                                    <li data-s="draft">Draft</li><li data-s="submitted">Submitted</li><li data-s="under_review">Under Review</li><li data-s="docs_requested">Documents Requested</li><li data-s="approved">Approved</li><li data-s="rejected">Rejected</li>
+                                </ol>
+                                <div class="bcl-slip__fields">
+                                    <label><span>Approved amount</span><input type="number" min="0" step="10" value="70920" data-bk-amt=""/></label>
+                                    <label><span>Approved rate %</span><input type="number" min="0" step="0.05" value="5.5" data-bk-rate=""/></label>
+                                    <label><span>Approved tenure</span><input type="number" min="1" step="1" value="60" data-bk-ten=""/></label>
+                                </div>
+                                <div class="bcl-slip__btns" role="group" aria-label="Submission buttons">
+                                    <button type="button" class="bcl-btn bcl-btn--line bcl-btn--sm" data-bk="submit">Mark Submitted</button>
+                                    <button type="button" class="bcl-btn bcl-btn--line bcl-btn--sm" data-bk="review">Under Review</button>
+                                    <button type="button" class="bcl-btn bcl-btn--line bcl-btn--sm" data-bk="docs">Request Documents</button>
+                                    <button type="button" class="bcl-btn bcl-btn--ok bcl-btn--sm" data-bk="approve">Approve</button>
+                                    <button type="button" class="bcl-btn bcl-btn--bad bcl-btn--sm" data-bk="reject">Reject</button>
+                                    <button type="button" class="bcl-btn bcl-btn--line bcl-btn--sm" data-bk="reset">Reset</button>
+                                </div>
+                                <p class="bcl-slip__msg" data-bk-msg="" role="status" aria-live="polite"></p>
+                            </div>
+                            <div class="bcl-sanction">
+                                <div class="bcl-sanction__top"><span>Loan application</span><b data-bk-stage="">Bank Submitted</b></div>
+                                <dl class="bcl-sanction__kv">
+                                    <div><dt>Requested</dt><dd>RM88,650.00</dd></div>
+                                    <div><dt>Approved amount</dt><dd data-bk-l-amt="">-</dd></div>
+                                    <div><dt>Interest rate</dt><dd data-bk-l-rate="">5.5% (asked)</dd></div>
+                                    <div><dt>Tenure</dt><dd data-bk-l-ten="">60 months (asked)</dd></div>
+                                    <div><dt>Approval date</dt><dd data-bk-l-date="">-</dd></div>
+                                </dl>
+                                <button type="button" class="bcl-btn bcl-btn--primary" data-bk-apply=""><i class="fa fa-check" aria-hidden="true"></i> Lender Approved</button>
+                                <div class="bcl-sanction__com" data-bk-com="" hidden="hidden"><i class="fa fa-handshake-o" aria-hidden="true"></i><div><b data-bk-com-t="">Dealer commission drafted</b><span data-bk-com-s="">City Auto Hub · 1.5% · RM1,063.80</span></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="dealer-commission" class="bcl-com" data-bcl-com="" aria-labelledby="bcl-com-h">
+                    <div class="bcl-wrap">
+                        <div class="bcl-head2" data-reveal="">
+                            <div><p class="bcl-eyebrow">Rules, bills and payouts</p><h2 id="bcl-com-h" class="bcl-h2">The dealer's cut, <em>from rule to payment</em></h2></div>
+                            <p class="bcl-head2__lead">Each lender-approved loan looks for one active commission rule: right lender or any, amount inside its range, inside its dates, highest value first. The rule from the product's data is 1.5%; the other two are examples you can switch on.</p>
+                        </div>
+                        <div class="bcl-com__grid">
+                            <div class="bcl-rules">
+                                <table class="bcl-rules__t">
+                                    <thead><tr><th>Active</th><th>Rule</th><th>Lender</th><th>Range</th><th>Value</th></tr></thead>
+                                    <tbody data-com-rules="">
+                                        <tr data-r="0"><td><input type="checkbox" checked="checked" aria-label="Default rule active"/></td><td>Default Dealer Commission 1.5%</td><td>Any</td><td>from RM0, no limit</td><td>1.5%</td></tr>
+                                        <tr data-r="1"><td><input type="checkbox" aria-label="Flat rule active"/></td><td>Small loans, flat <small>example</small></td><td>Any</td><td>RM0 to RM25,000</td><td>RM300</td></tr>
+                                        <tr data-r="2"><td><input type="checkbox" aria-label="Lender rule active"/></td><td>Large loans, Lender 2 <small>example</small></td><td>Lender 2</td><td>from RM60,000</td><td>2%</td></tr>
+                                    </tbody>
+                                </table>
+                                <label class="bcl-range"><span>Approved amount <b data-com-amt-v="">RM70,920</b></span><input type="range" min="5000" max="150000" step="10" value="70920" data-com-amt="" aria-label="Approved amount"/></label>
+                                <div class="bcl-seg" role="radiogroup" aria-label="Lender" data-com-lender="">
+                                    <button type="button" role="radio" aria-checked="true" class="is-on" data-v="1">Lender 1</button>
+                                    <button type="button" role="radio" aria-checked="false" data-v="2">Lender 2</button>
+                                    <button type="button" role="radio" aria-checked="false" data-v="3">Lender 3</button>
+                                </div>
+                                <p class="bcl-rules__hit" data-com-hit="" aria-live="polite"></p>
+                            </div>
+                            <div class="bcl-bill">
+                                <ol class="bcl-bill__steps" data-com-steps=""><li data-s="draft">Draft</li><li data-s="invoiced">Invoiced</li><li data-s="paid">Paid</li></ol>
+                                <div class="bcl-bill__doc">
+                                    <div class="bcl-bill__hd"><b>Vendor bill</b><span data-com-bill="">not created yet</span></div>
+                                    <p>City Auto Hub</p>
+                                    <div class="bcl-bill__ln"><span data-com-ln="">Dealer commission COM/2026/00007 / Loan LOAN/2026/00042</span><b data-com-val="">RM1,063.80</b></div>
+                                    <i class="bcl-bill__stamp" data-com-stamp="">PAID</i>
+                                </div>
+                                <div class="bcl-bill__btns">
+                                    <button type="button" class="bcl-btn bcl-btn--primary bcl-btn--sm" data-com-act="confirm">Confirm</button>
+                                    <button type="button" class="bcl-btn bcl-btn--ok bcl-btn--sm" data-com-act="pay">Register payment</button>
+                                    <button type="button" class="bcl-btn bcl-btn--bad bcl-btn--sm" data-com-act="cancel">Cancel</button>
+                                    <button type="button" class="bcl-btn bcl-btn--line bcl-btn--sm" data-com-act="reset">Reset</button>
+                                </div>
+                                <p class="bcl-bill__msg" data-com-msg="" role="status" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="collections" class="bcl-col" data-bcl-col="" aria-labelledby="bcl-col-h">
+                    <div class="bcl-wrap">
+                        <div class="bcl-head2 bcl-head2--light" data-reveal="">
+                            <div><p class="bcl-eyebrow bcl-eyebrow--light">Invoices, overdue, payments</p><h2 id="bcl-col-h" class="bcl-h2 bcl-h2--light">Slide the calendar, <em>watch the crons work</em></h2></div>
+                            <p class="bcl-head2__lead">The last four instalments of a demo used-car loan: RM35,420 at 6.5% for 48 months, disbursed 30 Dec 2022. Move today's date. Instalments get their invoice two days before the due date, turn Overdue the day after it, and record how late they were paid.</p>
+                        </div>
+                        <div class="bcl-col__day">
+                            <label class="bcl-range bcl-range--light"><span>Today <b data-col-day-v="">30 Nov 2026</b></span><input type="range" min="0" max="110" step="1" value="71" data-col-day="" aria-label="Today&#39;s date"/></label>
+                        </div>
+                        <div class="bcl-col__grid">
+                            <ol class="bcl-col__emis" data-col-emis="" aria-label="Instalments 45 to 48"></ol>
+                            <div class="bcl-col__side">
+                                <div class="bcl-hook">
+                                    <p class="bcl-k bcl-k--light">Payment gateway webhook test</p>
+                                    <div class="bcl-seg bcl-seg--dark" role="radiogroup" aria-label="Event" data-hk-ev=""><button type="button" role="radio" aria-checked="true" class="is-on" data-v="payment.captured">payment.captured</button><button type="button" role="radio" aria-checked="false" data-v="payment.failed">payment.failed</button></div>
+                                    <div class="bcl-seg bcl-seg--dark" role="radiogroup" aria-label="Amount" data-hk-amt=""><button type="button" role="radio" aria-checked="true" class="is-on" data-v="full">Full instalment</button><button type="button" role="radio" aria-checked="false" data-v="short">RM10 short</button></div>
+                                    <div class="bcl-seg bcl-seg--dark" role="radiogroup" aria-label="Signature" data-hk-sig=""><button type="button" role="radio" aria-checked="true" class="is-on" data-v="ok">Valid signature</button><button type="button" role="radio" aria-checked="false" data-v="bad">Wrong signature</button></div>
+                                    <button type="button" class="bcl-btn bcl-btn--primary bcl-btn--sm" data-hk-send="">Send to the oldest unpaid instalment</button>
+                                    <pre class="bcl-json bcl-json--dark" data-hk-out="" aria-live="polite">{ }</pre>
+                                </div>
+                                <div class="bcl-col__close">
+                                    <button type="button" class="bcl-btn bcl-btn--ghost bcl-btn--sm" data-col-close="">Close Loan</button>
+                                    <span data-col-out="">Outstanding RM0.00</span>
+                                </div>
+                                <ol class="bcl-col__feed" data-col-feed="" aria-label="Chatter and activities" aria-live="polite"></ol>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="roles" class="bcl-roles" data-bcl-roles="" aria-labelledby="bcl-roles-h">
+                    <div class="bcl-wrap">
+                        <div class="bcl-head2" data-reveal="">
+                            <div><p class="bcl-eyebrow">Customers, dealers, operations, accounts</p><h2 id="bcl-roles-h" class="bcl-h2">Who can do what, <em>and what they are told</em></h2></div>
+                            <p class="bcl-head2__lead">Six kinds of user, one platform. Pick a cell: the matrix follows the module's groups, access rights and the checks written into its buttons, with the message each user sees when they are not allowed.</p>
+                        </div>
+                        <div class="bcl-roles__grid">
+                            <div class="bcl-mx" tabindex="0" role="region" aria-label="Access matrix">
+                                <table class="bcl-mx__t" data-role-mx="">
+                                    <thead><tr><th scope="col">Action</th><th scope="col">Customer</th><th scope="col">Dealer</th><th scope="col">Ops Executive</th><th scope="col">Ops Manager</th><th scope="col">Accounts</th><th scope="col">Admin</th></tr></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                            <div class="bcl-roles__out" data-role-out="" aria-live="polite">
+                                <i class="fa fa-check" aria-hidden="true" data-role-ic=""></i>
+                                <p class="bcl-k" data-role-who="">Dealer · Change the interest rate on a loan</p>
+                                <b data-role-v="">Blocked</b>
+                                <p data-role-msg="">Dealers cannot modify operational loan fields.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="owner-view" class="bcl-owner" aria-labelledby="bcl-owner-h">
+                    <div class="bcl-wrap">
+                        <div class="bcl-owner__head" data-reveal="">
+                            <div><p class="bcl-eyebrow bcl-eyebrow--light">The CEO dashboard</p><h2 id="bcl-owner-h" class="bcl-h2 bcl-h2--light">The whole book, <em>at a glance</em></h2></div>
+                            <p class="bcl-owner__lead">The dashboard for administrators and operations managers, filtered by company, dealer, lender, stage and period. These are its tiles on the product's demo data: 20 applications from six dealers and three lenders.</p>
+                        </div>
+                        <div class="bcl-dash" data-dash="">
+                            <div class="bcl-dash__kpis">
+                                <div class="bcl-kpi bcl-kpi--hero"><span>Applications</span><b data-count="20" data-fmt="int">0</b><small>requested RM1,159,860</small></div>
+                                <div class="bcl-kpi"><span>Total Approved</span><b data-count="7" data-fmt="int">0</b><small>Lender Approved and later</small></div>
+                                <div class="bcl-kpi"><span>Total Rejected</span><b data-count="1" data-fmt="int">0</b><small>Lender Rejected</small></div>
+                                <div class="bcl-kpi"><span>Average Loan Amount</span><b data-count="47603" data-fmt="inr">0</b><small>over 14 loans with an amount</small></div>
+                                <div class="bcl-kpi"><span>Commissions</span><b data-count="5693" data-fmt="inr">0</b><small>7 dealer commissions</small></div>
+                                <div class="bcl-kpi"><span>Instalments Collected</span><b data-count="90160" data-fmt="inr">0</b><small>28 instalments paid</small></div>
+                                <div class="bcl-kpi"><span>Instalments Pending</span><b data-count="32" data-fmt="int">0</b><small>scheduled, not yet due</small></div>
+                                <div class="bcl-kpi"><span>Bank Awaiting</span><b data-count="2" data-fmt="int">0</b><small>submissions under review</small></div>
+                            </div>
+                            <div class="bcl-dash__row">
+                                <div class="bcl-dpanel"><p class="bcl-dpanel__t">Approval vs Rejection</p>
+                                    <div class="bcl-donut"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="46" class="bg"></circle><circle cx="60" cy="60" r="46" class="a" pathLength="100" style="--d:35"></circle><circle cx="60" cy="60" r="46" class="r" pathLength="100" style="--d:5;--o:-35"></circle></svg><div><b>7</b><span>of 20 approved</span></div></div>
+                                    <ul class="bcl-legend"><li class="a">Approved 7</li><li class="r">Rejected 1</li><li class="p">Pending 12</li></ul>
+                                </div>
+                                <div class="bcl-dpanel"><p class="bcl-dpanel__t">Commission by Dealer</p>
+                                    <ul class="bcl-bars"><li><span>City Auto Hub</span><i style="--w:100%"></i><b>RM1,906.40</b></li><li><span>Apex Motors Petaling Jaya</span><i style="--w:72%"></i><b>RM1,379.60</b></li><li><span>Prime Wheels Johor Bahru</span><i style="--w:68%"></i><b>RM1,299.60</b></li><li><span>Metro Car Plaza</span><i style="--w:58%"></i><b>RM1,107.80</b></li></ul></div>
+                                <div class="bcl-dpanel"><p class="bcl-dpanel__t">Lender vs Lender · approved</p>
+                                    <ul class="bcl-bars"><li><span>Lender 1 · 3 loans</span><i style="--w:100%"></i><b>RM165,830</b></li><li><span>Lender 2 · 2 loans</span><i style="--w:77%"></i><b>RM127,090</b></li><li><span>Lender 3 · 2 loans</span><i style="--w:52%"></i><b>RM86,640</b></li></ul></div>
+                            </div>
+                            <div class="bcl-dpanel bcl-dpanel--wide"><p class="bcl-dpanel__t">Applications by stage</p>
+                                <ol class="bcl-funnel">
+                                    <li style="--h:50%"><b>2</b><span>Lead</span></li><li style="--h:50%"><b>2</b><span>KYC</span></li><li style="--h:50%"><b>2</b><span>Docs</span></li><li style="--h:50%"><b>2</b><span>Credit</span></li><li style="--h:50%"><b>2</b><span>Eligible</span></li><li style="--h:50%"><b>2</b><span>Bank</span></li><li style="--h:50%"><b>2</b><span>Approved</span></li><li style="--h:100%"><b>4</b><span>Repaying</span></li><li style="--h:25%" class="is-won"><b>1</b><span>Closed</span></li><li style="--h:25%" class="is-lost"><b>1</b><span>Rejected</span></li>
+                                </ol>
+                            </div>
+                        </div>
+                        <p class="bcl-owner__note">Figures worked out from the product's demo loader. Lender names are left generic here. Dealers get their own dashboard with their applications, amounts and top customers.</p>
+                    </div>
+                </section>
+
+                
+                <section id="modules" class="bcl-sec bcl-sec--dark bcl-modx" aria-labelledby="bcl-mods-h">
+                    <div class="bcl-wrap">
+                        <div class="bcl-modx__head" data-reveal="">
+                            <p class="bcl-eyebrow bcl-eyebrow--light">What is inside</p>
+                            <h2 id="bcl-mods-h" class="bcl-h2 bcl-h2--light">Eight parts, <em>one loan book</em></h2>
+                            <p class="bcl-sec__lead">The core loan app, the platform module with integrations, admin, the dealer desk and operations, accounting, the customer portal and the dashboards.</p>
+                        </div>
+                        <div class="bsx-ring" data-bsx-ring="" tabindex="0" aria-roledescription="carousel" aria-label="Modules, use the arrow keys to turn">
+                            <div class="bsx-ring__stage">
+                                <div class="bsx-ring__wheel">
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">01</span><h3>Core</h3><p>Loan applications through eleven stages, new and used car listings, required documents, lenders, bank submissions, instalment schedules, eligibility checks, dealer commission rules and support tickets.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">02</span><h3>Integrations</h3><p>KYC API checks for IC numbers through a configurable provider, a credit bureau soft pull, OTP login, and signed payment and eSign webhooks, every call logged.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">03</span><h3>Admin</h3><p>Dealer and listing approval queues, lenders, rate boards, commission rules and the credit check logs.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">04</span><h3>Dealer desk</h3><p>Website registration, own listings, applications, enquiries to accept, KYC documents and commissions.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">05</span><h3>Operations</h3><p>Unassigned and personal queues, assign and reject wizards, a daily MIS email and the daily overdue instalment check.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">06</span><h3>Accounting</h3><p>Instalment customer invoices two days before the due date, payment sync, dealer commission vendor bills and payouts.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">07</span><h3>Customer portal</h3><p>Car catalogue, enquiry and apply forms, an instalment calculator, My Loans with document upload, instalment schedule and support tickets.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">08</span><h3>Dashboards</h3><p>CEO and dealer dashboards with applications, approvals, amounts loaned, instalments collected and overdue, commissions, and dealer and lender comparisons.</p></article>
+                                </div>
+                                <i class="bsx-ring__floor" aria-hidden="true"></i>
+                            </div>
+                            <div class="bsx-ring__ctl">
+                                <button type="button" class="bsx-ring__btn" data-ring-prev="" aria-label="Previous module"><i class="fa fa-arrow-left" aria-hidden="true"></i></button>
+                                <span class="bsx-ring__idx" data-ring-idx=""><b>01</b> / 08</span>
+                                <button type="button" class="bsx-ring__btn" data-ring-next="" aria-label="Next module"><i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+                            </div>
+                            <div class="bsx-ring__dots" aria-hidden="true"></div>
+                            <p class="visually-hidden" data-ring-live="" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="faq" class="bcl-faqx" data-bcl-faq="" aria-labelledby="bcl-faq-h">
+                    <div class="bcl-wrap">
+                        <div class="bcl-head2" data-reveal="">
+                            <div><p class="bcl-eyebrow">What lenders and dealers ask first</p><h2 id="bcl-faq-h" class="bcl-h2">Frequently asked <em>questions</em></h2></div>
+                            <p class="bcl-head2__lead">Pick a plate. The answer comes up on the dashboard.</p>
+                        </div>
+                        <div class="bcl-garage">
+                            <ol class="bcl-plates" role="tablist" aria-label="Questions">
+                                <li><button type="button" role="tab" id="bcl-faq-q1" aria-controls="bcl-faq-a1" aria-selected="true" tabindex="0" class="bcl-plate is-on" data-f="0"><em>WA 1 · APPLY</em><span>Can customers apply for a car loan online?</span></button></li>
+                                <li><button type="button" role="tab" id="bcl-faq-q2" aria-controls="bcl-faq-a2" aria-selected="false" tabindex="-1" class="bcl-plate" data-f="1"><em>BKL 5 · KYC</em><span>Which documents does a loan need?</span></button></li>
+                                <li><button type="button" role="tab" id="bcl-faq-q3" aria-controls="bcl-faq-a3" aria-selected="false" tabindex="-1" class="bcl-plate" data-f="2"><em>VCD 6 · CREDIT</em><span>How is the credit score checked?</span></button></li>
+                                <li><button type="button" role="tab" id="bcl-faq-q4" aria-controls="bcl-faq-a4" aria-selected="false" tabindex="-1" class="bcl-plate" data-f="3"><em>JQT 18 · MONTHLY</em><span>How is the monthly instalment calculated?</span></button></li>
+                                <li><button type="button" role="tab" id="bcl-faq-q5" aria-controls="bcl-faq-a5" aria-selected="false" tabindex="-1" class="bcl-plate" data-f="4"><em>PJS 3 · DEALER</em><span>How do dealers work with the platform?</span></button></li>
+                                <li><button type="button" role="tab" id="bcl-faq-q6" aria-controls="bcl-faq-a6" aria-selected="false" tabindex="-1" class="bcl-plate" data-f="5"><em>WVR 4 · PAYOUT</em><span>When is the dealer commission paid?</span></button></li>
+                                <li><button type="button" role="tab" id="bcl-faq-q7" aria-controls="bcl-faq-a7" aria-selected="false" tabindex="-1" class="bcl-plate" data-f="6"><em>BMN 1 · LATE</em><span>What happens when an instalment is late?</span></button></li>
+                            </ol>
+                            <div class="bcl-cluster">
+                                <div class="bcl-cluster__dial" aria-hidden="true">
+                                    <svg viewBox="0 0 200 120"><path class="trk" d="M20 110 A80 80 0 0 1 180 110"></path><path class="arc" data-f-arc="" d="M20 110 A80 80 0 0 1 180 110" pathLength="100"></path><g class="ndl" data-f-ndl=""><line x1="100" y1="110" x2="100" y2="44"></line><circle cx="100" cy="110" r="7"></circle></g></svg>
+                                    <span data-f-no="">01 / 07</span>
+                                </div>
+                                <div class="bcl-cluster__screen">
+                                    <div class="bcl-cluster__panel is-on" role="tabpanel" id="bcl-faq-a1" aria-labelledby="bcl-faq-q1"><h3>Can customers apply for a car loan online?</h3><p>Yes. A website enquiry creates a CRM lead and a loan application in Lead Captured. Applying from a car's page asks for the amount, capped at the on-road price of a new car or the valuation of a used one, the tenure and consent for a soft credit check, then moves the loan to KYC Submitted. Customers follow it under My Loans.</p></div>
+                                    <div class="bcl-cluster__panel" role="tabpanel" id="bcl-faq-a2" aria-labelledby="bcl-faq-q2"><h3>Which documents does a loan need?</h3><p>Five are created as required on every application: MyKad (IC), Driving Licence, Address Proof, Salary Slip and Bank Statement. The EA Form and the Approval Letter are optional. Files must be PDF, JPG or PNG up to 5 MB, and only Operations can verify or reject them.</p></div>
+                                    <div class="bcl-cluster__panel" role="tabpanel" id="bcl-faq-a3" aria-labelledby="bcl-faq-q3"><h3>How is the credit score checked?</h3><p>With a soft pull from the loan, once the customer has given consent and the IC number is saved. Practice mode returns a fixed test score of 720; live mode calls the API of the credit bureau you subscribe to, such as CTOS or Experian. A score under the threshold, 650 by default, escalates the loan as Urgent.</p></div>
+                                    <div class="bcl-cluster__panel" role="tabpanel" id="bcl-faq-a4" aria-labelledby="bcl-faq-q4"><h3>How is the monthly instalment calculated?</h3><p>On a reducing balance: instalment = P × r × (1 + r)^n ÷ ((1 + r)^n - 1), where r is the yearly rate ÷ 12 ÷ 100. Disburse builds the schedule month by month and the last instalment absorbs the rounding. For example, RM70,920 at 5.5% for 60 months is RM1,354.65 a month.</p></div>
+                                    <div class="bcl-cluster__panel" role="tabpanel" id="bcl-faq-a5" aria-labelledby="bcl-faq-q5"><h3>How do dealers work with the platform?</h3><p>Through their own dealer desk. Dealers register on the website and wait for an administrator's approval; the desk then shows their own listings, applications, enquiries they can accept, KYC documents and commissions. A listing goes live only after approval, and dealers cannot change operational loan fields.</p></div>
+                                    <div class="bcl-cluster__panel" role="tabpanel" id="bcl-faq-a6" aria-labelledby="bcl-faq-q6"><h3>When is the dealer commission paid?</h3><p>When its vendor bill is paid. The commission is drafted when the lender approves the loan, from the matching commission rule: 1.5% of the approved amount by default. Confirming it posts a vendor bill to the dealer, and paying that bill marks the commission paid.</p></div>
+                                    <div class="bcl-cluster__panel" role="tabpanel" id="bcl-faq-a7" aria-labelledby="bcl-faq-q7"><h3>What happens when an instalment is late?</h3><p>Each instalment is invoiced and emailed two days before its due date. A daily job marks unpaid instalments past their due date Overdue and gives the loan's owner a to-do. When the invoice is paid, the instalment records how many days late it was. The loan can only be closed at zero outstanding.</p></div>
+                                </div>
+                                <div class="bcl-cluster__lamps" aria-hidden="true"><i></i><i></i><i></i><b data-f-code="">APPLY</b></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+        <section class="bsx-more" aria-labelledby="bsx-more-h">
+            <div class="bsx-wrap">
+                <div class="bsx-more__head">
+                    <p class="bsx-eyebrow">More from BizNav</p>
+                    <h2 id="bsx-more-h" class="bsx-h2">Other industries we run <em>on Odoo</em></h2>
+                    <p class="bsx-more__lead">Each one is built the same way: one system for the whole business, made for how that industry really works.</p>
+                </div>
+                <ul class="bsx-more__grid">
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-school.html">
+                                <i aria-hidden="true" class="fa fa-graduation-cap bsx-more__ic"></i>
+                                <b>School Management</b>
+                                <span>Admissions, fees, exams and hostels</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-hotel.html">
+                                <i aria-hidden="true" class="fa fa-bed bsx-more__ic"></i>
+                                <b>Hotel Management</b>
+                                <span>Reservations, front desk and guest folios</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-salon.html">
+                                <i aria-hidden="true" class="fa fa-scissors bsx-more__ic"></i>
+                                <b>Salon Management</b>
+                                <span>Bookings, stylists and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-attendance.html">
+                                <i aria-hidden="true" class="fa fa-id-badge bsx-more__ic"></i>
+                                <b>Smart Attendance</b>
+                                <span>Face scan and NFC check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-gym.html">
+                                <i aria-hidden="true" class="fa fa-heartbeat bsx-more__ic"></i>
+                                <b>Gym Management</b>
+                                <span>Members, classes and QR check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-storeops.html">
+                                <i aria-hidden="true" class="fa fa-shopping-basket bsx-more__ic"></i>
+                                <b>StoreOps</b>
+                                <span>Petrol stations and convenience stores</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carwash.html">
+                                <i aria-hidden="true" class="fa fa-car bsx-more__ic"></i>
+                                <b>Car Wash Management</b>
+                                <span>Bays, live queue, QC and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-travel.html">
+                                <i aria-hidden="true" class="fa fa-plane bsx-more__ic"></i>
+                                <b>Tour and Travel</b>
+                                <span>Departures, suppliers and agencies</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-construction.html">
+                                <i aria-hidden="true" class="fa fa-building bsx-more__ic"></i>
+                                <b>Construction Management</b>
+                                <span>BOQ, tenders, site progress and progress claims</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-lawfirm.html">
+                                <i aria-hidden="true" class="fa fa-balance-scale bsx-more__ic"></i>
+                                <b>Law Firm Management</b>
+                                <span>Matters, hearings, billing and a client portal</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-restaurant.html">
+                                <i aria-hidden="true" class="fa fa-cutlery bsx-more__ic"></i>
+                                <b>Restaurant Management</b>
+                                <span>Tables, kitchen display and recipe stock</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                </ul>
+            </div>
+        </section>
+
+                
+                <section id="contact" class="bcl-cta">
+                    <div class="bcl-wrap">
+                        <h2>See it running with your own lenders and dealers</h2>
+                        <p>We set it up with your stages, documents, lenders, commission rules and bureau and KYC settings, and walk your operations and accounts teams through a real file.</p>
+                        <div class="bcl-cta__row">
+                            <a class="bcl-btn bcl-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                            <a class="bcl-btn bcl-btn--ghost" href="#emi-schedule">Try the instalment schedule</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </div>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-white.svg" alt="BizNav"><p style="font-size:14px;max-width:280px">Business &amp; digital navigation. We help organisations find direction in digital chaos — business logic leads, technology follows.</p></div>
 <div><h6>Services</h6><a href="erp.html">ERP — Odoo</a><a href="osapp.html">OsApp</a><a href="apps.html">Industry apps</a><a href="services.html">AI &amp; Automation</a></div>
@@ -410,4 +1090,4 @@ if(sw){const msgs={sl:'Slovenska različica bo pripravljena v polni izvedbi — 
 document.querySelectorAll('.sched').forEach(s=>{const rows=s.querySelectorAll('.row');let i=0;
  setInterval(()=>{if(i<rows.length){rows[i++].classList.add('ok')}else{rows.forEach(r=>r.classList.remove('ok'));i=0}},1400)});
 });
-</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script></body></html>
+</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script><script src="assets/gren/js/gren_runtime.js"></script><script src="assets/gren/js/bsi_page_cursors.js"></script><script src="assets/gren/js/bsx_premium.js"></script><script src="assets/gren/js/bsi_carloan_web_page.js"></script><script>GrenRuntime.mount()</script></body></html>

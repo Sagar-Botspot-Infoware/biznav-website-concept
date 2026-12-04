@@ -1,9 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Construction — BizNav industry app</title><meta name="description" content="Construction on Odoo, delivered the BizNav way: analysis first, then a phased implementation.">
+<title>Construction Management — BizNav industry app</title><meta name="description" content="Construction project management software on Odoo for contractors: BOQ estimates, tender review, milestone contracts, progress claims with retention and site progress.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
 :root{--bg:#0A101B;--bg2:#0D1420;--navy:#141E2D;--card:#111a28;--ink:#EAF0F7;--mut:#9AA8BA;--line:rgba(255,255,255,.09);
 --teal:#00C2BE;--sky:#7FB2D6;--coral:#FF6F67;--amber:#F5B04C;--green:#3FC97C;--violet:#A585D1;--slate:#6F93AF;
@@ -302,67 +303,681 @@ nav .links .mega .allrow a{display:inline-flex;font-weight:700;color:#54768E}
 .appgrid .ico{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(84,118,142,.1);color:#54768E;border-radius:9px;margin-bottom:14px}
 .devrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .devrow span{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#575757}
-</style></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
-<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
-<style>/* APPDETAIL v1 */
-.factrow .card{padding:22px 22px}
-.factrow h3{margin:0 0 6px;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:#54768E}
-.factrow p{margin:0;font-size:15px}
-.fgrid .card h3{margin:0 0 8px;font-size:17px}
-.fgrid .card p{margin:0 0 10px;font-size:14.5px}
-.wfsteps{max-width:660px;margin:0 auto;display:grid;gap:0;text-align:left}
-.wfstep{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.wfstep:last-child{border-bottom:none}
-.wfn{flex:0 0 32px;height:32px;border-radius:50%;background:#141E2D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.wfstep h4{margin:2px 0 4px;font-size:16px}
-.wfstep p{margin:0;color:var(--mut);font-size:14.5px}
-.qa{max-width:720px;margin:0 auto;text-align:left}
-.qa .qaq{border-top:1px solid var(--line);padding:18px 0}
-.qa .qaq:first-child{border-top:none}
-.qa h4{margin:0 0 6px;font-size:16.5px}
-.qa p{margin:0;color:var(--mut);font-size:14.5px}
-.otherapps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.otherapps a{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#141E2D}
-.otherapps a:hover{border-color:#54768E;color:#54768E}
+
+/* GREN v10 — neutralise the BizNav shell's element rules inside the app content
+   (equal specificity, later in the cascade; every page rule carries a class so still wins) */
+.gren{padding-top:70px;background:#fff;color:#141E2D;font-family:'Work Sans',system-ui,sans-serif;line-height:1.5;font-size:16px}
+:where(.gren) section{padding:0;position:revert}
+:where(.gren) h1,:where(.gren) h2,:where(.gren) h3,:where(.gren) h4,:where(.gren) h5,:where(.gren) h6{margin:0 0 .5rem;font-weight:500;line-height:1.2;letter-spacing:normal;color:inherit}
+:where(.gren) p{margin:0 0 1rem;color:inherit}
+:where(.gren) ul,:where(.gren) ol{padding-left:2rem;margin:0 0 1rem}
+:where(.gren) dl{margin:0 0 1rem}:where(.gren) dd{margin:0 0 .5rem}
+:where(.gren) img,:where(.gren) svg{display:revert;vertical-align:middle}
+:where(.gren) img{max-width:100%}
+:where(.gren) a{color:#54768E;text-decoration:none}
+:where(.gren) label{display:inline-block;font-size:inherit;font-weight:inherit;color:inherit;margin:0}
+:where(.gren) summary{display:list-item;padding:0;font-size:inherit;font-weight:inherit;justify-content:normal}
+:where(.gren) summary::after{content:none}
+:where(.gren) details p{padding:0;font-size:inherit}
+:where(.gren) input,:where(.gren) select,:where(.gren) textarea,:where(.gren) button{font:inherit;margin:0}
+:where(.gren) button{cursor:pointer}
+:where(.gren) .btn{display:inline-block;padding:.5rem 1rem;border-radius:9px;font-weight:600;line-height:1.5;text-align:center;border:1px solid transparent;cursor:pointer;gap:normal;box-shadow:none}
+:where(.gren) .btn-lg{padding:.75rem 1.5rem;font-size:1.1rem}
+.gren .container{width:100%;max-width:1320px;margin:0 auto;padding:0 12px}
+.gren .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 </style>
-<section class="hero" style="min-height:58vh"><div class="wrap"><div>
-<div class="chip sky" data-rv>Industry app · Construction</div>
-<h1 class="h1" data-rv>From BOQ to<br><span class='gx'>progress claim.</span></h1>
-<p class="lead" data-rv style="font-size:18px;margin:24px 0 32px;max-width:580px">Projects, BOQs, tenders, subcontractors, site progress and progress claims in one system — so the claim you submit matches the work on site.</p>
-<div class="btns" data-rv><a class="btn primary" href="contact.html">Book a free consultation</a><a class="btn ghost" href="apps.html">All apps</a></div>
-</div></div></section>
+<link rel="stylesheet" href="assets/gren/css/construction.css"></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
+<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html" class="on">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
+<div class="gren">
+                    
+            <div id="wrap" class="bcn" data-bsx-premium="">
 
-<section><div class="wrap"><div class="grid g3 factrow appgrid"><div class="card" data-rv><h3>Access</h3><p>Browser in the office, usable from site.</p></div><div class="card" data-rv><h3>Used by</h3><p>Project managers, quantity surveyors, site engineers and accounts.</p></div><div class="card" data-rv><h3>Accounting</h3><p>Claims, certificates and subcontractor bills post straight to the books.</p></div></div></div></section>
+                
+                <section id="construction-hero" class="bcn-stage" data-bcn-hero="" data-c3d-url="assets/gren/lib/bsi_construction3d/construction3d.js" aria-labelledby="bcn-h1">
+                    <div class="bcn-stage__sticky">
+                        <p class="visually-hidden">Animation: a construction site on a floating base. The planned building appears as a glowing wireframe while the estimate is priced line by line. Over the site office the tender pack is checked, reviewed and won, and the gate opens. A tower crane lifts loads from the yard as the frame rises floor by floor, a delivery truck brings materials and the mixer turns. The facade goes up while a progress bill is certified and invoiced. At the end the building is lit, the client is on site and the handover is completed.</p>
+                        <div class="bcn-stage__poster" aria-hidden="true"></div>
+                        <div class="bcn-stage__canvas" data-bcn-canvas="" aria-hidden="true"></div>
+                        <div class="bcn-stage__scrim" aria-hidden="true"></div>
+                        <div class="bcn-chips" aria-hidden="true">
+                            <div class="bcn-chip" data-chip="estimate"><span class="bcn-chip__pill"><b>EST/00001 · <em data-chip-v="est">Draft</em></b><span>RM50,400 against a RM55,000 budget</span></span><i class="bcn-chip__stem"></i><i class="bcn-chip__dot"></i></div>
+                            <div class="bcn-chip" data-chip="tender"><span class="bcn-chip__pill"><b>TND-00001</b><span data-chip-v="tnd">Draft</span></span><i class="bcn-chip__stem"></i><i class="bcn-chip__dot"></i></div>
+                            <div class="bcn-chip" data-chip="progress"><span class="bcn-chip__pill"><b>Project progress <em data-chip-v="prog">0</em>%</b><span>SITE-00001 Block 1 · <em data-chip-v="phase">Foundation</em></span></span><i class="bcn-chip__stem"></i><i class="bcn-chip__dot"></i></div>
+                            <div class="bcn-chip" data-chip="bill"><span class="bcn-chip__pill"><b>RA/00001 · <em data-chip-v="ra">Draft</em></b><span>Net payable RM8,415 after 5% retention</span></span><i class="bcn-chip__stem"></i><i class="bcn-chip__dot"></i></div>
+                            <div class="bcn-chip" data-chip="handover"><span class="bcn-chip__pill"><b>HND-00001 · Completed</b><span>Contract closed · 12-month defects liability</span></span><i class="bcn-chip__stem"></i><i class="bcn-chip__dot"></i></div>
+                        </div>
+                        <div class="bcn-stage__layer">
+                            <div class="bcn-wrap">
+                                <div class="bcn-stage__intro">
+                                    <ul class="bcn-tags" aria-label="Built for">
+                                        <li class="is-main"><i class="fa fa-building" aria-hidden="true"></i><span>Construction management</span></li>
+                                        <li>Contractors</li><li>Site teams</li><li>Commercial teams</li>
+                                    </ul>
+                                    <h1 id="bcn-h1">Every project, from <em>estimate to handover</em></h1>
+                                    <p class="bcn-lead">BizNav Construction Management is construction project management software on Odoo for contractors: BOQ estimates and revisions, tender review, contracts and milestones, site progress, materials, labour and equipment, progress bills with retention, and the handover, in one system.</p>
+                                    <div class="bcn-stage__ctas">
+                                        <a class="bcn-btn bcn-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                                        <a class="bcn-btn bcn-btn--ghost" href="#project-lifecycle">Follow a project <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                                    </div>
+                                    <ul class="bcn-stage__stats" aria-label="At a glance">
+                                        <li><strong>5</strong><span>apps in one suite</span></li>
+                                        <li><strong>7</strong><span>lifecycle stages, setup to completed</span></li>
+                                        <li><strong>100%</strong><span>progress before a handover closes</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bcn-stage__layer bcn-stage__layer--caps">
+                            <div class="bcn-wrap">
+                                <h2 class="visually-hidden">One project across the site</h2>
+                                <div class="bcn-caps">
+                                    <article class="bcn-cap"><div class="bcn-cap__meta"><span>Estimate</span><span>01 / 05</span></div><h3>A BOQ, measured and priced</h3><p>Estimate EST/00001 groups BOQ lines into Civil Works and Finishing Works, quantity times rate, against the client's RM55,000 budget. Approving it locks it; a change becomes Revision 1.</p></article>
+                                    <article class="bcn-cap"><div class="bcn-cap__meta"><span>Tender</span><span>02 / 05</span></div><h3>Reviewed before it is submitted</h3><p>Tender TND-00001 needs the approved estimate, the SST registration no., company details, experience and documents before it can go for review. A Construction Manager submits it; then it is won or lost.</p></article>
+                                    <article class="bcn-cap"><div class="bcn-cap__meta"><span>Execution</span><span>03 / 05</span></div><h3>Progress, measured on site</h3><p>Activities report executed against planned quantity. Phases average their activities, Block 1 averages its phases and the project averages its sites, while materials arrive on approved requests.</p></article>
+                                    <article class="bcn-cap"><div class="bcn-cap__meta"><span>Billing</span><span>04 / 05</span></div><h3>A progress bill, certified</h3><p>RA/00001 claims this period's BOQ quantities at the BOQ rate. Retention at 5% and the advance recovery come off; once certified it becomes a customer invoice linked to the project and contract.</p></article>
+                                    <article class="bcn-cap"><div class="bcn-cap__meta"><span>Handover</span><span>05 / 05</span></div><h3>Handed over at 100%</h3><p>Handover HND-00001 can only complete when the project reaches 100%. Completing it closes contract CTR/00001, the project becomes Completed and a 12-month defects liability period starts.</p></article>
+                                </div>
+                            </div>
+                        </div>
+                        <ol class="bcn-crumbs" aria-label="Project stages">
+                            <li>Estimate</li>
+                            <li>Tender</li>
+                            <li>Execution</li>
+                            <li>Billing</li>
+                            <li>Handover</li>
+                        </ol>
+                        <div class="bcn-ticker" aria-hidden="true">
+                            <div class="bcn-ticker__live"><i></i><span>Live</span><small>PRJ-00001</small></div>
+                            <strong><span data-tick-n="">0</span>%</strong>
+                            <span class="bcn-ticker__txt">project progress, rolled up from nine activities in three phases on Block 1</span>
+                            <a class="bcn-ticker__cta" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                        <div class="bcn-stage__hint" aria-hidden="true"><span class="bcn-mouse"><span></span></span>Scroll to build it</div>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip" data-rv>Everyday features</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">What the team uses daily</h2>
-<p data-rv style="margin:0;color:var(--mut)">The registers and records the team touches every day — in one database instead of separate spreadsheets.</p></div>
-<div class="grid g3 fgrid"><div class="card" data-rv><h3>BOQ management</h3><p>Bills of quantities with items, rates and amounts per project section.</p><p class="cap" style="margin:0">Used by: Quantity surveyors</p></div><div class="card" data-rv><h3>Tendering</h3><p>Subcontractor quotes compared line-by-line against the BOQ.</p><p class="cap" style="margin:0">Used by: Project managers</p></div><div class="card" data-rv><h3>Work orders</h3><p>Awarded scopes become subcontractor work orders with agreed rates.</p><p class="cap" style="margin:0">Used by: Project managers</p></div><div class="card" data-rv><h3>Site progress</h3><p>Progress recorded per BOQ line from site, with photos and notes.</p><p class="cap" style="margin:0">Used by: Site engineers</p></div><div class="card" data-rv><h3>Progress claims</h3><p>Claims generated from recorded progress, with retention handled.</p><p class="cap" style="margin:0">Used by: QS, accounts</p></div><div class="card" data-rv><h3>Material tracking</h3><p>Site material requests, deliveries and consumption per project.</p><p class="cap" style="margin:0">Used by: Site, procurement</p></div></div></div></section>
+                
+                <section id="what-is-biznav-construction-management" class="bsx-ans" aria-labelledby="bcn-what-h">
+                    <div class="bsx-wrap bsx-ans__grid">
+                        <div class="bsx-ans__copy" data-reveal="">
+                            <p class="bsx-ans__tag"><b><i class="fa fa-check" aria-hidden="true"></i></b>Software for building contractors</p>
+                            <p class="bsx-eyebrow">The whole project, on one system</p>
+                            <h2 id="bcn-what-h" class="bsx-h2">What is BizNav <em>Construction Management</em>?</h2>
+                            <p class="bsx-ans__lead">BizNav Construction Management is construction project management software for building contractors, built on Odoo 19 Community by BizNav. It takes a project from the first estimate, through the tender and the contract, across the site, to the progress bills and the handover.</p>
+                            <p>It is made for contractors. Estimators price the BOQ, managers review tenders and contracts, site teams record progress, materials, labour and equipment, and the owner watches cost, cash and schedule on one dashboard.</p>
+                            <a class="bsx-ans__link" href="#faq">The questions contractors ask first <i class="fa fa-arrow-down" aria-hidden="true"></i></a>
+                        </div>
+                        <dl class="bsx-bento">
+                            <div class="bsx-tile bsx-tile--hero" data-spot="" data-reveal=""><i class="fa fa-cubes" aria-hidden="true"></i><dt>Runs on</dt><dd>Odoo 19 Community, with Project, Purchase, Inventory, Accounting and Employees</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-calculator" aria-hidden="true"></i><dt>Prices</dt><dd>BOQ estimates with sections, cost codes and revisions</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-file-text-o" aria-hidden="true"></i><dt>Wins</dt><dd>Tenders reviewed by a manager, then contracts with milestones</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-map-marker" aria-hidden="true"></i><dt>Builds</dt><dd>Sites, phases and activities that roll up into progress</dd></div>
+                            <div class="bsx-tile bsx-tile--wide" data-spot="" data-reveal=""><i class="fa fa-money" aria-hidden="true"></i><dt>Bills</dt><dd>Progress bills with retention and advance recovery, posted as customer invoices</dd></div>
+                        </dl>
+                    </div>
+                </section>
 
-<section><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip sky" data-rv>Connected, not separate</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">Where departments meet</h2>
-<p data-rv style="margin:0;color:var(--mut)">The capabilities that link operations to accounting and management, instead of leaving each as its own island.</p></div>
-<div class="grid g3 appgrid"><div class="card" data-rv><div class="ico">⚒</div><h3 style="margin:0 0 8px;font-size:17px">Claims from real progress</h3><p style="margin:0;font-size:14.5px">The progress claim is generated from site-recorded quantities — not reverse-engineered in Excel the night before.</p></div><div class="card" data-rv><div class="ico">⚒</div><h3 style="margin:0 0 8px;font-size:17px">Subcontractor control</h3><p style="margin:0;font-size:14.5px">Work orders, their claims and retention per subcontractor, netted correctly.</p></div><div class="card" data-rv><div class="ico">⚒</div><h3 style="margin:0 0 8px;font-size:17px">Project P&amp;L live</h3><p style="margin:0;font-size:14.5px">Committed costs and certified revenue meet per project while there is still time to act.</p></div></div></div></section>
+                
+                <section id="project-lifecycle" class="bcn-life" data-bcn-life="" aria-labelledby="bcn-life-h">
+                    <div class="bcn-wrap">
+                        <div class="bcn-head" data-reveal="">
+                            <div><p class="bcn-eyebrow">The project lifecycle</p><h2 id="bcn-life-h" class="bcn-h2">Seven stages, and it <em>only moves forward</em></h2></div>
+                            <p class="bcn-head__lead">A project's lifecycle stage moves forward with the work and never back, except for a lost tender, which takes a side track until a new tender returns it. Fire the real events below and watch.</p>
+                        </div>
+                        <div class="bcn-life__board">
+                            <div class="bcn-life__track" data-life-track="">
+                                <svg class="bcn-life__svg" viewBox="0 0 1000 190" preserveAspectRatio="none" aria-hidden="true">
+                                    <path class="bcn-life__rail" d="M40 70 H960"></path>
+                                    <path class="bcn-life__rail bcn-life__rail--done" data-life-done="" d="M40 70 H40"></path>
+                                    <path class="bcn-life__siding" d="M326 70 C 360 70, 370 150, 420 150 H 470"></path>
+                                </svg>
+                                <ol class="bcn-life__stations" aria-label="Lifecycle stages">
+                                    <li data-st="setup" style="--x:4%"><i></i><b>Project Setup</b></li>
+                                    <li data-st="estimate" style="--x:19.3%"><i></i><b>Estimating</b></li>
+                                    <li data-st="tender" style="--x:34.6%"><i></i><b>Tender</b></li>
+                                    <li data-st="contract" style="--x:49.9%"><i></i><b>Contract</b></li>
+                                    <li data-st="execution" style="--x:65.2%"><i></i><b>Execution</b></li>
+                                    <li data-st="finance" style="--x:80.5%"><i></i><b>Financial Tracking</b></li>
+                                    <li data-st="closed" style="--x:96%"><i></i><b>Completed</b></li>
+                                    <li data-st="lost" class="is-siding" style="--x:47%"><i></i><b>Lost</b></li>
+                                </ol>
+                                <span class="bcn-life__hat" data-life-hat="" aria-hidden="true"><i class="fa fa-map-marker"></i></span>
+                            </div>
+                            <div class="bcn-life__panel">
+                                <div class="bcn-life__events" role="group" aria-label="Events">
+                                    <button type="button" class="bcn-life__ev" data-ev="estimate"><i class="fa fa-check-square-o" aria-hidden="true"></i><span><b>Approve estimate</b><small>EST/00001 → Estimating</small></span></button>
+                                    <button type="button" class="bcn-life__ev" data-ev="tender"><i class="fa fa-file-text-o" aria-hidden="true"></i><span><b>Create tender</b><small>TND-00001 → Tender</small></span></button>
+                                    <button type="button" class="bcn-life__ev" data-ev="lost"><i class="fa fa-times-circle-o" aria-hidden="true"></i><span><b>Mark tender lost</b><small>→ Lost, a side track</small></span></button>
+                                    <button type="button" class="bcn-life__ev" data-ev="won"><i class="fa fa-trophy" aria-hidden="true"></i><span><b>Mark tender won</b><small>→ Contract</small></span></button>
+                                    <button type="button" class="bcn-life__ev" data-ev="activate"><i class="fa fa-handshake-o" aria-hidden="true"></i><span><b>Activate contract</b><small>CTR/00001 → Execution</small></span></button>
+                                    <button type="button" class="bcn-life__ev" data-ev="labour"><i class="fa fa-users" aria-hidden="true"></i><span><b>Book labour on site</b><small>→ Execution</small></span></button>
+                                    <button type="button" class="bcn-life__ev" data-ev="certify"><i class="fa fa-certificate" aria-hidden="true"></i><span><b>Certify a progress bill</b><small>RA/00001 → Financial Tracking</small></span></button>
+                                    <button type="button" class="bcn-life__ev" data-ev="close"><i class="fa fa-flag-checkered" aria-hidden="true"></i><span><b>Close the contract</b><small>→ Completed</small></span></button>
+                                </div>
+                                <div class="bcn-life__state">
+                                    <dl>
+                                        <div><dt>Lifecycle stage</dt><dd data-life-stage="">Project Setup</dd></div>
+                                        <div><dt>Execution status</dt><dd data-life-exec="">Draft</dd></div>
+                                        <div><dt>Actual start</dt><dd data-life-start="">Not started</dd></div>
+                                        <div><dt>Actual end</dt><dd data-life-end="">Open</dd></div>
+                                    </dl>
+                                    <ul class="bcn-log" data-life-log="" aria-live="polite"><li>PRJ-00001 Cyberjaya Commercial Tower created in Project Setup.</li></ul>
+                                    <button type="button" class="bcn-link" data-life-reset=""><i class="fa fa-undo" aria-hidden="true"></i> Start again</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>How it works</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">BOQ to certified claim</h2>
-<div class="wfsteps"><div class="wfstep" data-rv><div class="wfn">1</div><div><h4>BOQ</h4><p>The contract BOQ is loaded with items and rates.</p></div></div><div class="wfstep" data-rv><div class="wfn">2</div><div><h4>Award</h4><p>Scopes are tendered and awarded as subcontractor work orders.</p></div></div><div class="wfstep" data-rv><div class="wfn">3</div><div><h4>Progress</h4><p>Site records progress per BOQ line.</p></div></div><div class="wfstep" data-rv><div class="wfn">4</div><div><h4>Claim</h4><p>A progress claim generates from recorded quantities, retention applied.</p></div></div><div class="wfstep" data-rv><div class="wfn">5</div><div><h4>Certify &amp; post</h4><p>The certified amount posts to accounting; subcontractor claims follow the same path.</p></div></div></div></div></section>
+                
+                <section id="estimate-boq" class="bcn-boq" data-bcn-boq="" aria-labelledby="bcn-boq-h">
+                    <div class="bcn-wrap">
+                        <div class="bcn-head" data-reveal="">
+                            <div><p class="bcn-eyebrow">Estimates and BOQ</p><h2 id="bcn-boq-h" class="bcn-h2">Price the BOQ, then <em>lock it in</em></h2></div>
+                            <p class="bcn-head__lead">Each BOQ line is quantity times rate, totalled by section and checked against the client's budget, and approval locks it until a revision or a reset. Try it on the demo's four items.</p>
+                        </div>
+                        <div class="bcn-boq__sheet">
+                            <div class="bcn-boq__clip" aria-hidden="true"><i></i></div>
+                            <header class="bcn-boq__top">
+                                <div><span class="bcn-boq__ref" data-boq-ref="">EST/00001</span><span class="bcn-boq__rev" data-boq-rev="">REV 0</span><span class="bcn-state" data-boq-state="">Draft</span></div>
+                                <p>PRJ-00001 · Cyberjaya Commercial Tower · planned duration
+                                    <label class="bcn-boq__dur"><span class="visually-hidden">Duration</span><input type="number" min="0.5" max="99" step="0.5" value="18" data-boq-dur=""/></label>
+                                    <label class="bcn-boq__dur"><span class="visually-hidden">Duration unit</span><select data-boq-unit=""><option value="Months" selected="selected">Months</option><option value="Years">Years</option></select></label>
+                                    <b data-boq-durtxt="">18 Months</b></p>
+                            </header>
+                            <div class="bcn-boq__scroll">
+                                <table class="bcn-boq__table">
+                                    <thead><tr><th scope="col">Item</th><th scope="col">Description</th><th scope="col">Original qty</th><th scope="col">Revised qty</th><th scope="col">Rate (RM)</th><th scope="col">Executed</th><th scope="col">Remaining</th><th scope="col">Amount</th></tr></thead>
+                                    <tbody data-boq-body=""></tbody>
+                                </table>
+                            </div>
+                            <footer class="bcn-boq__foot">
+                                <div class="bcn-boq__budget">
+                                    <div class="bcn-boq__nums"><span>Estimate total <b data-boq-total="">RM50,400</b></span><span>Project budget <b>RM55,000</b></span></div>
+                                    <div class="bcn-boq__bar"><i data-boq-bar=""></i><em style="left:100%"></em></div>
+                                    <p class="bcn-boq__flag" data-boq-flag="">Within budget, RM4,600 to spare</p>
+                                </div>
+                                <div class="bcn-boq__acts">
+                                    <button type="button" class="bcn-btn bcn-btn--primary bcn-btn--sm" data-boq-approve="">Approve</button>
+                                    <button type="button" class="bcn-btn bcn-btn--line bcn-btn--sm" data-boq-revise="">Create Revision</button>
+                                    <button type="button" class="bcn-btn bcn-btn--line bcn-btn--sm" data-boq-reset="">Reset to Draft</button>
+                                    <label class="bcn-check"><input type="checkbox" data-boq-tender=""/><span>Tender TND-00001 is submitted with this estimate</span></label>
+                                </div>
+                            </footer>
+                            <p class="bcn-msg" data-boq-msg="" role="status" aria-live="polite"></p>
+                            <ol class="bcn-boq__hist" data-boq-hist="" aria-label="Revision history"></ol>
+                        </div>
+                    </div>
+                </section>
 
-<section><div class="wrap" style="text-align:center">
-<div class="chip sky" data-rv>Questions owners ask first</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Frequently asked</h2>
-<div class="qa"><div class="qaq" data-rv><h4>Does it handle retention?</h4><p>Yes — retention percentages apply on claims and release at the defect-liability milestones you set.</p></div><div class="qaq" data-rv><h4>Variations?</h4><p>Variation orders extend the BOQ with their own items and approval trail.</p></div><div class="qaq" data-rv><h4>Multiple projects?</h4><p>Each project carries its own BOQ, team and P&amp;L, consolidated for management.</p></div></div></div></section>
+                
+                <section id="tender-review" class="bcn-tnd" data-bcn-tnd="" aria-labelledby="bcn-tnd-h">
+                    <div class="bcn-wrap">
+                        <div class="bcn-head bcn-head--light" data-reveal="">
+                            <div><p class="bcn-eyebrow bcn-eyebrow--light">Tenders</p><h2 id="bcn-tnd-h" class="bcn-h2 bcn-h2--light">No tender goes out <em>half packed</em></h2></div>
+                            <p class="bcn-head__lead">A tender goes for review only with an approved estimate, the SST registration no., company details, experience and documents. Employees can read it; a Construction Manager prepares it and approves the review that submits it.</p>
+                        </div>
+                        <div class="bcn-tnd__grid">
+                            <div class="bcn-tnd__pack">
+                                <p class="bcn-tnd__cap">TND-00001 · Cyberjaya Commercial Tower Tender Package</p>
+                                <ul class="bcn-tnd__items">
+                                    <li><label class="bcn-tnd__item"><input type="checkbox" data-tk="estimate"/><span><b>Approved estimate</b><small>EST/00001 · RM50,400 · 18 Months</small></span></label></li>
+                                    <li><label class="bcn-tnd__item"><input type="checkbox" data-tk="gst" checked="checked"/><span><b>SST registration no.</b><small>Taken from the submitting company</small></span></label></li>
+                                    <li><label class="bcn-tnd__item"><input type="checkbox" data-tk="company" checked="checked"/><span><b>Company details</b><small>Name, SST registration no., email and phone</small></span></label></li>
+                                    <li><label class="bcn-tnd__item"><input type="checkbox" data-tk="experience"/><span><b>Previous project experience</b><small>Relevant completed projects</small></span></label></li>
+                                    <li><label class="bcn-tnd__item"><input type="checkbox" data-tk="docs"/><span><b>Supporting documentation</b><small>Tender documents attached</small></span></label></li>
+                                </ul>
+                                <div class="bcn-tnd__role" role="radiogroup" aria-label="You are">
+                                    <span>You are</span>
+                                    <button type="button" role="radio" aria-checked="true" class="bcn-seg is-on" data-role="employee">Construction Employee</button>
+                                    <button type="button" role="radio" aria-checked="false" class="bcn-seg" data-role="manager">Construction Manager</button>
+                                </div>
+                            </div>
+                            <div class="bcn-tnd__desk">
+                                <div class="bcn-tnd__folder" data-tnd-folder="">
+                                    <ol class="bcn-tnd__steps" aria-label="Tender status">
+                                        <li data-ts="draft">Draft</li><li data-ts="pending_admin">Pending Admin Review</li><li data-ts="submitted">Submitted</li><li data-ts="won">Tender Won</li>
+                                    </ol>
+                                    <dl class="bcn-tnd__meta">
+                                        <div><dt>Status</dt><dd data-tnd-state="">Draft</dd></div>
+                                        <div><dt>Submitted by (Admin)</dt><dd data-tnd-by="">Not yet</dd></div>
+                                        <div><dt>Project lifecycle</dt><dd data-tnd-life="">Tender</dd></div>
+                                    </dl>
+                                    <div class="bcn-tnd__acts" data-tnd-acts=""></div>
+                                    <p class="bcn-msg bcn-msg--dark" data-tnd-msg="" role="status" aria-live="polite"></p>
+                                    <div class="bcn-tnd__stamp" data-tnd-stamp="" aria-hidden="true"><b>Tender Won</b><span>TND-00001</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>More industries</div>
-<h2 class="h2" data-rv style="margin:14px 0 26px">Other apps, built the same way</h2>
-<div class="otherapps" data-rv><a href="app-school.html">✎&nbsp; School Management</a><a href="app-hotel.html">⌂&nbsp; Hotel Management</a><a href="app-salon.html">✣&nbsp; Salon &amp; Spa</a><a href="app-attendance.html">◷&nbsp; Smart Attendance</a><a href="app-gym.html">◎&nbsp; Gym Management</a><a href="app-storeops.html">▣&nbsp; StoreOps — C-store &amp; Fuel</a><a href="app-carwash.html">⇄&nbsp; Car Wash</a><a href="app-travel.html">➤&nbsp; Tour &amp; Travel</a><a href="app-lawfirm.html">§&nbsp; Law Firm</a><a href="app-carloan.html">€&nbsp; Car Loan</a><a href="app-restaurant.html">♨&nbsp; Restaurant</a></div>
-<p class="cap" style="margin:26px auto 0;max-width:560px">Example portfolio for this concept — the final BizNav app list and each app's scope are agreed together.</p></div></section>
-<section class="cta">
-<div class="ov"><div class="wrap"><img class="mark" src="assets/logo-white.svg" alt="BizNav" data-rv><h2 data-rv>Question not here?</h2><p data-rv style="max-width:540px;margin:16px auto 34px">Ask us directly — the intro consultation is free and without obligation.</p><div data-rv><a class="btn primary" href="contact.html">Book a free consultation</a></div></div></div></section>
+                
+                <section id="contract-milestones" class="bcn-ms" data-bcn-ms="" aria-labelledby="bcn-ms-h">
+                    <div class="bcn-wrap">
+                        <div class="bcn-head" data-reveal="">
+                            <div><p class="bcn-eyebrow">Contracts and payment milestones</p><h2 id="bcn-ms-h" class="bcn-h2">Bill by quantity, percent or <em>fixed amount</em></h2></div>
+                            <p class="bcn-head__lead">A contract bills by BOQ quantity, percentage milestones or fixed amounts, and milestones can never total more than its value. Try CTR/00001: RM50,400, 5% retention and a 10% advance, as on the demo contracts.</p>
+                        </div>
+                        <div class="bcn-ms__grid">
+                            <div class="bcn-ms__left">
+                                <div class="bcn-ms__basis" role="radiogroup" aria-label="Billing basis">
+                                    <button type="button" role="radio" aria-checked="false" class="bcn-seg" data-basis="boq">BOQ / Measurement</button>
+                                    <button type="button" role="radio" aria-checked="true" class="bcn-seg is-on" data-basis="percentage">Percentage Milestones</button>
+                                    <button type="button" role="radio" aria-checked="false" class="bcn-seg" data-basis="fixed">Fixed Amount Milestones</button>
+                                </div>
+                                <div class="bcn-ms__head">
+                                    <span>CTR/00001 <em class="bcn-state" data-ms-state="">Draft</em></span>
+                                    <span>Contract value <b>RM50,400</b></span>
+                                </div>
+                                <div class="bcn-ms__rows" data-ms-rows=""></div>
+                                <div class="bcn-ms__tot" data-ms-tot=""></div>
+                                <div class="bcn-ms__acts" data-ms-acts=""></div>
+                                <p class="bcn-msg" data-ms-msg="" role="status" aria-live="polite"></p>
+                            </div>
+                            <div class="bcn-ms__right">
+                                <div class="bcn-gauge" data-ms-gauge="">
+                                    <svg viewBox="0 0 220 220" aria-hidden="true">
+                                        <circle class="bcn-gauge__bg" cx="110" cy="110" r="88"></circle>
+                                        <circle class="bcn-gauge__fill" data-ms-arc="" cx="110" cy="110" r="88" stroke-dasharray="0 553"></circle>
+                                        <g class="bcn-gauge__ticks"><line x1="110" y1="12" x2="110" y2="30"></line><line x1="208" y1="110" x2="190" y2="110"></line><line x1="110" y1="208" x2="110" y2="190"></line><line x1="12" y1="110" x2="30" y2="110"></line></g>
+                                    </svg>
+                                    <div class="bcn-gauge__mid"><b data-ms-pct="">0.00%</b><span>customer paid</span><em data-ms-badge="">Not Started</em></div>
+                                </div>
+                                <dl class="bcn-ms__money">
+                                    <div><dt>Invoiced to customer</dt><dd data-ms-inv="">RM0</dd></div>
+                                    <div><dt>Paid by customer</dt><dd data-ms-paid="">RM0</dd></div>
+                                    <div><dt>Advance invoiced</dt><dd data-ms-adv="">No</dd></div>
+                                </dl>
+                                <p class="bcn-ms__note">Payment progress is paid ÷ contract value. Retention is held back on every bill, so the first 25% installment pays 23.75%.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="site-progress" class="bcn-prog" data-bcn-prog="" aria-labelledby="bcn-prog-h">
+                    <div class="bcn-wrap">
+                        <div class="bcn-head" data-reveal="">
+                            <div><p class="bcn-eyebrow">Sites, phases and activities</p><h2 id="bcn-prog-h" class="bcn-h2">Progress you <em>cannot round up</em></h2></div>
+                            <p class="bcn-head__lead">Progress comes from executed over planned quantity, averaged up from activity to phase, site and project, and nothing is marked Done before its work is. Drag the demo's quantities on Block 1.</p>
+                        </div>
+                        <div class="bcn-prog__grid">
+                            <div class="bcn-prog__phases" data-prog-phases=""></div>
+                            <div class="bcn-prog__side">
+                                <div class="bcn-prog__tower" aria-hidden="true">
+                                    <div class="bcn-prog__bands" data-prog-bands=""></div>
+                                    <span class="bcn-prog__crane"><i></i></span>
+                                </div>
+                                <dl class="bcn-prog__roll">
+                                    <div><dt>SITE-00001 Block 1</dt><dd data-prog-site="">50%</dd></div>
+                                    <div class="is-b2" data-prog-b2row="" hidden="hidden"><dt>SITE-00002 Block 2, no phases yet</dt><dd>0%</dd></div>
+                                    <div class="is-total"><dt>PRJ-00001 project</dt><dd data-prog-proj="">50%</dd></div>
+                                </dl>
+                                <label class="bcn-check"><input type="checkbox" data-prog-b2=""/><span>Add Block 2 to the project</span></label>
+                                <div class="bcn-prog__acts">
+                                    <button type="button" class="bcn-btn bcn-btn--line bcn-btn--sm" data-prog-fill="">Finish every activity</button>
+                                    <button type="button" class="bcn-btn bcn-btn--primary bcn-btn--sm" data-prog-hand="">Complete handover</button>
+                                </div>
+                                <p class="bcn-msg" data-prog-msg="" role="status" aria-live="polite"></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="materials" class="bcn-mat" data-bcn-mat="" aria-labelledby="bcn-mat-h">
+                    <div class="bcn-wrap">
+                        <div class="bcn-head bcn-head--light" data-reveal="">
+                            <div><p class="bcn-eyebrow bcn-eyebrow--light">Procurement and materials</p><h2 id="bcn-mat-h" class="bcn-h2 bcn-h2--light">From the site's request to <em>the vendor's bill</em></h2></div>
+                            <p class="bcn-head__lead">A site request becomes an RFQ, a confirmed purchase order and a posted vendor bill, and the request tracks ordered, pending and billed amounts. Move MR/00003, 140 units at RM5, along.</p>
+                        </div>
+                        <div class="bcn-mat__lanes" data-mat-lanes="">
+                            <div class="bcn-mat__lane" data-lane="draft"><h3>Draft</h3></div>
+                            <div class="bcn-mat__lane" data-lane="submitted"><h3>Submitted</h3></div>
+                            <div class="bcn-mat__lane" data-lane="approved"><h3>Approved</h3></div>
+                            <div class="bcn-mat__lane" data-lane="purchased"><h3>Purchased</h3></div>
+                            <article class="bcn-mat__card" data-mat-card="">
+                                <header><b>MR/00003</b><span>SITE-00001 Block 1</span></header>
+                                <p>Construction Material · 140 Units × RM5</p>
+                                <dl>
+                                    <div><dt>Estimated</dt><dd>RM700</dd></div>
+                                    <div><dt>Ordered qty</dt><dd data-mat-oq="">0</dd></div>
+                                    <div><dt>Pending qty</dt><dd data-mat-pq="">140</dd></div>
+                                    <div><dt>Ordered amount</dt><dd data-mat-oa="">RM0</dd></div>
+                                    <div><dt>Billed amount</dt><dd data-mat-ba="">RM0</dd></div>
+                                </dl>
+                            </article>
+                        </div>
+                        <div class="bcn-mat__docs">
+                            <div class="bcn-mat__po" data-mat-po="">
+                                <p class="bcn-mat__doc"><i class="fa fa-file-text-o" aria-hidden="true"></i> Purchase order <b data-mat-po-name="">not raised</b> <em class="bcn-state" data-mat-po-state="">None</em></p>
+                                <div class="bcn-step" data-mat-po-qty="">
+                                    <span>Ordered on the RFQ</span>
+                                    <button type="button" data-mq="-20" aria-label="Order 20 fewer">-</button><b data-mat-qty="">140</b><button type="button" data-mq="20" aria-label="Order 20 more">+</button>
+                                </div>
+                                <p class="bcn-mat__doc"><i class="fa fa-file-o" aria-hidden="true"></i> Vendor bill <b data-mat-bill-name="">none</b> <em class="bcn-state" data-mat-bill-state="">None</em></p>
+                            </div>
+                            <div class="bcn-mat__acts" data-mat-acts=""></div>
+                            <p class="bcn-msg bcn-msg--dark" data-mat-msg="" role="status" aria-live="polite"></p>
+                        </div>
+                        <div class="bcn-mat__issue">
+                            <div>
+                                <h3>Material issue MI/00001 to Block 1</h3>
+                                <p>Balance is issued minus consumed minus wastage. The dashboard values material cost as consumed quantity times cost price.</p>
+                            </div>
+                            <div class="bcn-mat__sliders">
+                                <label><span>Issued <b data-iv="issued">100</b></span><input type="range" min="0" max="140" step="1" value="100" data-is="issued"/></label>
+                                <label><span>Consumed <b data-iv="consumed">78</b></span><input type="range" min="0" max="140" step="1" value="78" data-is="consumed"/></label>
+                                <label><span>Wastage <b data-iv="wastage">4</b></span><input type="range" min="0" max="40" step="1" value="4" data-is="wastage"/></label>
+                            </div>
+                            <div class="bcn-mat__bal">
+                                <div class="bcn-mat__stack" aria-hidden="true"><i class="is-c" data-ib="consumed"></i><i class="is-w" data-ib="wastage"></i><i class="is-b" data-ib="balance"></i></div>
+                                <p><span>Balance on site</span><b data-iv="balance">18</b></p>
+                                <p><span>Material cost on the dashboard</span><b data-iv="cost">RM390</b></p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="site-costs" class="bcn-cost" data-bcn-cost="" aria-labelledby="bcn-cost-h">
+                    <div class="bcn-wrap">
+                        <div class="bcn-head" data-reveal="">
+                            <div><p class="bcn-eyebrow">Labour and equipment</p><h2 id="bcn-cost-h" class="bcn-h2">A day on site, <em>priced to the ringgit</em></h2></div>
+                            <p class="bcn-head__lead">Labour costs hours plus overtime at 1.5 times the hourly rate, equipment costs operating hours only, and both become vendor bills. Book a day for the demo worker at RM10 an hour and the Concrete Mixer at RM25.</p>
+                        </div>
+                        <div class="bcn-cost__grid">
+                            <div class="bcn-card bcn-cost__card">
+                                <div class="bcn-cost__title"><i class="fa fa-user" aria-hidden="true"></i><div><b>Labour allocation</b><small>Cyberjaya Commercial Tower Site Worker · General Labour · RM10 / h</small></div></div>
+                                <div class="bcn-punch" aria-hidden="true"><span data-punch=""></span></div>
+                                <div class="bcn-step"><span>Hours</span><button type="button" data-cs="hours" data-d="-1" aria-label="One hour fewer">-</button><b data-cv="hours">8</b><button type="button" data-cs="hours" data-d="1" aria-label="One hour more">+</button></div>
+                                <div class="bcn-step"><span>Overtime hours</span><button type="button" data-cs="ot" data-d="-1" aria-label="One overtime hour fewer">-</button><b data-cv="ot">2</b><button type="button" data-cs="ot" data-d="1" aria-label="One overtime hour more">+</button></div>
+                                <label class="bcn-check"><input type="checkbox" data-cc="rate" checked="checked"/><span>Hourly cost set on the employee</span></label>
+                                <p class="bcn-cost__formula" data-cf="labour">(8 + 2 × 1.5) × RM10 = <b>RM110</b></p>
+                            </div>
+                            <div class="bcn-card bcn-cost__card">
+                                <div class="bcn-cost__title"><i class="fa fa-truck" aria-hidden="true"></i><div><b>Equipment usage</b><small>EQ-DEMO-01 Concrete Mixer · Owned · RM25 / h</small></div></div>
+                                <div class="bcn-meter" aria-hidden="true"><span data-meter="">1</span><span>2</span><span>4</span><span>6</span><span>.0</span><small>hour meter</small></div>
+                                <div class="bcn-step"><span>Operating hours</span><button type="button" data-cs="op" data-d="-1" aria-label="One operating hour fewer">-</button><b data-cv="op">6</b><button type="button" data-cs="op" data-d="1" aria-label="One operating hour more">+</button></div>
+                                <div class="bcn-step"><span>Downtime hours</span><button type="button" data-cs="down" data-d="-1" aria-label="One downtime hour fewer">-</button><b data-cv="down">1</b><button type="button" data-cs="down" data-d="1" aria-label="One downtime hour more">+</button></div>
+                                <label class="bcn-check"><input type="checkbox" data-cc="vendor" checked="checked"/><span>Vendor set on the equipment</span></label>
+                                <p class="bcn-cost__formula" data-cf="equip">6 × RM25 = <b>RM150</b> · downtime is not costed</p>
+                            </div>
+                            <div class="bcn-card bcn-cost__bill">
+                                <div class="bcn-cost__tabs" role="tablist" aria-label="Vendor bill">
+                                    <button type="button" role="tab" aria-selected="true" class="bcn-seg is-on" data-bt="labour">Labour bill</button>
+                                    <button type="button" role="tab" aria-selected="false" class="bcn-seg" data-bt="equip">Equipment bill</button>
+                                </div>
+                                <div class="bcn-cost__lines" data-bill-lines="" role="tabpanel" aria-live="polite"></div>
+                                <h3 class="bcn-cost__h">Money spent on PRJ-00001</h3>
+                                <ul class="bcn-cost__spent" data-spent=""></ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="progress-billing" class="bcn-ra" data-bcn-ra="" aria-labelledby="bcn-ra-h">
+                    <div class="bcn-wrap">
+                        <div class="bcn-head" data-reveal="">
+                            <div><p class="bcn-eyebrow">Progress billing</p><h2 id="bcn-ra-h" class="bcn-h2">A progress claim that <em>remembers the last one</em></h2></div>
+                            <p class="bcn-head__lead">Each bill claims this period's BOQ quantities, and the quantities already claimed on certified bills come forward on their own. Certify it and it becomes a customer invoice with retention and recovery as their own lines.</p>
+                        </div>
+                        <div class="bcn-ra__paper">
+                            <header class="bcn-ra__top">
+                                <div><p class="bcn-ra__kicker">Progress bill</p><h3 data-ra-name="">RA/00001</h3><p>CTR/00001 · BOQ / Measurement · retention 5%</p></div>
+                                <ol class="bcn-ra__states" aria-label="Bill status"><li data-rs="draft">Draft</li><li data-rs="certified">Certified</li><li data-rs="invoiced">Invoiced</li></ol>
+                            </header>
+                            <div class="bcn-ra__scroll">
+                                <table class="bcn-ra__table">
+                                    <thead><tr><th scope="col">BOQ item</th><th scope="col">Previously invoiced</th><th scope="col">This period</th><th scope="col">Total to date</th><th scope="col">Rate</th><th scope="col">Amount</th></tr></thead>
+                                    <tbody data-ra-body=""></tbody>
+                                </table>
+                            </div>
+                            <div class="bcn-ra__sum">
+                                <div class="bcn-ra__adj">
+                                    <label><span>Advance recovery (RM)</span><input type="number" min="0" step="10" value="990" data-ra-adv=""/></label>
+                                    <label><span>Deductions (RM)</span><input type="number" min="0" step="10" value="0" data-ra-ded=""/></label>
+                                </div>
+                                <dl class="bcn-ra__totals">
+                                    <div><dt>Gross amount</dt><dd data-ra-gross="">RM9,900</dd></div>
+                                    <div><dt>Retention 5%</dt><dd data-ra-ret="">−RM495</dd></div>
+                                    <div><dt>Advance recovery</dt><dd data-ra-advv="">−RM990</dd></div>
+                                    <div><dt>Deductions</dt><dd data-ra-dedv="">−RM0</dd></div>
+                                    <div class="is-net"><dt>Net payable (invoice)</dt><dd data-ra-net="">RM8,415</dd></div>
+                                </dl>
+                            </div>
+                            <div class="bcn-ra__acts" data-ra-acts=""></div>
+                            <p class="bcn-msg" data-ra-msg="" role="status" aria-live="polite"></p>
+                            <div class="bcn-ra__inv" data-ra-inv="" hidden="hidden"></div>
+                            <span class="bcn-ra__seal" data-ra-seal="" aria-hidden="true">Certified</span>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="owner-dashboard" class="bcn-owner" aria-labelledby="bcn-owner-h">
+                    <div class="bcn-wrap">
+                        <div class="bcn-head bcn-head--light" data-reveal="">
+                            <div><p class="bcn-eyebrow bcn-eyebrow--light">The owner's view</p><h2 id="bcn-owner-h" class="bcn-h2 bcn-h2--light">Every project, <em>one dashboard</em></h2></div>
+                            <p class="bcn-head__lead">The dashboard recomputes on every filter, from company and project to site, contractor, stage and dates, with a previous month or year to compare. Its status cards turn amber or red on the module's own thresholds.</p>
+                        </div>
+                        <div class="bcn-dash" data-dash="">
+                            <div class="bcn-dash__filters" aria-hidden="true"><span>All projects</span><span>All sites</span><span>Last 12 months</span><span class="is-on">Compare: Previous Year</span></div>
+                            <div class="bcn-dash__cards">
+                                <div class="bcn-kpi" data-kpi="good"><span>Project Progress</span><b data-count="58.4" data-fmt="pct">0</b><small>Across 5 projects</small></div>
+                                <div class="bcn-kpi" data-kpi="danger"><span>Planned vs Actual</span><b data-count="3.6" data-fmt="pct">0</b><small>RM2,220 over budget</small></div>
+                                <div class="bcn-kpi" data-kpi="good"><span>Cash Flow</span><b data-count="69100" data-fmt="inr">0</b><small>Revenue minus total cost</small></div>
+                                <div class="bcn-kpi" data-kpi="warn"><span>Procurement Status</span><b data-count="5" data-fmt="int">0</b><small>0 open MRs · 5 pending POs</small></div>
+                                <div class="bcn-kpi" data-kpi="good"><span>Labour Utilisation</span><b data-count="74.8" data-fmt="pct">0</b><small>3,420 hours booked</small></div>
+                                <div class="bcn-kpi" data-kpi="warn"><span>RFIs</span><b data-count="3" data-fmt="int">0</b><small>Awaiting response</small></div>
+                                <div class="bcn-kpi" data-kpi="warn"><span>Schedule Health</span><b data-count="60" data-fmt="pct">0</b><small>2 delayed</small></div>
+                                <div class="bcn-kpi" data-kpi="danger"><span>Safety / Quality</span><b data-count="6" data-fmt="int">0</b><small>Open findings</small></div>
+                            </div>
+                            <div class="bcn-dash__row">
+                                <div class="bcn-dpanel"><p class="bcn-dpanel__t">Cost by Category</p>
+                                    <ul class="bcn-bars"><li><span>Material</span><i style="--w:100%"></i><b>RM21.6k</b></li><li><span>Subcontract</span><i style="--w:62%"></i><b>RM13.2k</b></li><li><span>Overhead</span><i style="--w:44%"></i><b>RM9.5k</b></li><li><span>Equipment</span><i style="--w:29%"></i><b>RM6.3k</b></li><li><span>Labour</span><i style="--w:18%"></i><b>RM3.7k</b></li></ul></div>
+                                <div class="bcn-dpanel"><p class="bcn-dpanel__t">Budget vs Committed vs Actual vs Forecast</p>
+                                    <div class="bcn-cols">
+                                        <div><i style="--h:82%"></i><i style="--h:74%"></i><i style="--h:88%"></i><i style="--h:93%"></i><span>Civil</span></div>
+                                        <div><i style="--h:64%"></i><i style="--h:60%"></i><i style="--h:55%"></i><i style="--h:62%"></i><span>Finishing</span></div>
+                                        <div><i style="--h:70%"></i><i style="--h:72%"></i><i style="--h:78%"></i><i style="--h:84%"></i><span>MEP</span></div>
+                                        <div><i style="--h:40%"></i><i style="--h:38%"></i><i style="--h:44%"></i><i style="--h:46%"></i><span>Overheads</span></div>
+                                    </div>
+                                    <p class="bcn-legend"><span class="l1">Budget</span><span class="l2">Committed</span><span class="l3">Actual</span><span class="l4">Forecast</span></p></div>
+                                <div class="bcn-dpanel"><p class="bcn-dpanel__t">Delayed Projects</p>
+                                    <ul class="bcn-alerts"><li><i></i><div><b>Penang Office Plaza</b><small>In progress, past its planned end</small></div></li><li><i></i><div><b>Johor Bahru Warehouse</b><small>Done, finished after its planned end</small></div></li><li class="is-ok"><i></i><div><b>Shah Alam Hospital Block</b><small>On schedule</small></div></li></ul></div>
+                            </div>
+                        </div>
+                        <p class="bcn-owner__note">Illustrative figures on the five demo projects.</p>
+                    </div>
+                </section>
+
+                
+                <section id="modules" class="bcn-sec bcn-sec--dark bcn-modx" aria-labelledby="bcn-mods-h">
+                    <div class="bcn-wrap">
+                        <div class="bcn-modx__head" data-reveal="">
+                            <p class="bcn-eyebrow bcn-eyebrow--light">What is inside</p>
+                            <h2 id="bcn-mods-h" class="bcn-h2 bcn-h2--light">Five apps, <em>one project</em></h2>
+                            <p class="bcn-sec__lead">The core with projects and tenders, the commercial layer, procurement, site operations with the dashboard, and the construction website.</p>
+                        </div>
+                        <div class="bsx-ring" data-bsx-ring="" tabindex="0" aria-roledescription="carousel" aria-label="Modules, use the arrow keys to turn">
+                            <div class="bsx-ring__stage">
+                                <div class="bsx-ring__wheel">
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">01</span><h3>Construction Core and Projects</h3><p>Projects with a lifecycle stage, sites, phases and activities whose executed quantities roll up into progress, tenders with admin review, cost codes and project types.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">02</span><h3>Estimation and Commercial Control</h3><p>Estimates and BOQ with revisions, customer contracts with BOQ, percentage or fixed milestones, progress bills with retention and advance recovery, budgets, job cost sheets and subcontract work orders.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">03</span><h3>Procurement and Materials</h3><p>Material requests from site to RFQ, purchase order and vendor bill, job cost sheets raised as purchase orders per vendor, and material issues with consumption, wastage and balance.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">04</span><h3>Site Operations</h3><p>Labour allocations with overtime at 1.5 times, equipment usage, RFIs, quality inspections, safety records, a document register, handover with a defects liability period and the owner's dashboard.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">05</span><h3>Construction website and sign in</h3><p>A branded login and sign up, and a public website with the project portfolio, project pages and an enquiry form.</p></article>
+                                </div>
+                                <i class="bsx-ring__floor" aria-hidden="true"></i>
+                            </div>
+                            <div class="bsx-ring__ctl">
+                                <button type="button" class="bsx-ring__btn" data-ring-prev="" aria-label="Previous module"><i class="fa fa-arrow-left" aria-hidden="true"></i></button>
+                                <span class="bsx-ring__idx" data-ring-idx=""><b>01</b> / 05</span>
+                                <button type="button" class="bsx-ring__btn" data-ring-next="" aria-label="Next module"><i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+                            </div>
+                            <div class="bsx-ring__dots" aria-hidden="true"></div>
+                            <p class="visually-hidden" data-ring-live="" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="faq" class="bcn-faqx" data-bcn-faq="" aria-labelledby="bcn-faq-h">
+                    <div class="bcn-wrap">
+                        <div class="bcn-head" data-reveal="">
+                            <div><p class="bcn-eyebrow">What contractors ask first</p><h2 id="bcn-faq-h" class="bcn-h2">Frequently asked <em>questions</em></h2></div>
+                            <p class="bcn-head__lead">Pull a sheet from the drawing register. Each answer is issued on its own sheet.</p>
+                        </div>
+                        <div class="bcn-dwg">
+                            <div class="bcn-dwg__reg">
+                                <p class="bcn-dwg__cap">Drawing register · pick a sheet</p>
+                                <ol class="bcn-dwg__list" role="tablist" aria-label="Questions" aria-orientation="vertical">
+                                    <li><button type="button" role="tab" id="bcn-faq-q1" aria-controls="bcn-faq-a1" aria-selected="true" tabindex="0" class="bcn-dwg__tab is-on" data-f="0"><em>A-101</em><span>Does it keep BOQ revisions?</span></button></li>
+                                    <li><button type="button" role="tab" id="bcn-faq-q2" aria-controls="bcn-faq-a2" aria-selected="false" tabindex="-1" class="bcn-dwg__tab" data-f="1"><em>A-102</em><span>What does a tender need before review?</span></button></li>
+                                    <li><button type="button" role="tab" id="bcn-faq-q3" aria-controls="bcn-faq-a3" aria-selected="false" tabindex="-1" class="bcn-dwg__tab" data-f="2"><em>A-103</em><span>How is a progress bill worked out?</span></button></li>
+                                    <li><button type="button" role="tab" id="bcn-faq-q4" aria-controls="bcn-faq-a4" aria-selected="false" tabindex="-1" class="bcn-dwg__tab" data-f="3"><em>A-104</em><span>Can we bill by milestones instead?</span></button></li>
+                                    <li><button type="button" role="tab" id="bcn-faq-q5" aria-controls="bcn-faq-a5" aria-selected="false" tabindex="-1" class="bcn-dwg__tab" data-f="4"><em>A-105</em><span>How is project progress calculated?</span></button></li>
+                                    <li><button type="button" role="tab" id="bcn-faq-q6" aria-controls="bcn-faq-a6" aria-selected="false" tabindex="-1" class="bcn-dwg__tab" data-f="5"><em>A-106</em><span>How do materials go from request to bill?</span></button></li>
+                                    <li><button type="button" role="tab" id="bcn-faq-q7" aria-controls="bcn-faq-a7" aria-selected="false" tabindex="-1" class="bcn-dwg__tab" data-f="6"><em>A-107</em><span>What does the owner's dashboard show?</span></button></li>
+                                </ol>
+                            </div>
+                            <div class="bcn-dwg__sheet">
+                                <div class="bcn-dwg__grid" aria-hidden="true"></div>
+                                <div class="bcn-dwg__panel is-on" role="tabpanel" id="bcn-faq-a1" aria-labelledby="bcn-faq-q1"><h3>Does it keep BOQ revisions?</h3><p>Yes. An estimate holds BOQ sections and lines with an item code, unit, cost code, original and revised quantity and rate. The amount is quantity times rate, using the revised quantity when it is set. Approving locks the estimate; Create Revision files it as Superseded and opens the next revision as a new draft, so the original is never overwritten.</p></div>
+                                <div class="bcn-dwg__panel" role="tabpanel" id="bcn-faq-a2" aria-labelledby="bcn-faq-q2"><h3>What does a tender need before review?</h3><p>An approved estimate, the SST registration no., company details, previous project experience and supporting documents. If anything is missing, the tender stays in Draft and the system lists what to add. Only a Construction Manager can approve the review, which submits the tender; it is then marked Tender Won or Lost.</p></div>
+                                <div class="bcn-dwg__panel" role="tabpanel" id="bcn-faq-a3" aria-labelledby="bcn-faq-q3"><h3>How is a progress bill worked out?</h3><p>Each BOQ claim line takes this period's quantity at the BOQ rate, and the quantity already claimed on earlier certified bills is filled in for you. Retention is the gross times the contract's retention percent. Net payable is gross minus retention, advance recovery and deductions, and the customer invoice shows each deduction as its own line.</p></div>
+                                <div class="bcn-dwg__panel" role="tabpanel" id="bcn-faq-a4" aria-labelledby="bcn-faq-q4"><h3>Can we bill by milestones instead?</h3><p>Yes. A contract bills by BOQ measurement, by percentage milestones or by fixed amounts. A percentage contract activated without milestones gets four 25% installments. Milestones can never add up to more than the contract value or 100%, and Create Milestone Bill always takes the next unbilled one.</p></div>
+                                <div class="bcn-dwg__panel" role="tabpanel" id="bcn-faq-a5" aria-labelledby="bcn-faq-q5"><h3>How is project progress calculated?</h3><p>From the work itself. An activity's progress is executed over planned quantity, a phase averages its activities, a site averages its phases and the project averages its sites. A phase or site cannot be marked Done, and a handover cannot be completed, until the work under it reaches 100%.</p></div>
+                                <div class="bcn-dwg__panel" role="tabpanel" id="bcn-faq-a6" aria-labelledby="bcn-faq-q6"><h3>How do materials go from request to bill?</h3><p>The site raises a material request, which is submitted and approved. Create RFQ turns it into a purchase order with every line linked back. Confirming the order marks the request Purchased, and the vendor bill carries the request and the project. Issues to site record what was consumed, wasted and left.</p></div>
+                                <div class="bcn-dwg__panel" role="tabpanel" id="bcn-faq-a7" aria-labelledby="bcn-faq-q7"><h3>What does the owner's dashboard show?</h3><p>Live figures for any mix of project, site, customer, contractor, type, stage and dates: progress, planned against actual cost, cash flow, procurement, labour utilisation, open RFIs, schedule health and open safety and quality findings, with cost by category, budget against committed, actual and forecast, and BOQ planned against executed.</p></div>
+                                <div class="bcn-dwg__block" aria-hidden="true">
+                                    <div><span>Project</span><b>BizNav Construction</b></div>
+                                    <div><span>Sheet</span><b data-f-no="">A-101</b></div>
+                                    <div><span>Rev</span><b>0</b></div>
+                                    <div class="bcn-dwg__ok" data-f-stamp=""><span>Status</span><b>Issued for answer</b></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+        <section class="bsx-more" aria-labelledby="bsx-more-h">
+            <div class="bsx-wrap">
+                <div class="bsx-more__head">
+                    <p class="bsx-eyebrow">More from BizNav</p>
+                    <h2 id="bsx-more-h" class="bsx-h2">Other industries we run <em>on Odoo</em></h2>
+                    <p class="bsx-more__lead">Each one is built the same way: one system for the whole business, made for how that industry really works.</p>
+                </div>
+                <ul class="bsx-more__grid">
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-school.html">
+                                <i aria-hidden="true" class="fa fa-graduation-cap bsx-more__ic"></i>
+                                <b>School Management</b>
+                                <span>Admissions, fees, exams and hostels</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-hotel.html">
+                                <i aria-hidden="true" class="fa fa-bed bsx-more__ic"></i>
+                                <b>Hotel Management</b>
+                                <span>Reservations, front desk and guest folios</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-salon.html">
+                                <i aria-hidden="true" class="fa fa-scissors bsx-more__ic"></i>
+                                <b>Salon Management</b>
+                                <span>Bookings, stylists and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-attendance.html">
+                                <i aria-hidden="true" class="fa fa-id-badge bsx-more__ic"></i>
+                                <b>Smart Attendance</b>
+                                <span>Face scan and NFC check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-gym.html">
+                                <i aria-hidden="true" class="fa fa-heartbeat bsx-more__ic"></i>
+                                <b>Gym Management</b>
+                                <span>Members, classes and QR check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-storeops.html">
+                                <i aria-hidden="true" class="fa fa-shopping-basket bsx-more__ic"></i>
+                                <b>StoreOps</b>
+                                <span>Petrol stations and convenience stores</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carwash.html">
+                                <i aria-hidden="true" class="fa fa-car bsx-more__ic"></i>
+                                <b>Car Wash Management</b>
+                                <span>Bays, live queue, QC and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-travel.html">
+                                <i aria-hidden="true" class="fa fa-plane bsx-more__ic"></i>
+                                <b>Tour and Travel</b>
+                                <span>Departures, suppliers and agencies</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-lawfirm.html">
+                                <i aria-hidden="true" class="fa fa-balance-scale bsx-more__ic"></i>
+                                <b>Law Firm Management</b>
+                                <span>Matters, hearings, billing and a client portal</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carloan.html">
+                                <i aria-hidden="true" class="fa fa-credit-card bsx-more__ic"></i>
+                                <b>Car Loan Management</b>
+                                <span>Applications, credit checks, approval and instalments</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-restaurant.html">
+                                <i aria-hidden="true" class="fa fa-cutlery bsx-more__ic"></i>
+                                <b>Restaurant Management</b>
+                                <span>Tables, kitchen display and recipe stock</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                </ul>
+            </div>
+        </section>
+
+                
+                <section id="contact" class="bcn-cta">
+                    <div class="bcn-wrap">
+                        <h2>See it running on your own projects</h2>
+                        <p>We set it up with your cost codes, BOQ templates, sites and contracts, and walk your estimators, site teams and accounts through a real project.</p>
+                        <div class="bcn-cta__row">
+                            <a class="bcn-btn bcn-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                            <a class="bcn-btn bcn-btn--ghost" href="#estimate-boq">Try the BOQ</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </div>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-white.svg" alt="BizNav"><p style="font-size:14px;max-width:280px">Business &amp; digital navigation. We help organisations find direction in digital chaos — business logic leads, technology follows.</p></div>
 <div><h6>Services</h6><a href="erp.html">ERP — Odoo</a><a href="osapp.html">OsApp</a><a href="apps.html">Industry apps</a><a href="services.html">AI &amp; Automation</a></div>
@@ -410,4 +1025,4 @@ if(sw){const msgs={sl:'Slovenska različica bo pripravljena v polni izvedbi — 
 document.querySelectorAll('.sched').forEach(s=>{const rows=s.querySelectorAll('.row');let i=0;
  setInterval(()=>{if(i<rows.length){rows[i++].classList.add('ok')}else{rows.forEach(r=>r.classList.remove('ok'));i=0}},1400)});
 });
-</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script></body></html>
+</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script><script src="assets/gren/js/gren_runtime.js"></script><script src="assets/gren/js/bsi_page_cursors.js"></script><script src="assets/gren/js/bsx_premium.js"></script><script src="assets/gren/js/bsi_construction_web_page.js"></script><script>GrenRuntime.mount()</script></body></html>

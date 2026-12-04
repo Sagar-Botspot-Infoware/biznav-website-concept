@@ -1,9 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Gym Management — BizNav industry app</title><meta name="description" content="Gym Management on Odoo, delivered the BizNav way: analysis first, then a phased implementation.">
+<title>Gym Management — BizNav industry app</title><meta name="description" content="Memberships, class timetables with waitlist promotion, QR check-in with live occupancy, lockers, trainers and a member portal, all in one Odoo system.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
 :root{--bg:#0A101B;--bg2:#0D1420;--navy:#141E2D;--card:#111a28;--ink:#EAF0F7;--mut:#9AA8BA;--line:rgba(255,255,255,.09);
 --teal:#00C2BE;--sky:#7FB2D6;--coral:#FF6F67;--amber:#F5B04C;--green:#3FC97C;--violet:#A585D1;--slate:#6F93AF;
@@ -302,67 +303,536 @@ nav .links .mega .allrow a{display:inline-flex;font-weight:700;color:#54768E}
 .appgrid .ico{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(84,118,142,.1);color:#54768E;border-radius:9px;margin-bottom:14px}
 .devrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .devrow span{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#575757}
-</style></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
-<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
-<style>/* APPDETAIL v1 */
-.factrow .card{padding:22px 22px}
-.factrow h3{margin:0 0 6px;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:#54768E}
-.factrow p{margin:0;font-size:15px}
-.fgrid .card h3{margin:0 0 8px;font-size:17px}
-.fgrid .card p{margin:0 0 10px;font-size:14.5px}
-.wfsteps{max-width:660px;margin:0 auto;display:grid;gap:0;text-align:left}
-.wfstep{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.wfstep:last-child{border-bottom:none}
-.wfn{flex:0 0 32px;height:32px;border-radius:50%;background:#141E2D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.wfstep h4{margin:2px 0 4px;font-size:16px}
-.wfstep p{margin:0;color:var(--mut);font-size:14.5px}
-.qa{max-width:720px;margin:0 auto;text-align:left}
-.qa .qaq{border-top:1px solid var(--line);padding:18px 0}
-.qa .qaq:first-child{border-top:none}
-.qa h4{margin:0 0 6px;font-size:16.5px}
-.qa p{margin:0;color:var(--mut);font-size:14.5px}
-.otherapps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.otherapps a{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#141E2D}
-.otherapps a:hover{border-color:#54768E;color:#54768E}
+
+/* GREN v10 — neutralise the BizNav shell's element rules inside the app content
+   (equal specificity, later in the cascade; every page rule carries a class so still wins) */
+.gren{padding-top:70px;background:#fff;color:#141E2D;font-family:'Work Sans',system-ui,sans-serif;line-height:1.5;font-size:16px}
+:where(.gren) section{padding:0;position:revert}
+:where(.gren) h1,:where(.gren) h2,:where(.gren) h3,:where(.gren) h4,:where(.gren) h5,:where(.gren) h6{margin:0 0 .5rem;font-weight:500;line-height:1.2;letter-spacing:normal;color:inherit}
+:where(.gren) p{margin:0 0 1rem;color:inherit}
+:where(.gren) ul,:where(.gren) ol{padding-left:2rem;margin:0 0 1rem}
+:where(.gren) dl{margin:0 0 1rem}:where(.gren) dd{margin:0 0 .5rem}
+:where(.gren) img,:where(.gren) svg{display:revert;vertical-align:middle}
+:where(.gren) img{max-width:100%}
+:where(.gren) a{color:#54768E;text-decoration:none}
+:where(.gren) label{display:inline-block;font-size:inherit;font-weight:inherit;color:inherit;margin:0}
+:where(.gren) summary{display:list-item;padding:0;font-size:inherit;font-weight:inherit;justify-content:normal}
+:where(.gren) summary::after{content:none}
+:where(.gren) details p{padding:0;font-size:inherit}
+:where(.gren) input,:where(.gren) select,:where(.gren) textarea,:where(.gren) button{font:inherit;margin:0}
+:where(.gren) button{cursor:pointer}
+:where(.gren) .btn{display:inline-block;padding:.5rem 1rem;border-radius:9px;font-weight:600;line-height:1.5;text-align:center;border:1px solid transparent;cursor:pointer;gap:normal;box-shadow:none}
+:where(.gren) .btn-lg{padding:.75rem 1.5rem;font-size:1.1rem}
+.gren .container{width:100%;max-width:1320px;margin:0 auto;padding:0 12px}
+.gren .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 </style>
-<section class="hero" style="min-height:58vh"><div class="wrap"><div>
-<div class="chip sky" data-rv>Industry app · Gym Management</div>
-<h1 class="h1" data-rv>Members, classes,<br><span class='gx'>renewals — handled.</span></h1>
-<p class="lead" data-rv style="font-size:18px;margin:24px 0 32px;max-width:580px">Memberships, class bookings, trainers and QR check-in in one system, with renewals chased automatically instead of from memory.</p>
-<div class="btns" data-rv><a class="btn primary" href="contact.html">Book a free consultation</a><a class="btn ghost" href="apps.html">All apps</a></div>
-</div></div></section>
+<link rel="stylesheet" href="assets/gren/css/gym.css"></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
+<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html" class="on">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
+<div class="gren">
+                    
 
-<section><div class="wrap"><div class="grid g3 factrow appgrid"><div class="card" data-rv><h3>Access</h3><p>Front desk browser + QR check-in at the door.</p></div><div class="card" data-rv><h3>Used by</h3><p>Front desk, trainers and the owner.</p></div><div class="card" data-rv><h3>Accounting</h3><p>Membership fees and renewals post as invoices automatically.</p></div></div></div></section>
+            
+                <div id="wrap" class="bgm">
 
-<section class="light"><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip" data-rv>Everyday features</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">What the team uses daily</h2>
-<p data-rv style="margin:0;color:var(--mut)">The registers and records the team touches every day — in one database instead of separate spreadsheets.</p></div>
-<div class="grid g3 fgrid"><div class="card" data-rv><h3>Memberships</h3><p>Plans with duration, price and freeze rules; each member's status visible at a glance.</p><p class="cap" style="margin:0">Used by: Front desk</p></div><div class="card" data-rv><h3>QR check-in</h3><p>Members scan in at the door; expired memberships are flagged on the spot.</p><p class="cap" style="margin:0">Used by: Members</p></div><div class="card" data-rv><h3>Class schedule</h3><p>Classes with capacity and trainer; bookings close when the class is full.</p><p class="cap" style="margin:0">Used by: Members, trainers</p></div><div class="card" data-rv><h3>Trainer management</h3><p>Trainer hours, assigned classes and PT sessions on one record.</p><p class="cap" style="margin:0">Used by: Owner</p></div><div class="card" data-rv><h3>Renewal reminders</h3><p>Expiring memberships surface automatically for follow-up before they lapse.</p><p class="cap" style="margin:0">Used by: Front desk</p></div><div class="card" data-rv><h3>Walk-ins &amp; day passes</h3><p>Casual visits sold and recorded without polluting the member base.</p><p class="cap" style="margin:0">Used by: Front desk</p></div></div></div></section>
+                <section id="gym-hero" class="bgm-stage" data-bgm-hero="" data-gym3d-url="assets/gren/lib/bsi_gym3d/gym_tour_3d.js" aria-labelledby="bgm-h1">
+                    <div class="bgm-stage__sticky">
+                        <div class="bgm-stage__bg" aria-hidden="true"></div>
 
-<section><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip sky" data-rv>Connected, not separate</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">Where departments meet</h2>
-<p data-rv style="margin:0;color:var(--mut)">The capabilities that link operations to accounting and management, instead of leaving each as its own island.</p></div>
-<div class="grid g3 appgrid"><div class="card" data-rv><div class="ico">◎</div><h3 style="margin:0 0 8px;font-size:17px">Renewals as a pipeline</h3><p style="margin:0;font-size:14.5px">Expiries become a worked list with reminders — retention stops depending on who remembers.</p></div><div class="card" data-rv><div class="ico">◎</div><h3 style="margin:0 0 8px;font-size:17px">Check-in data you can use</h3><p style="margin:0;font-size:14.5px">Visit frequency per member shows who is about to churn before they do.</p></div><div class="card" data-rv><div class="ico">◎</div><h3 style="margin:0 0 8px;font-size:17px">PT sessions tracked</h3><p style="margin:0;font-size:14.5px">Personal-training packages count down per session, visible to member and trainer.</p></div></div></div></section>
+                        <p class="visually-hidden">Animation: a 3D walk through a working gym. The camera starts over the whole club, then stops at the strength zone, the free weights, the cardio floor and the recovery area, with members training at each. Each stop is paired with what the software does there.</p>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>How it works</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Join to renewal</h2>
-<div class="wfsteps"><div class="wfstep" data-rv><div class="wfn">1</div><div><h4>Join</h4><p>A member signs up on a plan; the invoice posts automatically.</p></div></div><div class="wfstep" data-rv><div class="wfn">2</div><div><h4>Check-in</h4><p>Each visit is a QR scan — status checked, visit logged.</p></div></div><div class="wfstep" data-rv><div class="wfn">3</div><div><h4>Classes</h4><p>Bookings respect capacity; attendance is recorded per class.</p></div></div><div class="wfstep" data-rv><div class="wfn">4</div><div><h4>Expiry nears</h4><p>The member appears on the renewal list with their visit history.</p></div></div><div class="wfstep" data-rv><div class="wfn">5</div><div><h4>Renewal</h4><p>One click renews the plan and posts the next invoice.</p></div></div></div></div></section>
+                        
+                        <div class="bgm-stage__poster" aria-hidden="true"></div>
+                        <div class="bgm-stage__canvas" data-bgm-canvas="" aria-hidden="true"></div>
+                        <div class="bgm-stage__scrim" aria-hidden="true"></div>
 
-<section><div class="wrap" style="text-align:center">
-<div class="chip sky" data-rv>Questions owners ask first</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Frequently asked</h2>
-<div class="qa"><div class="qaq" data-rv><h4>Door access control?</h4><p>QR check-in flags status at the desk; turnstile integration is scoped per gym.</p></div><div class="qaq" data-rv><h4>Can members book classes themselves?</h4><p>Self-booking is scoped per gym — capacity and schedules are already enforced.</p></div><div class="qaq" data-rv><h4>Family or corporate plans?</h4><p>Plans are configurable, including multi-member and corporate arrangements.</p></div></div></div></section>
+                        <div class="bgm-stage__layer">
+                            <div class="bgm-wrap">
+                                <div class="bgm-stage__intro">
+                                    <p class="bgm-eyebrow"><span class="bgm-eyebrow__dot"></span>One tap and they are training</p>
+                                    <h1 id="bgm-h1">Run the floor, <span class="bsx-script">not the paperwork</span></h1>
+                                    <p class="bgm-lead">Memberships, classes, lockers, trainers and the front desk in one Odoo system. Members join online, tap in at the door, book a class from their phone and see their own progress.</p>
+                                    <div class="bgm-stage__ctas">
+                                        <a class="bgm-btn bgm-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                                        <a class="bgm-btn bgm-btn--ghost" href="#what-is-biznav-gym-management">See what it does <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                                    </div>
+                                    <ul class="bgm-stage__stats" aria-label="At a glance">
+                                        <li><strong>17</strong><span>modules, installed as you need them</span></li>
+                                        <li><strong>4</strong><span>dashboards: owner, manager, trainer, desk</span></li>
+                                        <li><strong>1</strong><span>system for every branch</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>More industries</div>
-<h2 class="h2" data-rv style="margin:14px 0 26px">Other apps, built the same way</h2>
-<div class="otherapps" data-rv><a href="app-school.html">✎&nbsp; School Management</a><a href="app-hotel.html">⌂&nbsp; Hotel Management</a><a href="app-salon.html">✣&nbsp; Salon &amp; Spa</a><a href="app-attendance.html">◷&nbsp; Smart Attendance</a><a href="app-storeops.html">▣&nbsp; StoreOps — C-store &amp; Fuel</a><a href="app-carwash.html">⇄&nbsp; Car Wash</a><a href="app-travel.html">➤&nbsp; Tour &amp; Travel</a><a href="app-construction.html">⚒&nbsp; Construction</a><a href="app-lawfirm.html">§&nbsp; Law Firm</a><a href="app-carloan.html">€&nbsp; Car Loan</a><a href="app-restaurant.html">♨&nbsp; Restaurant</a></div>
-<p class="cap" style="margin:26px auto 0;max-width:560px">Example portfolio for this concept — the final BizNav app list and each app's scope are agreed together.</p></div></section>
-<section class="cta">
-<div class="ov"><div class="wrap"><img class="mark" src="assets/logo-white.svg" alt="BizNav" data-rv><h2 data-rv>Question not here?</h2><p data-rv style="max-width:540px;margin:16px auto 34px">Ask us directly — the intro consultation is free and without obligation.</p><div data-rv><a class="btn primary" href="contact.html">Book a free consultation</a></div></div></div></section>
+                        <div class="bgm-stage__layer bgm-stage__layer--caps">
+                            <div class="bgm-wrap">
+                                <h2 class="visually-hidden">What happens when a member walks in</h2>
+                                <div class="bgm-caps">
+                                    <article class="bgm-cap">
+                                        <div class="bgm-cap__meta"><span>The club</span><span>01 / 05</span></div>
+                                        <h3>Members tap in, the floor count moves</h3>
+                                        <p>A QR code from the member portal, or the member code at the desk. Every check-in moves one live occupancy figure across every branch.</p>
+                                    </article>
+                                    <article class="bgm-cap">
+                                        <div class="bgm-cap__meta"><span>Strength</span><span>02 / 05</span></div>
+                                        <h3>Plans and records follow the member</h3>
+                                        <p>Trainers set workout plans; members log sets, personal records and body measurements from their phone.</p>
+                                    </article>
+                                    <article class="bgm-cap">
+                                        <div class="bgm-cap__meta"><span>Free weights</span><span>03 / 05</span></div>
+                                        <h3>Coaches see every client</h3>
+                                        <p>The trainer portal lists each coach's clients with their plans, sessions and attendance, and the follow-ups that are due.</p>
+                                    </article>
+                                    <article class="bgm-cap">
+                                        <div class="bgm-cap__meta"><span>Cardio</span><span>04 / 05</span></div>
+                                        <h3>Classes fill, the waitlist moves</h3>
+                                        <p>Members book a spin seat from the timetable. When someone cancels, the first person on the waitlist is promoted automatically.</p>
+                                    </article>
+                                    <article class="bgm-cap">
+                                        <div class="bgm-cap__meta"><span>Recovery</span><span>05 / 05</span></div>
+                                        <h3>Lockers, freezes and servicing</h3>
+                                        <p>Lockers are assigned from the desk, members request freezes from the portal, and equipment is flagged before its service is overdue.</p>
+                                        <div class="bgm-cap__done">
+                                            <span class="bgm-cap__check"><i class="fa fa-check" aria-hidden="true"></i></span>
+                                            <div><strong>Visit logged</strong><small>member, club, time in, time out</small></div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+                        </div>
+
+                        <ol class="bgm-crumbs" aria-label="Club tour">
+                            <li><i class="fa fa-building-o" aria-hidden="true"></i> Club</li>
+                            <li>Strength</li>
+                            <li>Free weights</li>
+                            <li>Cardio</li>
+                            <li>Recovery</li>
+                        </ol>
+
+                        <div class="bgm-ticker" aria-hidden="true">
+                            <div class="bgm-ticker__live"><i></i><span>Live</span><small>club floor</small></div>
+                            <strong data-tick-n="94">94</strong>
+                            <span class="bgm-ticker__txt">members in the club right now, across every branch</span>
+                            <a class="bgm-ticker__cta" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+
+                        <div class="bgm-stage__hint" aria-hidden="true"><span class="bgm-mouse"><span></span></span>Scroll to tour the club</div>
+                    </div>
+                </section>
+
+                <section id="what-is-biznav-gym-management" class="bgm-sec">
+                    <div class="bgm-wrap bgm-about">
+                        <div class="bgm-about__copy">
+                            <p class="bgm-eyebrow">A club, on one record</p>
+                            <h2 class="bgm-h2">What is BizNav <em>Gym Management</em>?</h2>
+                            <p>BizNav Gym Management is a suite of Odoo modules that runs a gym or a chain of them: clubs and branches, member records, membership plans and contracts, class timetables and bookings, lockers, trainers, equipment servicing, and a member portal with a progressive web app. The front desk, the owner and the member all read the same data.</p>
+                            <p>You install only the parts you use. The base module carries clubs, members, trainers and disciplines; everything else sits on top of it.</p>
+                        </div>
+                        <dl class="bgm-about__facts">
+                            <div><dt>Runs on</dt><dd>Your own Odoo 19 server, one database for every branch</dd></div>
+                            <div><dt>Members get</dt><dd>A self-service portal and an installable web app for phones</dd></div>
+                            <div><dt>Staff get</dt><dd>Four dashboards: owner, manager, trainer and front desk</dd></div>
+                            <div><dt>Billing</dt><dd>Recurring membership invoicing, packs, trials and freezes</dd></div>
+                            <div><dt>Integrates</dt><dd>A REST JSON API for profiles, workouts and measurements</dd></div>
+                        </dl>
+                    </div>
+                </section>
+
+                <section id="a-members-first-month" class="bgm-journey" data-bgm-journey="" aria-labelledby="bgm-journey-h">
+                    <div class="bgm-journey__sticky">
+                        <div class="bgm-wrap bgm-journey__grid">
+                            <div class="bgm-journey__copy">
+                                <p class="bgm-eyebrow">From the website to the renewal</p>
+                                <h2 id="bgm-journey-h" class="bgm-h2">A member's <em>first month</em></h2>
+                                <p class="bgm-journey__lead">Six moments in one membership, each handled by the system rather than a clipboard.</p>
+                                <div class="bgm-steps__wrap">
+                                    <div class="bgm-steps__rail"><span class="bgm-steps__fill"></span></div>
+                                    <ol class="bgm-steps" aria-label="Steps in a membership">
+                                        <li class="bgm-step"><span class="bgm-step__num">1</span>
+                                            <div><strong>Join online</strong><p>Pick a plan and a branch on the website and pay; the contract is created with the first invoice.</p></div>
+                                        </li>
+                                        <li class="bgm-step"><span class="bgm-step__num">2</span>
+                                            <div><strong>Sign the waiver</strong><p>The waiver is signed on the phone before the first visit, and stored against the contract.</p></div>
+                                        </li>
+                                        <li class="bgm-step"><span class="bgm-step__num">3</span>
+                                            <div><strong>Tap in</strong><p>The QR code from the portal is scanned at the door; the contract is checked and the floor count moves.</p></div>
+                                        </li>
+                                        <li class="bgm-step"><span class="bgm-step__num">4</span>
+                                            <div><strong>Book a class</strong><p>A full class takes a waitlist place, and a cancellation promotes the next member automatically.</p></div>
+                                        </li>
+                                        <li class="bgm-step"><span class="bgm-step__num">5</span>
+                                            <div><strong>Train with a plan</strong><p>The coach's plan is on the phone; sets, personal records and measurements are logged as they happen.</p></div>
+                                        </li>
+                                        <li class="bgm-step"><span class="bgm-step__num">6</span>
+                                            <div><strong>Renew or freeze</strong><p>The next invoice raises itself; a member away for a fortnight requests a freeze from the portal.</p></div>
+                                        </li>
+                                    </ol>
+                                </div>
+                            </div>
+
+                            <div class="bgm-mock" aria-hidden="true">
+                                <div class="bgm-mock__rig">
+                                    <div class="bgm-mock__layer bgm-mock__layer--back"></div>
+                                    <div class="bgm-mock__layer bgm-mock__layer--mid"></div>
+                                    <div class="bgm-mock__window">
+                                        <div class="bgm-mock__bar"><span></span><span></span><span></span><em>Odoo · Gym</em></div>
+                                        <div class="bgm-mock__body">
+
+                                            <div class="bgm-view is-active">
+                                                <p class="bgm-pane__kicker">Website · join</p>
+                                                <p class="bgm-pane__title">Unlimited · RM 180/mo</p>
+                                                <div class="bgm-rows">
+                                                    <div><small>Branch</small><b>Club A</b></div>
+                                                    <div><small>Payment</small><b class="bgm-ok">Card · paid</b></div>
+                                                    <div><small>Contract</small><b>MEM/2026/0142</b></div>
+                                                    <div><small>First invoice</small><b>INV/2026/0388</b></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="bgm-view">
+                                                <p class="bgm-pane__kicker">Membership · waiver</p>
+                                                <p class="bgm-pane__title">Liability waiver</p>
+                                                <div class="bgm-sign"><span class="bgm-sign__line"></span><span class="bgm-sign__ink"></span></div>
+                                                <div class="bgm-rows">
+                                                    <div><small>Signed</small><b class="bgm-ok">14 Oct · on phone</b></div>
+                                                    <div><small>Contract</small><b class="bgm-ok">Active</b></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="bgm-view">
+                                                <p class="bgm-pane__kicker">Front desk · check-in</p>
+                                                <p class="bgm-pane__title">Nur Amira</p>
+                                                <div class="bgm-rows">
+                                                    <div><small>Method</small><b>QR from portal</b></div>
+                                                    <div><small>Contract</small><b class="bgm-ok">Active · paid up</b></div>
+                                                    <div><small>Time in</small><b>07:42</b></div>
+                                                    <div><small>In the club</small><b>84 of 120</b></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="bgm-view">
+                                                <p class="bgm-pane__kicker">Classes · Studio 2</p>
+                                                <p class="bgm-pane__title">Spin, 18:30</p>
+                                                <div class="bgm-seats"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-new"></i></div>
+                                                <div class="bgm-rows">
+                                                    <div><small>Booked</small><b>20 of 20</b></div>
+                                                    <div><small>Waitlist</small><b>2 waiting</b></div>
+                                                    <div><small>Promoted</small><b class="bgm-ok">Nur Amira, from waitlist</b></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="bgm-view">
+                                                <p class="bgm-pane__kicker">Fitness · workout</p>
+                                                <p class="bgm-pane__title">Strength A</p>
+                                                <div class="bgm-rows">
+                                                    <div><small>Set by</small><b>Coach Tan</b></div>
+                                                    <div><small>Back squat</small><b>3 × 5 at 80 kg</b></div>
+                                                    <div><small>Personal record</small><b class="bgm-ok">85 kg, new</b></div>
+                                                    <div><small>Body weight</small><b>62.4 kg</b></div>
+                                                </div>
+                                            </div>
+
+                                            <div class="bgm-view">
+                                                <p class="bgm-pane__kicker">Portal · my membership</p>
+                                                <p class="bgm-pane__title">Unlimited · RM 180/mo</p>
+                                                <div class="bgm-rows">
+                                                    <div><small>Next invoice</small><b>1 Nov · recurring</b></div>
+                                                    <div><small>Freeze request</small><b>10 to 24 Nov</b></div>
+                                                    <div><small>Status</small><b>Waiting for approval</b></div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="bgm-mock__step">Step <b data-gstep-no="">1</b> of 6</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="screens" class="bgm-screens" aria-labelledby="bgm-screens-h">
+                    <div class="bgm-wrap">
+                        <div class="bgm-screens__head">
+                            <p class="bgm-eyebrow bgm-eyebrow--light">The software itself</p>
+                            <h2 id="bgm-screens-h" class="bgm-h2 bgm-h2--light">Screens your team will <em>actually use</em></h2>
+                            <p class="bgm-sec__lead">From the owner's numbers to the tablet at the door and the member's own page. Click a side screen, or let it play.</p>
+                        </div>
+                        <div class="bgm-cover">
+                            <div class="bgm-cover__rig">
+                                <figure class="bgm-shot is-active" data-title="Manager dashboard" data-desc="New members, active and frozen contracts, check-ins, people on the floor and class sessions, compared with last period.">
+                                    <div class="bgm-shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>club.example/odoo/gym/manager</span></div>
+                                    <img src="assets/gren/src/gym_web_page/img/screenshots/01-manager-dashboard.webp" alt="Gym manager dashboard with KPI cards for new members, active contracts, check-ins and class sessions, a daily trend chart and contracts by status" width="1600" height="1000" loading="lazy" decoding="async"/>
+                                </figure>
+                                <figure class="bgm-shot" data-title="Front desk" data-desc="Today at the desk: check-ins, who is on the floor, trials and leads, plus a twelve month join cohort.">
+                                    <div class="bgm-shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>club.example/odoo/gym/front-desk</span></div>
+                                    <img src="assets/gren/src/gym_web_page/img/screenshots/02-front-desk.webp" alt="Front desk dashboard with check-ins, members on the floor, trials and leads, a daily trend and a join cohort strip" width="1600" height="1000" loading="lazy" decoding="async"/>
+                                </figure>
+                                <figure class="bgm-shot" data-title="Check-in kiosk" data-desc="The tablet by the door. Scan or type a member code, pick the club, and the live floor count goes up.">
+                                    <div class="bgm-shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>club.example/gym/kiosk</span></div>
+                                    <img src="assets/gren/src/gym_web_page/img/screenshots/03-check-in-kiosk.webp" alt="Self check-in kiosk with a member code field, club selector and a live now-training counter" width="1600" height="1000" loading="lazy" decoding="async"/>
+                                </figure>
+                                <figure class="bgm-shot" data-title="Member portal" data-desc="What the member sees: status, plan, days left, home club, and one tap to check in, start a workout or book a coach.">
+                                    <div class="bgm-shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>club.example/my/gym</span></div>
+                                    <img src="assets/gren/src/gym_web_page/img/screenshots/04-member-portal.webp" alt="Member portal showing membership status, days left, member code and buttons to check in, start a workout or book personal training" width="1600" height="1000" loading="lazy" decoding="async"/>
+                                </figure>
+                                <figure class="bgm-shot" data-title="Contracts" data-desc="Every contract with its plan, club, next invoice date and monthly recurring revenue, totalled at the bottom.">
+                                    <div class="bgm-shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>club.example/odoo/gym/contracts</span></div>
+                                    <img src="assets/gren/src/gym_web_page/img/screenshots/05-contracts.webp" alt="List of membership contracts with plan, club, start and end dates, next invoice date and MRR" width="1600" height="1000" loading="lazy" decoding="async"/>
+                                </figure>
+                                <figure class="bgm-shot" data-title="Lockers" data-desc="Each locker bank with free, occupied, reserved and out of service lockers, and who holds which one.">
+                                    <div class="bgm-shot__bar" aria-hidden="true"><i></i><i></i><i></i><span>club.example/odoo/gym/lockers</span></div>
+                                    <img src="assets/gren/src/gym_web_page/img/screenshots/06-lockers.webp" alt="Locker list showing free, occupied, reserved and out of service lockers and the member assigned" width="1600" height="1000" loading="lazy" decoding="async"/>
+                                </figure>
+                            </div>
+                            <p class="bgm-cover__caption" aria-live="polite"><strong data-shot-title="">Manager dashboard</strong><span data-shot-desc="">New members, active and frozen contracts, check-ins, people on the floor and class sessions, compared with last period.</span></p>
+                            <div class="bgm-tabs" role="tablist" aria-label="Product screens">
+                                <button type="button" class="bgm-tab is-active" role="tab" aria-selected="true">Manager</button>
+                                <button type="button" class="bgm-tab" role="tab" aria-selected="false">Front desk</button>
+                                <button type="button" class="bgm-tab" role="tab" aria-selected="false">Kiosk</button>
+                                <button type="button" class="bgm-tab" role="tab" aria-selected="false">Member</button>
+                                <button type="button" class="bgm-tab" role="tab" aria-selected="false">Contracts</button>
+                                <button type="button" class="bgm-tab" role="tab" aria-selected="false">Lockers</button>
+                            </div>
+                            <p class="bgm-cover__note">Captured from a demo club running the suite, shown in the BizNav colour theme.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="modules" class="bgm-sec bgm-sec--dark">
+                    <div class="bgm-wrap">
+                        <p class="bgm-eyebrow bgm-eyebrow--light">What is inside</p>
+                        <h2 class="bgm-h2 bgm-h2--light">Seventeen modules, <em>one suite</em></h2>
+                        <p class="bgm-sec__lead">Install the whole thing or only the pieces you need. Each one is a normal Odoo module.</p>
+
+                        <div class="bgm-mods" data-bgm-mods="">
+                            <div class="bgm-mods__track">
+                                <article class="bgm-mcard"><div><span class="bgm-mcard__no">01</span><h3>Base</h3><p>Clubs, members, trainers, disciplines and a one-click setup wizard.</p></div></article>
+                                <article class="bgm-mcard"><div><span class="bgm-mcard__no">02</span><h3>Membership</h3><p>Plans, contracts, recurring billing, freezes, packs, trials and waiver e-sign.</p></div></article>
+                                <article class="bgm-mcard"><div><span class="bgm-mcard__no">03</span><h3>Classes</h3><p>Timetable, sessions, capacity, waitlist auto-promotion and attendance.</p></div></article>
+                                <article class="bgm-mcard"><div><span class="bgm-mcard__no">04</span><h3>Access</h3><p>Check-in and check-out, kiosk access, live occupancy and a door webhook.</p></div></article>
+                                <article class="bgm-mcard"><div><span class="bgm-mcard__no">05</span><h3>Fitness</h3><p>Exercise library, workout plans, logs, personal records, measurements, goals and diet plans.</p></div></article>
+                                <article class="bgm-mcard"><div><span class="bgm-mcard__no">06</span><h3>Lockers</h3><p>Locker banks with assign and release, plus a public availability view.</p></div></article>
+                                <article class="bgm-mcard"><div><span class="bgm-mcard__no">07</span><h3>Maintenance</h3><p>Equipment service tracking from hours used and service dates, flagged before it is overdue.</p></div></article>
+                                <article class="bgm-mcard"><div><span class="bgm-mcard__no">08</span><h3>Member portal</h3><p>Status, workouts, progress, documents and a QR code for the door.</p></div></article>
+                                <article class="bgm-mcard"><div><span class="bgm-mcard__no">09</span><h3>Trainer portal</h3><p>A coach desk on the website: clients, plans, sessions, attendance and follow-ups.</p></div></article>
+                                <article class="bgm-mcard"><div><span class="bgm-mcard__no">10</span><h3>Dashboards</h3><p>Separate KPI views for the owner, the manager, the trainer and the front desk.</p></div></article>
+                                <article class="bgm-mcard"><div><span class="bgm-mcard__no">11</span><h3>Public website</h3><p>Branches, memberships, timetable, trainer profiles, online join and class booking.</p></div></article>
+                                <article class="bgm-mcard"><div><span class="bgm-mcard__no">12</span><h3>API and app</h3><p>A REST JSON API, plus a progressive web app members can install on a phone.</p></div></article>
+                            </div>
+                            <div class="bgm-mods__bar"><span data-mod-bar=""></span></div>
+                            <p class="bgm-mods__idx"><span data-mod-idx="">01</span> / 12</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="faq" class="bgm-sec bgm-faqx" data-bgm-faq="" aria-labelledby="bgm-faq-h">
+                    <div class="bgm-wrap">
+                        <div class="bgm-faqx__head">
+                            <p class="bgm-eyebrow">Questions</p>
+                            <h2 id="bgm-faq-h" class="bgm-h2">Asked before <em>buying</em></h2>
+                            <p class="bgm-faqx__lead">Pick a plate. The pin goes in, the stack lifts, and the answer comes up on the console.</p>
+                        </div>
+                        <div class="bgm-rack">
+                            <div class="bgm-machine is-up">
+                                <span class="bgm-machine__pulley" aria-hidden="true"><i></i></span>
+                                <span class="bgm-machine__cable" aria-hidden="true"></span>
+                                <div class="bgm-stack" role="tablist" aria-orientation="vertical" aria-label="Questions">
+                                <button type="button" class="bgm-plate is-active is-lifted" role="tab" id="bgm-faq-q1" aria-controls="bgm-faq-a1" aria-selected="true" tabindex="0" data-kg="10">
+                                    <span class="bgm-plate__kg">10<small>kg</small></span>
+                                    <span class="bgm-plate__q">More than one branch?</span>
+                                    <span class="bgm-plate__hole" aria-hidden="true"></span>
+                                </button>
+                                <button type="button" class="bgm-plate" role="tab" id="bgm-faq-q2" aria-controls="bgm-faq-a2" aria-selected="false" tabindex="-1" data-kg="20">
+                                    <span class="bgm-plate__kg">20<small>kg</small></span>
+                                    <span class="bgm-plate__q">How do members check in?</span>
+                                    <span class="bgm-plate__hole" aria-hidden="true"></span>
+                                </button>
+                                <button type="button" class="bgm-plate" role="tab" id="bgm-faq-q3" aria-controls="bgm-faq-a3" aria-selected="false" tabindex="-1" data-kg="30">
+                                    <span class="bgm-plate__kg">30<small>kg</small></span>
+                                    <span class="bgm-plate__q">When a class is full?</span>
+                                    <span class="bgm-plate__hole" aria-hidden="true"></span>
+                                </button>
+                                <button type="button" class="bgm-plate" role="tab" id="bgm-faq-q4" aria-controls="bgm-faq-a4" aria-selected="false" tabindex="-1" data-kg="40">
+                                    <span class="bgm-plate__kg">40<small>kg</small></span>
+                                    <span class="bgm-plate__q">Freezing a membership?</span>
+                                    <span class="bgm-plate__hole" aria-hidden="true"></span>
+                                </button>
+                                <button type="button" class="bgm-plate" role="tab" id="bgm-faq-q5" aria-controls="bgm-faq-a5" aria-selected="false" tabindex="-1" data-kg="50">
+                                    <span class="bgm-plate__kg">50<small>kg</small></span>
+                                    <span class="bgm-plate__q">Predictive maintenance?</span>
+                                    <span class="bgm-plate__hole" aria-hidden="true"></span>
+                                </button>
+                                <button type="button" class="bgm-plate" role="tab" id="bgm-faq-q6" aria-controls="bgm-faq-a6" aria-selected="false" tabindex="-1" data-kg="60">
+                                    <span class="bgm-plate__kg">60<small>kg</small></span>
+                                    <span class="bgm-plate__q">Do members need an app?</span>
+                                    <span class="bgm-plate__hole" aria-hidden="true"></span>
+                                </button>
+                                <button type="button" class="bgm-plate" role="tab" id="bgm-faq-q7" aria-controls="bgm-faq-a7" aria-selected="false" tabindex="-1" data-kg="70">
+                                    <span class="bgm-plate__kg">70<small>kg</small></span>
+                                    <span class="bgm-plate__q">Talking to door hardware?</span>
+                                    <span class="bgm-plate__hole" aria-hidden="true"></span>
+                                </button>
+                                    <span class="bgm-pin is-up" aria-hidden="true"><i></i></span>
+                                </div>
+                                <span class="bgm-machine__base" aria-hidden="true"></span>
+                            </div>
+                            <div class="bgm-console">
+                                <div class="bgm-console__bar"><span><i class="bgm-console__live"></i>Answer</span><span>Plate <b data-faq-no="">01</b> / 07</span></div>
+                                <div class="bgm-console__screen">
+                            <div class="bgm-console__panel is-active" role="tabpanel" id="bgm-faq-a1" aria-labelledby="bgm-faq-q1">
+                                <h3>Does it work for more than one branch?</h3>
+                                <p>Yes. Clubs are records, so members, classes, lockers and equipment all belong to a branch, and the owner dashboard reads across all of them from one database.</p>
+                            </div>
+                            <div class="bgm-console__panel" role="tabpanel" id="bgm-faq-a2" aria-labelledby="bgm-faq-q2">
+                                <h3>How do members check in?</h3>
+                                <p>With a QR code from their portal, scanned at a kiosk or by the desk. If the QR library is not installed on your server, the portal shows the member code instead and the desk can key it in.</p>
+                            </div>
+                            <div class="bgm-console__panel" role="tabpanel" id="bgm-faq-a3" aria-labelledby="bgm-faq-q3">
+                                <h3>What happens when a class is full?</h3>
+                                <p>Members join a waitlist and are ranked. When somebody cancels, the first person on the waitlist is promoted into the free seat automatically.</p>
+                            </div>
+                            <div class="bgm-console__panel" role="tabpanel" id="bgm-faq-a4" aria-labelledby="bgm-faq-q4">
+                                <h3>Can a member freeze a membership?</h3>
+                                <p>Yes. A member requests a freeze from the portal with a start and end date, and staff approve it. Frozen contracts are caught at the door.</p>
+                            </div>
+                            <div class="bgm-console__panel" role="tabpanel" id="bgm-faq-a5" aria-labelledby="bgm-faq-q5">
+                                <h3>Is equipment maintenance really predictive?</h3>
+                                <p>It is threshold based rather than a forecast model. Each machine carries hours used and a service interval, and it is flagged as due soon at eighty per cent of that interval, or when the next service date is within a fortnight.</p>
+                            </div>
+                            <div class="bgm-console__panel" role="tabpanel" id="bgm-faq-a6" aria-labelledby="bgm-faq-q6">
+                                <h3>Do members need to install an app?</h3>
+                                <p>No. The portal is a normal website. It is also a progressive web app, so members who want an icon on their home screen can install it without an app store.</p>
+                            </div>
+                            <div class="bgm-console__panel" role="tabpanel" id="bgm-faq-a7" aria-labelledby="bgm-faq-q7">
+                                <h3>Can it talk to our door hardware?</h3>
+                                <p>There is a webhook on check-in you can point at a controller, and a REST JSON API for member profiles, workouts and measurements. Specific hardware is a scoping conversation.</p>
+                            </div>
+                                </div>
+                                <div class="bgm-console__load">
+                                    <span class="bgm-console__segs" aria-hidden="true"><i class="bgm-console__seg is-on"></i><i class="bgm-console__seg"></i><i class="bgm-console__seg"></i><i class="bgm-console__seg"></i><i class="bgm-console__seg"></i><i class="bgm-console__seg"></i><i class="bgm-console__seg"></i></span>
+                                    <span><b data-faq-kg="">10</b> kg on the pin</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+        <section class="bsx-more" aria-labelledby="bsx-more-h">
+            <div class="bsx-wrap">
+                <div class="bsx-more__head">
+                    <p class="bsx-eyebrow">More from BizNav</p>
+                    <h2 id="bsx-more-h" class="bsx-h2">Other industries we run <em>on Odoo</em></h2>
+                    <p class="bsx-more__lead">Each one is built the same way: one system for the whole business, made for how that industry really works.</p>
+                </div>
+                <ul class="bsx-more__grid">
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-school.html">
+                                <i aria-hidden="true" class="fa fa-graduation-cap bsx-more__ic"></i>
+                                <b>School Management</b>
+                                <span>Admissions, fees, exams and hostels</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-hotel.html">
+                                <i aria-hidden="true" class="fa fa-bed bsx-more__ic"></i>
+                                <b>Hotel Management</b>
+                                <span>Reservations, front desk and guest folios</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-salon.html">
+                                <i aria-hidden="true" class="fa fa-scissors bsx-more__ic"></i>
+                                <b>Salon Management</b>
+                                <span>Bookings, stylists and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-attendance.html">
+                                <i aria-hidden="true" class="fa fa-id-badge bsx-more__ic"></i>
+                                <b>Smart Attendance</b>
+                                <span>Face scan and NFC check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-storeops.html">
+                                <i aria-hidden="true" class="fa fa-shopping-basket bsx-more__ic"></i>
+                                <b>StoreOps</b>
+                                <span>Petrol stations and convenience stores</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carwash.html">
+                                <i aria-hidden="true" class="fa fa-car bsx-more__ic"></i>
+                                <b>Car Wash Management</b>
+                                <span>Bays, live queue, QC and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-travel.html">
+                                <i aria-hidden="true" class="fa fa-plane bsx-more__ic"></i>
+                                <b>Tour and Travel</b>
+                                <span>Departures, suppliers and agencies</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-construction.html">
+                                <i aria-hidden="true" class="fa fa-building bsx-more__ic"></i>
+                                <b>Construction Management</b>
+                                <span>BOQ, tenders, site progress and progress claims</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-lawfirm.html">
+                                <i aria-hidden="true" class="fa fa-balance-scale bsx-more__ic"></i>
+                                <b>Law Firm Management</b>
+                                <span>Matters, hearings, billing and a client portal</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carloan.html">
+                                <i aria-hidden="true" class="fa fa-credit-card bsx-more__ic"></i>
+                                <b>Car Loan Management</b>
+                                <span>Applications, credit checks, approval and instalments</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-restaurant.html">
+                                <i aria-hidden="true" class="fa fa-cutlery bsx-more__ic"></i>
+                                <b>Restaurant Management</b>
+                                <span>Tables, kitchen display and recipe stock</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                </ul>
+            </div>
+        </section>
+
+                <section id="contact" class="bgm-cta">
+                    <div class="bgm-wrap">
+                        <h2>See it running against your own timetable</h2>
+                        <p>We will set it up with your branches, plans and classes, and walk your front desk through a day.</p>
+                        <div class="bgm-cta__row">
+                            <a class="bgm-btn bgm-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                            <a class="bgm-btn bgm-btn--ghost" href="apps.html">Checkout BizNav Best Works in Portfolio</a>
+                        </div>
+                    </div>
+                </section>
+
+                </div>
+        
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </div>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-white.svg" alt="BizNav"><p style="font-size:14px;max-width:280px">Business &amp; digital navigation. We help organisations find direction in digital chaos — business logic leads, technology follows.</p></div>
 <div><h6>Services</h6><a href="erp.html">ERP — Odoo</a><a href="osapp.html">OsApp</a><a href="apps.html">Industry apps</a><a href="services.html">AI &amp; Automation</a></div>
@@ -410,4 +880,4 @@ if(sw){const msgs={sl:'Slovenska različica bo pripravljena v polni izvedbi — 
 document.querySelectorAll('.sched').forEach(s=>{const rows=s.querySelectorAll('.row');let i=0;
  setInterval(()=>{if(i<rows.length){rows[i++].classList.add('ok')}else{rows.forEach(r=>r.classList.remove('ok'));i=0}},1400)});
 });
-</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script></body></html>
+</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script><script src="assets/gren/js/gren_runtime.js"></script><script src="assets/gren/js/bsi_page_cursors.js"></script><script src="assets/gren/js/bsx_premium.js"></script><script src="assets/gren/js/bsi_gym_web_page.js"></script><script>GrenRuntime.mount()</script></body></html>

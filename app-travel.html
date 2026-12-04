@@ -1,9 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tour &amp; Travel — BizNav industry app</title><meta name="description" content="Tour &amp; Travel on Odoo, delivered the BizNav way: analysis first, then a phased implementation.">
+<title>Tour &amp; Travel Management — BizNav industry app</title><meta name="description" content="Tour operator software on Odoo: enquiries as leads, departures with seat locks and a waitlist, eight supplier portals, agency commission and Tour Miles.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
 :root{--bg:#0A101B;--bg2:#0D1420;--navy:#141E2D;--card:#111a28;--ink:#EAF0F7;--mut:#9AA8BA;--line:rgba(255,255,255,.09);
 --teal:#00C2BE;--sky:#7FB2D6;--coral:#FF6F67;--amber:#F5B04C;--green:#3FC97C;--violet:#A585D1;--slate:#6F93AF;
@@ -302,67 +303,758 @@ nav .links .mega .allrow a{display:inline-flex;font-weight:700;color:#54768E}
 .appgrid .ico{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;background:rgba(84,118,142,.1);color:#54768E;border-radius:9px;margin-bottom:14px}
 .devrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .devrow span{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#575757}
-</style></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
-<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
-<style>/* APPDETAIL v1 */
-.factrow .card{padding:22px 22px}
-.factrow h3{margin:0 0 6px;font-size:14px;letter-spacing:.07em;text-transform:uppercase;color:#54768E}
-.factrow p{margin:0;font-size:15px}
-.fgrid .card h3{margin:0 0 8px;font-size:17px}
-.fgrid .card p{margin:0 0 10px;font-size:14.5px}
-.wfsteps{max-width:660px;margin:0 auto;display:grid;gap:0;text-align:left}
-.wfstep{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:flex-start}
-.wfstep:last-child{border-bottom:none}
-.wfn{flex:0 0 32px;height:32px;border-radius:50%;background:#141E2D;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.wfstep h4{margin:2px 0 4px;font-size:16px}
-.wfstep p{margin:0;color:var(--mut);font-size:14.5px}
-.qa{max-width:720px;margin:0 auto;text-align:left}
-.qa .qaq{border-top:1px solid var(--line);padding:18px 0}
-.qa .qaq:first-child{border-top:none}
-.qa h4{margin:0 0 6px;font-size:16.5px}
-.qa p{margin:0;color:var(--mut);font-size:14.5px}
-.otherapps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.otherapps a{border:1px solid var(--line);background:#fff;border-radius:100px;padding:8px 16px;font-size:13.5px;font-weight:600;color:#141E2D}
-.otherapps a:hover{border-color:#54768E;color:#54768E}
+
+/* GREN v10 — neutralise the BizNav shell's element rules inside the app content
+   (equal specificity, later in the cascade; every page rule carries a class so still wins) */
+.gren{padding-top:70px;background:#fff;color:#141E2D;font-family:'Work Sans',system-ui,sans-serif;line-height:1.5;font-size:16px}
+:where(.gren) section{padding:0;position:revert}
+:where(.gren) h1,:where(.gren) h2,:where(.gren) h3,:where(.gren) h4,:where(.gren) h5,:where(.gren) h6{margin:0 0 .5rem;font-weight:500;line-height:1.2;letter-spacing:normal;color:inherit}
+:where(.gren) p{margin:0 0 1rem;color:inherit}
+:where(.gren) ul,:where(.gren) ol{padding-left:2rem;margin:0 0 1rem}
+:where(.gren) dl{margin:0 0 1rem}:where(.gren) dd{margin:0 0 .5rem}
+:where(.gren) img,:where(.gren) svg{display:revert;vertical-align:middle}
+:where(.gren) img{max-width:100%}
+:where(.gren) a{color:#54768E;text-decoration:none}
+:where(.gren) label{display:inline-block;font-size:inherit;font-weight:inherit;color:inherit;margin:0}
+:where(.gren) summary{display:list-item;padding:0;font-size:inherit;font-weight:inherit;justify-content:normal}
+:where(.gren) summary::after{content:none}
+:where(.gren) details p{padding:0;font-size:inherit}
+:where(.gren) input,:where(.gren) select,:where(.gren) textarea,:where(.gren) button{font:inherit;margin:0}
+:where(.gren) button{cursor:pointer}
+:where(.gren) .btn{display:inline-block;padding:.5rem 1rem;border-radius:9px;font-weight:600;line-height:1.5;text-align:center;border:1px solid transparent;cursor:pointer;gap:normal;box-shadow:none}
+:where(.gren) .btn-lg{padding:.75rem 1.5rem;font-size:1.1rem}
+.gren .container{width:100%;max-width:1320px;margin:0 auto;padding:0 12px}
+.gren .visually-hidden{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 </style>
-<section class="hero" style="min-height:58vh"><div class="wrap"><div>
-<div class="chip sky" data-rv>Industry app · Tour &amp; Travel</div>
-<h1 class="h1" data-rv>Every departure,<br><span class='gx'>every supplier, settled.</span></h1>
-<p class="lead" data-rv style="font-size:18px;margin:24px 0 32px;max-width:580px">Tour packages, departures, bookings, itineraries and supplier settlements end to end — margins visible per departure, not discovered at year-end.</p>
-<div class="btns" data-rv><a class="btn primary" href="contact.html">Book a free consultation</a><a class="btn ghost" href="apps.html">All apps</a></div>
-</div></div></section>
+<link rel="stylesheet" href="assets/gren/css/travel.css"></head><body><nav><div class="wrap"><a href="index.html"><img src="assets/logo.svg" alt="BizNav"></a>
+<div class="links"><a href="about.html" class="">About</a><a href="services.html" class="">Services</a><a href="erp.html" class="">ERP — Odoo</a><a href="osapp.html" class="">OsApp</a><span class="navdd"><a href="apps.html" class="on">Apps<span class="car">▾</span></a><div class="mega"><div><h5>Education</h5><a href="app-school.html">School Management</a><a href="apps.html#dev">Education Management<span class="soon">soon</span></a></div><div><h5>Health &amp; lifestyle</h5><a href="app-salon.html">Salon &amp; Spa</a><a href="app-gym.html">Gym Management</a><a href="app-carwash.html">Car Wash</a></div><div><h5>Hospitality &amp; travel</h5><a href="app-hotel.html">Hotel Management</a><a href="app-restaurant.html">Restaurant</a><a href="app-travel.html">Tour &amp; Travel</a><a href="apps.html#dev">Visa Management<span class="soon">soon</span></a></div><div><h5>Finance &amp; legal</h5><a href="app-carloan.html">Car Loan</a><a href="app-lawfirm.html">Law Firm</a></div><div><h5>Workforce &amp; ops</h5><a href="app-attendance.html">Smart Attendance</a><a href="apps.html#dev">Field Service<span class="soon">soon</span></a><a href="apps.html#dev">Fleet Management<span class="soon">soon</span></a></div><div><h5>Industry &amp; ERP</h5><a href="app-storeops.html">StoreOps — C-store &amp; Fuel</a><a href="app-construction.html">Construction</a><a href="apps.html#dev">Trading ERP<span class="soon">soon</span></a><a href="apps.html#dev">Mining<span class="soon">soon</span></a><a href="apps.html#dev">Oil &amp; Gas<span class="soon">soon</span></a></div><div class="allrow"><a href="apps.html">View all apps →</a></div></div></span><a href="stories.html" class="">Examples</a><a href="pricing.html" class="">Pricing</a><span class="lang" id="langsw"><span data-l="en" class="on">EN</span><span data-l="sl" title="Slovenian version ships with the production build">SL</span><span data-l="de" title="German version ships with the production build">DE</span></span><a class="cbtn" href="contact.html">Contact us</a></div></div></nav>
+<div class="gren">
+                    
+            <div id="wrap" class="btt" data-bsx-premium="">
 
-<section><div class="wrap"><div class="grid g3 factrow appgrid"><div class="card" data-rv><h3>Access</h3><p>Browser-based for the office; documents generated per booking.</p></div><div class="card" data-rv><h3>Used by</h3><p>Tour consultants, operations and accounts.</p></div><div class="card" data-rv><h3>Accounting</h3><p>Customer invoices and supplier bills link to each departure's P&amp;L.</p></div></div></div></section>
+                
+                <section id="tour-hero" class="btt-stage" data-btt-hero="" data-tour3d-url="assets/gren/lib/bsi_tour3d/tour3d.js" aria-labelledby="btt-h1">
+                    <div class="btt-stage__sticky">
+                        <p class="visually-hidden">Animation: the Peninsula Heritage route as a floating miniature of Kuala Lumpur, Malacca and Penang. At night, website enquiries fly in to the tour operator's office in Kuala Lumpur and the guests' flight lands. A split-flap departures board shows the packages while 25 seats fill and some are held. The eight kinds of supplier rise as holograms and ring the trip, each turning confirmed. At sunrise the coach runs to Malacca and its heritage quarter, then north to Penang and George Town. At golden hour a boarding pass rises: trip completed, Tour Miles earned.</p>
+                        <div class="btt-stage__poster" aria-hidden="true"></div>
+                        <div class="btt-stage__canvas" data-btt-canvas="" aria-hidden="true"></div>
+                        <div class="btt-stage__scrim" aria-hidden="true"></div>
+                        <div class="btt-chips" aria-hidden="true">
+                            <div class="btt-chip" data-chip="enquiry"><span class="btt-chip__pill"><b>New enquiries</b><span><em data-chip-v="enq">11</em> today · Peninsula Heritage, 4 adults</span></span><i class="btt-chip__stem"></i><i class="btt-chip__dot"></i></div>
+                            <div class="btt-chip" data-chip="departure"><span class="btt-chip__pill"><b>Peninsula Heritage · 12 Dec</b><span><em data-chip-v="booked">12</em> of 25 booked · <em data-chip-v="held">4</em> held</span></span><i class="btt-chip__stem"></i><i class="btt-chip__dot"></i></div>
+                            <div class="btt-chip" data-chip="suppliers"><span class="btt-chip__pill"><b>Supplier requests</b><span><em data-chip-v="sup">3</em> of 8 confirmed</span></span><i class="btt-chip__stem"></i><i class="btt-chip__dot"></i></div>
+                            <div class="btt-chip" data-chip="trip"><span class="btt-chip__pill"><b>Peninsula Heritage · <em data-chip-v="leg">Day 2</em></b><span data-chip-v="route">Kuala Lumpur to Malacca, by coach</span></span><i class="btt-chip__stem"></i><i class="btt-chip__dot"></i></div>
+                            <div class="btt-chip" data-chip="home"><span class="btt-chip__pill"><b>Trip completed</b><span>+1,800 Tour Miles · Voyager</span></span><i class="btt-chip__stem"></i><i class="btt-chip__dot"></i></div>
+                        </div>
+                        <div class="btt-stage__layer">
+                            <div class="btt-wrap">
+                                <div class="btt-stage__intro">
+                                    <ul class="btt-tags" aria-label="Built for">
+                                        <li class="is-main"><span class="btt-plane" aria-hidden="true"></span><span>Tour and travel management</span></li>
+                                        <li>Tour operators</li><li>Travel agencies</li><li>Suppliers</li>
+                                    </ul>
+                                    <h1 id="btt-h1">Every trip, from <span class="bsx-script">enquiry to home</span></h1>
+                                    <p class="btt-lead">BizNav Tour and Travel runs a tour business end to end: enquiries as leads, departures that can't be oversold, bookings with travellers and documents, eight supplier portals, agency commission, refunds and Tour Miles, in one Odoo system.</p>
+                                    <div class="btt-stage__ctas">
+                                        <a class="btt-btn btt-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                                        <a class="btt-btn btt-btn--ghost" href="#enquiry-to-booking">Follow a booking <i class="fa fa-angle-down" aria-hidden="true"></i></a>
+                                    </div>
+                                    <ul class="btt-stage__stats" aria-label="At a glance">
+                                        <li><strong>11</strong><span>apps in one suite</span></li>
+                                        <li><strong>8</strong><span>kinds of supplier, each with a portal</span></li>
+                                        <li><strong>0</strong><span>overbooked seats: holds and a waitlist</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="btt-stage__layer btt-stage__layer--caps">
+                            <div class="btt-wrap">
+                                <h2 class="visually-hidden">A trip around the globe</h2>
+                                <div class="btt-caps">
+                                    <article class="btt-cap"><div class="btt-cap__meta"><span>Enquiry</span><span>01 / 05</span></div><h3>Every enquiry becomes a lead</h3><p>Website, phone and agency enquiries land in CRM as tour leads. The customer follows each one online: Received, Quotation ready, Confirmed, Booked.</p></article>
+                                    <article class="btt-cap"><div class="btt-cap__meta"><span>Departure</span><span>02 / 05</span></div><h3>Seats are held, never oversold</h3><p>Each departure has its seats and a minimum group size. A booking holds seats until a deadline; unpaid holds expire and the waitlist moves up on its own.</p></article>
+                                    <article class="btt-cap"><div class="btt-cap__meta"><span>Suppliers</span><span>03 / 05</span></div><h3>Eight kinds of supplier, one trip</h3><p>A confirmed booking builds its own supplier requests: hotel, airline, transport, guide, activity, visa, insurance and photographer, each answered on the supplier's portal.</p></article>
+                                    <article class="btt-cap"><div class="btt-cap__meta"><span>Trip</span><span>04 / 05</span></div><h3>The itinerary, leg by leg</h3><p>Day 2 by coach to Malacca for the heritage quarter, then north to Penang. Journey legs, hotel stays, guides and travellers' documents all sit on one booking; Ready means invoiced, paid and every document checked.</p></article>
+                                    <article class="btt-cap"><div class="btt-cap__meta"><span>Rewards</span><span>05 / 05</span></div><h3>Home again, with Tour Miles</h3><p>A finished trip earns Tour Miles, one for every RM100 spent and redeemable from 500, and the feedback rates the trip and each supplier.</p></article>
+                                </div>
+                            </div>
+                        </div>
+                        <ol class="btt-crumbs" aria-label="Trip stages">
+                            <li>Enquiry</li>
+                            <li>Departure</li>
+                            <li>Suppliers</li>
+                            <li>Trip</li>
+                            <li>Rewards</li>
+                        </ol>
+                        <div class="btt-ticker" aria-hidden="true">
+                            <div class="btt-ticker__live"><i></i><span>Live</span><small>this season</small></div>
+                            <strong data-tick-n="">1,284</strong>
+                            <span class="btt-ticker__txt">travellers booked across 42 departures, every seat held or paid, none oversold</span>
+                            <a class="btt-ticker__cta" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                        <div class="btt-stage__hint" aria-hidden="true"><span class="btt-mouse"><span></span></span>Scroll to follow the trip</div>
+                    </div>
+                </section>
+                
+                <section id="what-is-biznav-tour-and-travel" class="bsx-ans" aria-labelledby="btt-what-h">
+                    <div class="bsx-wrap bsx-ans__grid">
+                        <div class="bsx-ans__copy" data-reveal="">
+                            <p class="bsx-ans__tag"><b><i class="fa fa-check" aria-hidden="true"></i></b>Software for tour operators and travel agencies</p>
+                            <p class="bsx-eyebrow">The whole trip, on one system</p>
+                            <h2 id="btt-what-h" class="bsx-h2">What is BizNav <em>Tour and Travel</em>?</h2>
+                            <p class="bsx-ans__lead">BizNav Tour and Travel is tour and travel management software built on Odoo 19 by BizNav. It takes a trip from the first enquiry, through the quotation, the booking and the suppliers, to the day the travellers come home, with finance, agencies and loyalty behind it.</p>
+                            <p>It is made for tour operators and travel agencies. Sales works the leads, operations fills departures and confirms suppliers, agencies sell on commission, and travellers follow everything on the website.</p>
+                            <a class="bsx-ans__link" href="#faq">The questions owners ask first <i class="fa fa-arrow-down" aria-hidden="true"></i></a>
+                        </div>
+                        <dl class="bsx-bento">
+                            <div class="bsx-tile bsx-tile--hero" data-spot="" data-reveal=""><i class="fa fa-cubes" aria-hidden="true"></i><dt>Runs on</dt><dd>Odoo 19 Community, with CRM, Sales, Accounting, Purchase and Loyalty</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-suitcase" aria-hidden="true"></i><dt>Sells</dt><dd>Packages with dated departures, seats, a minimum group and child pricing</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-handshake-o" aria-hidden="true"></i><dt>Suppliers</dt><dd>Hotels, airlines, transport, guides, activities, visa, insurance and photographers</dd></div>
+                            <div class="bsx-tile" data-spot="" data-reveal=""><i class="fa fa-briefcase" aria-hidden="true"></i><dt>Partners</dt><dd>Travel agencies on commission, with payouts, targets and tiers</dd></div>
+                            <div class="bsx-tile bsx-tile--wide" data-spot="" data-reveal=""><i class="fa fa-globe" aria-hidden="true"></i><dt>Travellers</dt><dd>A website for enquiries, trips, rewards and history, in ringgit</dd></div>
+                        </dl>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip" data-rv>Everyday features</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">What the team uses daily</h2>
-<p data-rv style="margin:0;color:var(--mut)">The registers and records the team touches every day — in one database instead of separate spreadsheets.</p></div>
-<div class="grid g3 fgrid"><div class="card" data-rv><h3>Package builder</h3><p>Itineraries with day-by-day services, costed per pax and season.</p><p class="cap" style="margin:0">Used by: Product team</p></div><div class="card" data-rv><h3>Departures</h3><p>Each departure date carries its own capacity, bookings and costs.</p><p class="cap" style="margin:0">Used by: Operations</p></div><div class="card" data-rv><h3>Bookings</h3><p>Travellers, rooming and extras per booking, against the departure's capacity.</p><p class="cap" style="margin:0">Used by: Consultants</p></div><div class="card" data-rv><h3>Supplier management</h3><p>Hotels, transport and guides as suppliers with rates and bills per departure.</p><p class="cap" style="margin:0">Used by: Operations</p></div><div class="card" data-rv><h3>Documents</h3><p>Confirmations, itineraries and vouchers generated from the booking.</p><p class="cap" style="margin:0">Used by: Consultants</p></div><div class="card" data-rv><h3>Agent sales</h3><p>Sub-agent bookings with their commission tracked per departure.</p><p class="cap" style="margin:0">Used by: Sales</p></div></div></div></section>
+                
+                <section id="trip-builder" class="btt-tb" data-btt-tb="" aria-labelledby="btt-tb-h">
+                    <div class="btt-wrap">
+                        <div class="btt-head2 btt-head2--light" data-reveal="">
+                            <div><p class="btt-eyebrow btt-eyebrow--light">Packages, priced live</p><h2 id="btt-tb-h" class="btt-h2 btt-h2--light">Build a trip and <em>watch it price itself</em></h2></div>
+                            <p class="btt-head2__lead">The three demo packages, day by day, as the suite stores them. Pick one, set the party and a payment plan: the route draws, the quotation adds up, and the Tour Miles and the schedule follow.</p>
+                        </div>
+                        <div class="btt-tb__pk" role="tablist" aria-label="Packages">
+                            <button type="button" role="tab" class="btt-tb__pkb is-on" aria-selected="true" data-pk="goa"><b>Langkawi Beach Escape</b><span>4 days · 3 nights</span><em>RM24,000</em></button>
+                            <button type="button" role="tab" class="btt-tb__pkb" aria-selected="false" tabindex="-1" data-pk="kerala"><b>Penang & Highlands Discovery</b><span>5 days · 4 nights</span><em>RM32,000</em></button>
+                            <button type="button" role="tab" class="btt-tb__pkb" aria-selected="false" tabindex="-1" data-pk="raj"><b>Peninsula Heritage Tour</b><span>6 days · 5 nights</span><em>RM45,000</em></button>
+                        </div>
+                        <div class="btt-tb__grid">
+                            <div class="btt-tb__map" aria-hidden="true">
+                                <svg class="btt-tb__svg" viewBox="0 0 600 440" preserveAspectRatio="xMidYMid meet" data-tb-svg="">
+                                    <defs>
+                                        <pattern id="btt-tb-grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="rgba(201,213,222,.07)" stroke-width="1"></path></pattern>
+                                        <radialGradient id="btt-tb-glow"><stop offset="0" stop-color="#C9D5DE" stop-opacity=".55"></stop><stop offset="1" stop-color="#C9D5DE" stop-opacity="0"></stop></radialGradient>
+                                    </defs>
+                                    <rect width="600" height="440" fill="url(#btt-tb-grid)"></rect>
+                                    <g class="btt-tb__rings"><circle cx="300" cy="220" r="90"></circle><circle cx="300" cy="220" r="160"></circle><circle cx="300" cy="220" r="230"></circle></g>
+                                    <path class="btt-tb__route-bg" data-tb-route-bg="" d=""></path>
+                                    <path class="btt-tb__route" data-tb-route="" d=""></path>
+                                    <g data-tb-stops=""></g>
+                                    <circle class="btt-tb__halo" data-tb-halo="" r="26" cx="-50" cy="-50" fill="url(#btt-tb-glow)"></circle>
+                                    <circle class="btt-tb__dot" data-tb-dot="" r="7" cx="-50" cy="-50"></circle>
+                                </svg>
+                                <div class="btt-tb__region"><span>Region</span><b data-tb-region="">Langkawi</b><small data-tb-code="">LGK-PKG-01</small></div>
+                                <svg class="btt-tb__inset" viewBox="0 0 120 130" data-tb-inset=""><path data-tb-india="" d=""></path><circle data-tb-here="" r="5" cx="0" cy="0"></circle></svg>
+                                <div class="btt-tb__compass"><i class="fa fa-location-arrow" aria-hidden="true"></i>N</div>
+                            </div>
+                            <ol class="btt-tb__days" data-tb-days="" aria-label="Itinerary, day by day"></ol>
+                        </div>
+                        <div class="btt-tb__bar">
+                            <div class="btt-tb__pax" role="group" aria-label="Travellers">
+                                <div class="btt-step"><span>Adults</span><button type="button" data-px="adults" data-d="-1" aria-label="One adult fewer">-</button><b data-pxv="adults">2</b><button type="button" data-px="adults" data-d="1" aria-label="One adult more">+</button></div>
+                                <div class="btt-step"><span>Children</span><button type="button" data-px="children" data-d="-1" aria-label="One child fewer">-</button><b data-pxv="children">1</b><button type="button" data-px="children" data-d="1" aria-label="One child more">+</button></div>
+                                <div class="btt-step"><span>Infants <small>under 2</small></span><button type="button" data-px="infants" data-d="-1" aria-label="One infant fewer">-</button><b data-pxv="infants">0</b><button type="button" data-px="infants" data-d="1" aria-label="One infant more">+</button></div>
+                            </div>
+                            <div class="btt-tb__terms" role="radiogroup" aria-label="Payment plan">
+                                <button type="button" role="radio" aria-checked="true" class="btt-term is-on" data-term="50,0|50,30">50 / 50</button>
+                                <button type="button" role="radio" aria-checked="false" class="btt-term" data-term="30,0|70,30">30 / 70</button>
+                                <button type="button" role="radio" aria-checked="false" class="btt-term" data-term="25,0|25,30|50,60">25 / 25 / 50</button>
+                                <button type="button" role="radio" aria-checked="false" class="btt-term" data-term="50,0|25,35|25,49">50 + 2 instalments</button>
+                                <button type="button" role="radio" aria-checked="false" class="btt-term" data-term="100,0">100% now</button>
+                            </div>
+                            <div class="btt-tb__sum" aria-live="polite">
+                                <div class="btt-tb__total"><span>Quotation</span><b data-tb-total="">RM72,000</b><small data-tb-calc="">3 × RM24,000</small></div>
+                                <div class="btt-tb__kv"><span>Tour Miles</span><b data-tb-miles="">+720</b></div>
+                                <div class="btt-tb__kv"><span>Due today</span><b data-tb-now="">RM36,000</b></div>
+                            </div>
+                            <ol class="btt-tb__sched" data-tb-sched="" aria-label="Payment schedule"></ol>
+                        </div>
+                        <p class="btt-note btt-note--light">Children pay the adult price; infants are priced per package (free in the demo). Tour Miles: one for every RM100. Payment plans are the suite's own terms.</p>
+                    </div>
+                </section>
 
-<section><div class="wrap"><div style="text-align:center;max-width:640px;margin:0 auto 36px">
-<div class="chip sky" data-rv>Connected, not separate</div>
-<h2 class="h2" data-rv style="margin:14px 0 10px">Where departments meet</h2>
-<p data-rv style="margin:0;color:var(--mut)">The capabilities that link operations to accounting and management, instead of leaving each as its own island.</p></div>
-<div class="grid g3 appgrid"><div class="card" data-rv><div class="ico">➤</div><h3 style="margin:0 0 8px;font-size:17px">P&amp;L per departure</h3><p style="margin:0;font-size:14.5px">Revenue and supplier costs meet on the departure, so margin is known before the bus leaves.</p></div><div class="card" data-rv><div class="ico">➤</div><h3 style="margin:0 0 8px;font-size:17px">Supplier settlement</h3><p style="margin:0;font-size:14.5px">Supplier bills reconcile against what was actually consumed per departure.</p></div><div class="card" data-rv><div class="ico">➤</div><h3 style="margin:0 0 8px;font-size:17px">Capacity discipline</h3><p style="margin:0;font-size:14.5px">Bookings count against real capacity — no overselling the coach.</p></div></div></div></section>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>How it works</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Package to settlement</h2>
-<div class="wfsteps"><div class="wfstep" data-rv><div class="wfn">1</div><div><h4>Package</h4><p>The itinerary is built and costed once.</p></div></div><div class="wfstep" data-rv><div class="wfn">2</div><div><h4>Departure</h4><p>A date opens with capacity and confirmed supplier rates.</p></div></div><div class="wfstep" data-rv><div class="wfn">3</div><div><h4>Bookings</h4><p>Travellers book in; invoices post per booking.</p></div></div><div class="wfstep" data-rv><div class="wfn">4</div><div><h4>Operate</h4><p>Vouchers and rooming lists go out; changes tracked.</p></div></div><div class="wfstep" data-rv><div class="wfn">5</div><div><h4>Settle</h4><p>Supplier bills reconcile; the departure closes with its real margin.</p></div></div></div></div></section>
 
-<section><div class="wrap" style="text-align:center">
-<div class="chip sky" data-rv>Questions owners ask first</div>
-<h2 class="h2" data-rv style="margin:14px 0 30px">Frequently asked</h2>
-<div class="qa"><div class="qaq" data-rv><h4>Flights and GDS?</h4><p>Flight content is scoped per agency in the analysis phase; land arrangements work out of the box.</p></div><div class="qaq" data-rv><h4>B2B agents?</h4><p>Sub-agents book against the same departures with their own pricing and commission.</p></div><div class="qaq" data-rv><h4>Multi-currency?</h4><p>Supplier costs and selling prices can run in different currencies with accounting handling the conversion.</p></div></div></div></section>
+                
+                <section id="enquiry-to-booking" class="btt-flow" data-btt-flow="" aria-labelledby="btt-flow-h">
+                    <div class="btt-wrap">
+                        <div class="btt-head2" data-reveal="">
+                            <div><p class="btt-eyebrow">Sales, and what the customer sees</p><h2 id="btt-flow-h" class="btt-h2">From enquiry to <em>booked</em>, in step</h2></div>
+                            <p class="btt-head2__lead">The tour lead in CRM and the customer's My Enquiries page move together. Step through one Peninsula Heritage enquiry and watch both sides.</p>
+                        </div>
+                        <div class="btt-flow__grid">
+                            <div class="btt-crm">
+                                <div class="btt-crm__top"><b>Tour leads</b><span>CRM pipeline</span></div>
+                                <ol class="btt-crm__cols" aria-label="Lead stages">
+                                    <li class="btt-crm__col is-on" data-col="0"><span>New</span><i class="btt-crm__slot"></i></li>
+                                    <li class="btt-crm__col" data-col="1"><span>Qualified</span><i class="btt-crm__slot"></i></li>
+                                    <li class="btt-crm__col" data-col="2"><span>Quotation</span><i class="btt-crm__slot"></i></li>
+                                    <li class="btt-crm__col" data-col="3"><span>Booking</span><i class="btt-crm__slot"></i></li>
+                                    <li class="btt-crm__col" data-col="4"><span>Won</span><i class="btt-crm__slot"></i></li>
+                                </ol>
+                                <div class="btt-lcard" data-lead="" aria-hidden="true"><b>Peninsula Heritage Tour</b><span>4 adults · 12 Dec · RM180,000</span><i class="btt-lcard__bar"><i data-lead-bar=""></i></i></div>
+                                <div class="btt-crm__steps">
+                                    <div class="btt-crm__step is-on" data-step="0"><h3>Enquiry received</h3><p>A website enquiry for the Peninsula Heritage, 4 adults, December. It arrives as a tour lead with the package, dates and group size filled in.</p></div>
+                                    <div class="btt-crm__step" data-step="1"><h3>Dates and budget checked</h3><p>The sales team calls back, confirms a departure with seats and notes the budget. Nothing to retype: the lead keeps everything.</p></div>
+                                    <div class="btt-crm__step" data-step="2"><h3>Quotation sent</h3><p>A quotation goes out from the package price, with child pricing and add-ons. The customer sees it under My Enquiries and can accept it online.</p></div>
+                                    <div class="btt-crm__step" data-step="3"><h3>Booking drafted, seats held</h3><p>Accepting creates a draft booking on the 12 December departure and holds 4 seats until the payment deadline.</p></div>
+                                    <div class="btt-crm__step" data-step="4"><h3>Advance paid, all booked</h3><p>The first payment confirms the booking on its own. Here is everything that happens in that one moment.</p></div>
+                                </div>
+                                <div class="btt-crm__ctl">
+                                    <button type="button" class="btt-btn btt-btn--line btt-btn--sm" data-flow-back="" disabled="disabled"><i class="fa fa-arrow-left" aria-hidden="true"></i> Back</button>
+                                    <button type="button" class="btt-btn btt-btn--primary btt-btn--sm" data-flow-next="">Next stage <i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+                                </div>
+                                <ul class="btt-cascade" data-cascade="" aria-label="What the first payment does">
+                                    <li><i class="fa fa-check-circle" aria-hidden="true"></i><div><b>Booking confirmed</b><span>the remaining balance stays due on the invoice</span></div></li>
+                                    <li><i class="fa fa-trophy" aria-hidden="true"></i><div><b>Lead marked Won</b><span>the CRM card closes at 100%</span></div></li>
+                                    <li><i class="fa fa-lock" aria-hidden="true"></i><div><b>4 seats locked for good</b><span>the provisional hold becomes a confirmed lock</span></div></li>
+                                    <li><i class="fa fa-truck" aria-hidden="true"></i><div><b>Supplier requests built</b><span>from the package's supplier plan: rooms, seats, guide days</span></div></li>
+                                    <li><i class="fa fa-percent" aria-hidden="true"></i><div><b>Agent commission recorded</b><span>when the booking came through an agency</span></div></li>
+                                    <li><i class="fa fa-id-card-o" aria-hidden="true"></i><div><b>Website login sent</b><span>the customer can follow the trip under My Trips</span></div></li>
+                                </ul>
+                            </div>
+                            <div class="btt-phone" aria-label="The customer&#39;s My Enquiries page">
+                                <div class="btt-phone__notch" aria-hidden="true"></div>
+                                <div class="btt-phone__screen">
+                                    <p class="btt-phone__app">My Enquiries</p>
+                                    <div class="btt-enq">
+                                        <b>Peninsula Heritage Tour</b>
+                                        <span>6 days · Kuala Lumpur, Malacca, Penang</span>
+                                        <ol class="btt-track" aria-label="Enquiry status">
+                                            <li class="is-on" data-trk="Received">Received</li>
+                                            <li data-trk="Quotation ready">Quotation ready</li>
+                                            <li data-trk="Confirmed">Confirmed</li>
+                                            <li data-trk="Booked">Booked</li>
+                                        </ol>
+                                        <p class="btt-enq__msg" data-enq-msg="" aria-live="polite">We have your enquiry and will call you back.</p>
+                                        <div class="btt-enq__quote" data-enq-quote=""><span>Quotation</span><b>RM180,000</b><small>4 × RM45,000</small><em class="btt-enq__accept">Accept online</em></div>
+                                    </div>
+                                    <div class="btt-pass" data-enq-pass="">
+                                        <div><span>Trip</span><b>KUL · MKZ · PEN</b></div>
+                                        <div><span>Departs</span><b>12 Dec</b></div>
+                                        <div><span>Travellers</span><b>4</b></div>
+                                        <i class="btt-pass__code" aria-hidden="true"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
-<section class="light"><div class="wrap" style="text-align:center">
-<div class="chip" data-rv>More industries</div>
-<h2 class="h2" data-rv style="margin:14px 0 26px">Other apps, built the same way</h2>
-<div class="otherapps" data-rv><a href="app-school.html">✎&nbsp; School Management</a><a href="app-hotel.html">⌂&nbsp; Hotel Management</a><a href="app-salon.html">✣&nbsp; Salon &amp; Spa</a><a href="app-attendance.html">◷&nbsp; Smart Attendance</a><a href="app-gym.html">◎&nbsp; Gym Management</a><a href="app-storeops.html">▣&nbsp; StoreOps — C-store &amp; Fuel</a><a href="app-carwash.html">⇄&nbsp; Car Wash</a><a href="app-construction.html">⚒&nbsp; Construction</a><a href="app-lawfirm.html">§&nbsp; Law Firm</a><a href="app-carloan.html">€&nbsp; Car Loan</a><a href="app-restaurant.html">♨&nbsp; Restaurant</a></div>
-<p class="cap" style="margin:26px auto 0;max-width:560px">Example portfolio for this concept — the final BizNav app list and each app's scope are agreed together.</p></div></section>
-<section class="cta">
-<div class="ov"><div class="wrap"><img class="mark" src="assets/logo-white.svg" alt="BizNav" data-rv><h2 data-rv>Question not here?</h2><p data-rv style="max-width:540px;margin:16px auto 34px">Ask us directly — the intro consultation is free and without obligation.</p><div data-rv><a class="btn primary" href="contact.html">Book a free consultation</a></div></div></div></section>
+                
+                <section id="departure-seats" class="btt-seats" data-btt-seats="" aria-labelledby="btt-seats-h">
+                    <div class="btt-wrap">
+                        <div class="btt-head2 btt-head2--light" data-reveal="">
+                            <div><p class="btt-eyebrow btt-eyebrow--light">Departures and seat locks</p><h2 id="btt-seats-h" class="btt-h2 btt-h2--light">A departure that <em>can't be oversold</em></h2></div>
+                            <p class="btt-head2__lead">Langkawi Beach Escape, 12 December: 30 seats and a minimum group of 10. Tap a free seat to hold it, tap a held seat to confirm the payment, tap a paid seat to cancel. Holds that pass their deadline expire, and the waitlist moves up.</p>
+                        </div>
+                        <div class="btt-seats__grid">
+                            <div class="btt-coach">
+                                <div class="btt-coach__head"><span><i class="fa fa-bus" aria-hidden="true"></i> LANGKAWI · 4 days</span><span>Price RM24,000</span></div>
+                                <div class="btt-coach__seats" data-seat-grid="" role="group" aria-label="Seats on the Langkawi departure"></div>
+                                <ul class="btt-coach__key" aria-hidden="true"><li><i class="k-free"></i>Free</li><li><i class="k-held"></i>Held</li><li><i class="k-paid"></i>Paid</li><li><i class="k-exp"></i>Expired</li></ul>
+                            </div>
+                            <div class="btt-seats__side">
+                                <div class="btt-meter">
+                                    <div class="btt-meter__n"><b data-s-paid="">0</b><span>paid</span><b data-s-held="">0</b><span>held</span><b data-s-free="">30</b><span>free</span></div>
+                                    <div class="btt-meter__bar"><i data-s-bar=""></i><em style="left:33.3%"><span>Min 10</span></em></div>
+                                    <p class="btt-meter__state" data-s-state="">Below the minimum group: flagged for review</p>
+                                </div>
+                                <div class="btt-wait">
+                                    <div class="btt-wait__top"><b>Waitlist</b><button type="button" class="btt-btn btt-btn--ghost btt-btn--sm" data-s-wait="">+ Add a family of 2</button></div>
+                                    <ol class="btt-wait__list" data-s-list="" aria-live="polite"></ol>
+                                    <p class="btt-wait__empty" data-s-empty="">No one waiting. Fill the coach, then add a family.</p>
+                                </div>
+                                <div class="btt-seats__btns">
+                                    <button type="button" class="btt-btn btt-btn--ghost btt-btn--sm" data-s-fill="">Fill the departure</button>
+                                    <button type="button" class="btt-btn btt-btn--ghost btt-btn--sm" data-s-reset="">Reset</button>
+                                </div>
+                                <ol class="btt-log" data-s-log="" aria-live="polite"></ol>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="departure-profit" class="btt-pl" data-btt-pl="" aria-labelledby="btt-pl-h">
+                    <div class="btt-wrap">
+                        <div class="btt-head2" data-reveal="">
+                            <div><p class="btt-eyebrow">Trip profit, per departure</p><h2 id="btt-pl-h" class="btt-h2">Will this departure <em>make money?</em></h2></div>
+                            <p class="btt-head2__lead">The trip's P&L sits on the departure itself. Move the bookings and confirm suppliers: profit counts confirmed costs only, pending ones are shown as a warning, and the suite explains a Loss or Below Target flag in plain words.</p>
+                        </div>
+                        <div class="btt-flap" aria-hidden="true">
+                            <div class="btt-flap__head"><span>Departure</span><span>Date</span><span>Seats</span><span>Margin</span><span>Status</span></div>
+                            <div class="btt-flap__row" data-flap=""><span data-fl="0">PENINSULA HERITAGE</span><span data-fl="1">12 DEC</span><span data-fl="2">03/25</span><span data-fl="3">-</span><span data-fl="4">-</span></div>
+                        </div>
+                        <div class="btt-pl__grid">
+                            <div class="btt-pl__ctl">
+                                <label class="btt-refund__lab" for="btt-pl-pax">Travellers booked <b data-pl-paxv="">3</b> of 25 <small>(minimum 12)</small></label>
+                                <input id="btt-pl-pax" class="btt-range" type="range" min="0" max="25" step="1" value="3" data-pl-pax=""/>
+                                <ul class="btt-pl__sup" data-pl-sup="" aria-label="Supplier requests on this departure"></ul>
+                            </div>
+                            <div class="btt-pl__out">
+                                <div class="btt-pl__kpis">
+                                    <div><span>Revenue</span><b data-pl-rev="">-</b></div>
+                                    <div><span>Confirmed supplier cost</span><b data-pl-cost="">-</b></div>
+                                    <div><span>Gross profit</span><b data-pl-prof="">-</b></div>
+                                    <div><span>Margin, target 20%</span><b data-pl-mar="">-</b></div>
+                                    <div><span>Break-even travellers</span><b data-pl-be="">-</b></div>
+                                    <div><span>Profit if pending confirm</span><b data-pl-proj="">-</b></div>
+                                </div>
+                                <div class="btt-pl__chart" aria-hidden="true"><svg viewBox="0 0 520 170" preserveAspectRatio="none" data-pl-svg=""></svg></div>
+                                <p class="btt-pl__why" data-pl-why="" aria-live="polite">-</p>
+                            </div>
+                        </div>
+                        <p class="btt-note">Peninsula Heritage Tour at RM45,000 a traveller, with the suite's demo catalogue rates. Rooms follow bookings: one room per two travellers, a night each.</p>
+                    </div>
+                </section>
+
+                
+                <section id="supplier-portals" class="btt-sup" data-btt-sup="" aria-labelledby="btt-sup-h">
+                    <div class="btt-wrap">
+                        <div class="btt-head2" data-reveal="">
+                            <div><p class="btt-eyebrow">Eight supplier portals</p><h2 id="btt-sup-h" class="btt-h2">One trip, <em>eight suppliers</em>, one margin</h2></div>
+                            <p class="btt-head2__lead">Four travellers from China on the Peninsula Heritage tour. Send the requests and watch the quotes come back from each supplier's portal. One supplier goes quiet: the reminder and the escalation are automatic.</p>
+                        </div>
+                        <div class="btt-sup__grid">
+                            <div class="btt-sup__cards">
+                                <article class="btt-scard" data-sup="hotel" data-amt="52000"><div class="btt-scard__top"><i class="fa fa-bed" aria-hidden="true"></i><span>Hotel</span><em class="btt-scard__st" data-st="">Draft</em></div><b>Malacca Heritage Hotel and partner hotels</b><small>2 rooms, 5 nights</small><div class="btt-scard__q"><span data-q="">Not requested</span></div><button type="button" class="btt-scard__alt" data-alt="">Use an alternate</button></article>
+                                <article class="btt-scard" data-sup="airline" data-amt="212000"><div class="btt-scard__top"><i class="fa fa-plane" aria-hidden="true"></i><span>Airline</span><em class="btt-scard__st" data-st="">Draft</em></div><b>Shanghai to Kuala Lumpur, return</b><small>4 seats, billed at cost</small><div class="btt-scard__q"><span data-q="">Not requested</span></div><button type="button" class="btt-scard__alt" data-alt="">Use an alternate</button></article>
+                                <article class="btt-scard" data-sup="transport" data-amt="36000"><div class="btt-scard__top"><i class="fa fa-bus" aria-hidden="true"></i><span>Transport</span><em class="btt-scard__st" data-st="">Draft</em></div><b>AC van with driver</b><small>6 days, Peninsula circuit</small><div class="btt-scard__q"><span data-q="">Not requested</span></div><button type="button" class="btt-scard__alt" data-alt="">Use an alternate</button></article>
+                                <article class="btt-scard" data-sup="guide" data-amt="12000"><div class="btt-scard__top"><i class="fa fa-flag" aria-hidden="true"></i><span>Guide</span><em class="btt-scard__st" data-st="">Draft</em></div><b>Mandarin-speaking guide</b><small>Malacca and Penang, 3 days</small><div class="btt-scard__q"><span data-q="">Not requested</span></div><button type="button" class="btt-scard__alt" data-alt="">Use an alternate</button></article>
+                                <article class="btt-scard" data-sup="activity" data-amt="8800"><div class="btt-scard__top"><i class="fa fa-ticket" aria-hidden="true"></i><span>Activity</span><em class="btt-scard__st" data-st="">Draft</em></div><b>A Famosa and light show</b><small>4 entries</small><div class="btt-scard__q"><span data-q="">Not requested</span></div><button type="button" class="btt-scard__alt" data-alt="">Use an alternate</button></article>
+                                <article class="btt-scard" data-sup="visa" data-amt="10400"><div class="btt-scard__top"><i class="fa fa-id-badge" aria-hidden="true"></i><span>Visa</span><em class="btt-scard__st" data-st="">Draft</em></div><b>Malaysia eVisa service</b><small>4 applications</small><div class="btt-scard__q"><span data-q="">Not requested</span></div><button type="button" class="btt-scard__alt" data-alt="">Use an alternate</button></article>
+                                <article class="btt-scard" data-sup="insurance" data-amt="7200"><div class="btt-scard__top"><i class="fa fa-shield" aria-hidden="true"></i><span>Insurance</span><em class="btt-scard__st" data-st="">Draft</em></div><b>Travel cover, 6 days</b><small>4 travellers</small><div class="btt-scard__q"><span data-q="">Not requested</span></div><button type="button" class="btt-scard__alt" data-alt="">Use an alternate</button></article>
+                                <article class="btt-scard" data-sup="photographer" data-amt="9500"><div class="btt-scard__top"><i class="fa fa-camera" aria-hidden="true"></i><span>Photographer</span><em class="btt-scard__st" data-st="">Draft</em></div><b>George Town heritage shoot</b><small>1 morning</small><div class="btt-scard__q"><span data-q="">Not requested</span></div><button type="button" class="btt-scard__alt" data-alt="">Use an alternate</button></article>
+                            </div>
+                            <aside class="btt-margin">
+                                <p class="btt-margin__t">Trip margin</p>
+                                <div class="btt-margin__row"><span>Package, 4 × RM45,000</span><b>RM180,000</b></div>
+                                <div class="btt-margin__row"><span>Land suppliers quoted</span><b data-m-cost="">RM0</b></div>
+                                <div class="btt-margin__row"><span>Flights, passed on at cost</span><b data-m-air="">RM0</b></div>
+                                <div class="btt-margin__bar" aria-hidden="true"><i data-m-bar=""></i></div>
+                                <div class="btt-margin__big"><span>Gross margin</span><b data-m-gm="">-</b><small data-m-pct="">waiting for quotes</small></div>
+                                <div class="btt-margin__btns">
+                                    <button type="button" class="btt-btn btt-btn--primary btt-btn--sm" data-sup-send="">Send requests <i class="fa fa-paper-plane" aria-hidden="true"></i></button>
+                                    <button type="button" class="btt-btn btt-btn--line btt-btn--sm" data-sup-confirm="" disabled="disabled">Accept quotes</button>
+                                </div>
+                                <ol class="btt-log btt-log--light" data-sup-log="" aria-live="polite"></ol>
+                            </aside>
+                        </div>
+                        <p class="btt-note">Illustrative supplier prices for one booking.</p>
+                    </div>
+                </section>
+                
+                <section id="rooming" class="btt-rm" data-btt-rm="" aria-labelledby="btt-rm-h">
+                    <div class="btt-wrap">
+                        <div class="btt-head2 btt-head2--light" data-reveal="">
+                            <div><p class="btt-eyebrow btt-eyebrow--light">Hotel rooms</p><h2 id="btt-rm-h" class="btt-h2 btt-h2--light">Every party roomed, <em>in the fewest rooms</em></h2></div>
+                            <p class="btt-head2__lead">The suite's own test scenario: Cameron Heights, Brinchang, with one Family Suite for four and four Deluxe Doubles. Each new party gets the fewest rooms that are still free, then the lowest price. Add the families in any order.</p>
+                        </div>
+                        <div class="btt-rm__grid">
+                            <div class="btt-rm__parties">
+                                <p class="btt-rm__t">Bookings on the Cameron Highlands departure</p>
+                                <button type="button" class="btt-party" data-party="Tan family" data-pax="4"><b>Tan family</b><span>4 travellers</span><i class="fa fa-plus" aria-hidden="true"></i></button>
+                                <button type="button" class="btt-party" data-party="Lim family" data-pax="4"><b>Lim family</b><span>4 travellers</span><i class="fa fa-plus" aria-hidden="true"></i></button>
+                                <button type="button" class="btt-party" data-party="Daniel and Mei" data-pax="2"><b>Daniel and Mei</b><span>2 travellers</span><i class="fa fa-plus" aria-hidden="true"></i></button>
+                                <button type="button" class="btt-party" data-party="Abdullah family" data-pax="3"><b>Abdullah family</b><span>3 travellers</span><i class="fa fa-plus" aria-hidden="true"></i></button>
+                                <div class="btt-rm__btns"><button type="button" class="btt-btn btt-btn--ghost btt-btn--sm" data-rm-reset="">Reset</button></div>
+                                <ol class="btt-log btt-log--dark" data-rm-log="" aria-live="polite"></ol>
+                            </div>
+                            <div class="btt-hotel">
+                                <div class="btt-hotel__sign"><b>Cameron Heights</b><span>Cameron Highlands · 3 nights</span></div>
+                                <div class="btt-hotel__floor" data-rm-floor="">
+                                    <div class="btt-room btt-room--suite" data-room="suite-1"><span class="btt-room__t">Family Suite</span><small>4 guests · RM3,000 a night</small><em data-room-who="">Free</em></div>
+                                    <div class="btt-room" data-room="dlx-1"><span class="btt-room__t">Deluxe Double</span><small>2 guests · RM2,000</small><em data-room-who="">Free</em></div>
+                                    <div class="btt-room" data-room="dlx-2"><span class="btt-room__t">Deluxe Double</span><small>2 guests · RM2,000</small><em data-room-who="">Free</em></div>
+                                    <div class="btt-room" data-room="dlx-3"><span class="btt-room__t">Deluxe Double</span><small>2 guests · RM2,000</small><em data-room-who="">Free</em></div>
+                                    <div class="btt-room" data-room="dlx-4"><span class="btt-room__t">Deluxe Double</span><small>2 guests · RM2,000</small><em data-room-who="">Free</em></div>
+                                </div>
+                                <div class="btt-hotel__sum"><span data-rm-free="">5 rooms free</span><b data-rm-cost="">RM0 a night</b></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="cleared-for-take-off" class="btt-ck" data-btt-ck="" aria-labelledby="btt-ck-h">
+                    <div class="btt-wrap">
+                        <div class="btt-head2 btt-head2--light" data-reveal="">
+                            <div><p class="btt-eyebrow btt-eyebrow--light">Travellers and documents</p><h2 id="btt-ck-h" class="btt-h2 btt-h2--light">Cleared for take-off, <em>or not yet</em></h2></div>
+                            <p class="btt-head2__lead">A booking can't go Ready until every traveller's documents fit the actual trip. Pick a trip, add travellers and move their passport dates: the suite's own checks answer in its own words, and the boarding pass is stamped only when everything is green.</p>
+                        </div>
+                        <div class="btt-ck__trips" role="radiogroup" aria-label="Trip">
+                            <button type="button" role="radio" aria-checked="true" class="btt-ck__trip is-on" data-trip="dubai"><b>Dubai & Maldives Luxury Escape</b><span>7 days · UAE eVisa, 4 days to process</span><em>RM185,000</em></button>
+                            <button type="button" role="radio" aria-checked="false" class="btt-ck__trip" data-trip="sea"><b>China Panorama</b><span>9 days · China Tourist Visa, 5 days, express available</span><em>RM142,000</em></button>
+                            <button type="button" role="radio" aria-checked="false" class="btt-ck__trip" data-trip="raj"><b>Peninsula Heritage Tour</b><span>6 days · domestic, passport rule off</span><em>RM45,000</em></button>
+                        </div>
+                        <div class="btt-ck__grid">
+                            <div class="btt-ck__people">
+                                <div class="btt-ck__bar">
+                                    <div class="btt-step"><span>Booked for</span><button type="button" data-ck-exp="-1" aria-label="One traveller fewer expected">-</button><b data-ck-expv="">3</b><button type="button" data-ck-exp="1" aria-label="One traveller more expected">+</button></div>
+                                    <label class="btt-sw"><input type="checkbox" data-ck-ins=""/><i aria-hidden="true"></i>Insurance mandatory</label>
+                                    <button type="button" class="btt-btn btt-btn--ghost btt-btn--sm" data-ck-add="">+ Add traveller</button>
+                                </div>
+                                <ol class="btt-ck__list" data-ck-list="" aria-label="Travellers"></ol>
+                            </div>
+                            <div class="btt-ck__side">
+                                <div class="btt-bp" data-ck-pass="">
+                                    <div class="btt-bp__top"><span>Boarding pass</span><b data-ck-route="">KUL · DXB · MLE</b></div>
+                                    <div class="btt-bp__mid">
+                                        <div><span>Departs</span><b data-ck-dep="">-</b></div>
+                                        <div><span>Returns</span><b data-ck-ret="">-</b></div>
+                                        <div><span>Travellers</span><b data-ck-pax="">-</b></div>
+                                    </div>
+                                    <div class="btt-bp__visa" data-ck-visa="">-</div>
+                                    <i class="btt-bp__code" aria-hidden="true"></i>
+                                    <div class="btt-bp__stamp" data-ck-stamp="" aria-hidden="true"><b>CLEARED</b><span>Booking can go Ready</span></div>
+                                </div>
+                                <div class="btt-ck__gate">
+                                    <p class="btt-ck__gt"><span data-ck-state="">Not ready yet</span><small data-ck-count="">0 problems</small></p>
+                                    <ul class="btt-ck__probs" data-ck-probs="" aria-live="polite"></ul>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="btt-note btt-note--light">The checks are the suite's: a passport must stay valid for the package's months after return (6 by default, 0 for a domestic tour), other documents must outlast the trip, every document must be uploaded and verified, and a visa must be approved. Apply-by = departure − the visa's processing days.</p>
+                    </div>
+                </section>
+
+                
+                <section id="refunds-and-instalments" class="btt-money" data-btt-money="" aria-labelledby="btt-money-h">
+                    <div class="btt-wrap">
+                        <div class="btt-head2" data-reveal="">
+                            <div><p class="btt-eyebrow">Policies, worked out for you</p><h2 id="btt-money-h" class="btt-h2">Refunds and instalments, <em>to the ringgit</em></h2></div>
+                            <p class="btt-head2__lead">The package's cancellation policy and the payment plan sit on the booking, so nobody works out a refund by hand. Drag the cancellation day.</p>
+                        </div>
+                        <div class="btt-money__grid">
+                            <div class="btt-refund">
+                                <p class="btt-refund__t">Cancel a RM45,000 booking</p>
+                                <div class="btt-refund__track" aria-hidden="true">
+                                    <i class="z z90" style="left:0;width:33.4%"><span>90% back</span></i><i class="z z50" style="left:33.3%;width:33.4%"><span>50% back</span></i><i class="z z20" style="left:66.6%;width:17.9%"><span>20%</span></i><i class="z z0" style="left:84.4%;width:15.6%"><span>None</span></i>
+                                    <b class="btt-refund__pin" data-r-pin=""><i class="fa fa-plane" aria-hidden="true"></i></b>
+                                </div>
+                                <label class="btt-refund__lab" for="btt-r-days">Cancelled <b data-r-days="">20 days</b> before departure</label>
+                                <input id="btt-r-days" class="btt-range" type="range" min="0" max="45" step="1" value="25" aria-valuetext="20 days before departure" data-r-range=""/>
+                                <div class="btt-refund__out">
+                                    <div><span>Refund</span><b data-r-pct="">50%</b></div>
+                                    <div><span>Back to the customer</span><b data-r-back="">RM22,500</b></div>
+                                    <div><span>Kept</span><b data-r-keep="">RM22,500</b></div>
+                                </div>
+                                <p class="btt-refund__note" data-r-note="">From 15 days before departure: 50% back. Seats go back to the waitlist.</p>
+                            </div>
+                            <div class="btt-inst">
+                                <p class="btt-refund__t">Instalment plan, RM30,000</p>
+                                <ol class="btt-inst__list">
+                                    <li class="is-paid"><i></i><div><b>RM15,000</b><span>Advance · paid 2 Nov</span></div><em>Paid</em></li>
+                                    <li class="is-due"><i></i><div><b>RM15,000</b><span>Balance · due 27 Nov, 15 days before departure</span></div><em>Due</em></li>
+                                </ol>
+                                <ol class="btt-inst__list btt-inst__list--b">
+                                    <li class="is-paid"><i></i><div><b>RM20,000</b><span>Advance · paid</span></div><em>Paid</em></li>
+                                    <li class="is-over"><i></i><div><b>RM20,000</b><span>Balance · past its deadline</span></div><em>Overdue</em></li>
+                                </ol>
+                                <p class="btt-inst__note">Each instalment has its own deadline. Overdue ones show on the booking and the dashboard; a Ready booking needs the invoice paid.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="travel-agents" class="btt-agents" data-btt-agents="" aria-labelledby="btt-agents-h">
+                    <div class="btt-wrap">
+                        <div class="btt-head2 btt-head2--light" data-reveal="">
+                            <div><p class="btt-eyebrow btt-eyebrow--light">Travel agencies</p><h2 id="btt-agents-h" class="btt-h2 btt-h2--light">Agencies that sell for you, <em>paid fairly</em></h2></div>
+                            <p class="btt-head2__lead">Agencies book on their own portal. Commission is recorded at the agent's rate once the customer's first payment lands, and the tier climbs with lifetime sales. Drag the agency's sales.</p>
+                        </div>
+                        <div class="btt-agents__grid">
+                            <div class="btt-ladder" aria-hidden="true">
+                                <div class="btt-ladder__rung" data-tier="bronze" style="--h:22%"><b>Bronze</b><span>from RM0</span></div>
+                                <div class="btt-ladder__rung" data-tier="silver" style="--h:44%"><b>Silver</b><span>from RM300k</span></div>
+                                <div class="btt-ladder__rung" data-tier="gold" style="--h:70%"><b>Gold</b><span>from RM1 mil</span></div>
+                                <div class="btt-ladder__rung" data-tier="platinum" style="--h:100%"><b>Platinum</b><span>from RM2 mil</span></div>
+                            </div>
+                            <div class="btt-agent">
+                                <div class="btt-agent__top"><i class="fa fa-briefcase" aria-hidden="true"></i><div><b>Skyline Holidays</b><span>Agency · default commission 8%</span></div><em class="btt-agent__tier" data-a-tier="">Silver</em></div>
+                                <label class="btt-refund__lab" for="btt-a-sales">Lifetime sales: <b data-a-sales="">RM640,000</b></label>
+                                <input id="btt-a-sales" class="btt-range btt-range--dark" type="range" min="0" max="2500000" step="20000" value="640000" data-a-range=""/>
+                                <div class="btt-agent__next"><span data-a-next="">RM360,000 to Gold</span><i><i data-a-bar=""></i></i></div>
+                                <div class="btt-agent__kpis">
+                                    <div><span>This booking</span><b>RM180,000</b></div>
+                                    <div><span>Commission at 8%</span><b>RM14,400</b></div>
+                                    <div><span>Recorded</span><b>on first payment</b></div>
+                                </div>
+                                <ul class="btt-agent__list">
+                                    <li><i class="fa fa-check" aria-hidden="true"></i>Payouts and a credit ledger per agency</li>
+                                    <li><i class="fa fa-check" aria-hidden="true"></i>Targets, with progress on the agency dashboard</li>
+                                    <li><i class="fa fa-check" aria-hidden="true"></i>Cancelled before payout: commission cancelled. After payout: kept, or clawed back if you choose</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="traveller-website" class="btt-portal" data-btt-portal="" aria-labelledby="btt-portal-h">
+                    <div class="btt-wrap">
+                        <div class="btt-head2" data-reveal="">
+                            <div><p class="btt-eyebrow">The traveller's website</p><h2 id="btt-portal-h" class="btt-h2">Their trips, their miles, <em>their history</em></h2></div>
+                            <p class="btt-head2__lead">Enquiry first, then everything in one account: the enquiry tracker, trips with the itinerary and documents, Tour Miles and a history of every step. Sign-in sits on a boarding pass.</p>
+                        </div>
+                        <div class="btt-portal__grid">
+                            <div class="btt-ptabs" role="tablist" aria-label="Account pages">
+                                <button type="button" role="tab" class="btt-ptab is-on" aria-selected="true" data-ptab="0"><i class="fa fa-map-o" aria-hidden="true"></i><b>My Trips</b><span>itinerary, documents, invoices</span></button>
+                                <button type="button" role="tab" class="btt-ptab" aria-selected="false" data-ptab="1"><i class="fa fa-gift" aria-hidden="true"></i><b>My Rewards</b><span>Tour Miles and tier</span></button>
+                                <button type="button" role="tab" class="btt-ptab" aria-selected="false" data-ptab="2"><i class="fa fa-history" aria-hidden="true"></i><b>My History</b><span>every enquiry, trip and mile</span></button>
+                            </div>
+                            <div class="btt-pview">
+                                <div class="btt-pview__panel is-on" data-pview="0">
+                                    <div class="btt-trip"><div class="btt-trip__head"><b>Peninsula Heritage Tour</b><span class="btt-badge">Ready</span></div>
+                                        <ol class="btt-itin">
+                                            <li><em>Day 1</em><b>Kuala Lumpur arrival and Petronas Towers</b><span>Petronas Twin Towers, Batu Caves · breakfast</span></li>
+                                            <li><em>Day 2</em><b>Malacca heritage, by coach</b><span>By coach · A Famosa, Jonker Street · photographer booked</span></li>
+                                            <li><em>Day 3</em><b>Malacca river and Baba-Nyonya</b><span>Malacca River Cruise, Baba & Nyonya Museum · Malacca Heritage Hotel</span></li>
+                                            <li><em>Day 4</em><b>George Town, Penang</b><span>Khoo Kongsi, George Town street art · full board</span></li>
+                                            <li><em>Day 5</em><b>Penang Hill and the clan jetties</b><span>Penang Hill, Clan Jetties</span></li>
+                                            <li><em>Day 6</em><b>Departure</b><span>Airport transfer</span></li>
+                                        </ol>
+                                        <div class="btt-docs"><span><i class="fa fa-check" aria-hidden="true"></i>4 passports verified</span><span><i class="fa fa-check" aria-hidden="true"></i>4 e-Visas</span><span><i class="fa fa-check" aria-hidden="true"></i>Invoice paid</span></div>
+                                    </div>
+                                </div>
+                                <div class="btt-pview__panel" data-pview="1">
+                                    <div class="btt-miles">
+                                        <div class="btt-miles__ring" aria-hidden="true"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="bg"></circle><circle cx="60" cy="60" r="52" class="fg" data-mi-ring=""></circle></svg><div><b data-mi-n="">2,340</b><span>Tour Miles</span></div></div>
+                                        <div class="btt-miles__tiers">
+                                            <div class="is-done"><b>Explorer</b><span>from 0</span></div>
+                                            <div class="is-on"><b>Voyager</b><span>from 1,000</span></div>
+                                            <div><b>Globetrotter</b><span>from 5,000</span></div>
+                                        </div>
+                                        <p class="btt-miles__p">2,660 miles to Globetrotter. Earn one mile for every RM100 on tours; redeem from 500 miles, each worth RM1 off the next trip.</p>
+                                    </div>
+                                </div>
+                                <div class="btt-pview__panel" data-pview="2">
+                                    <ol class="btt-hist">
+                                        <li><i class="fa fa-paper-plane" aria-hidden="true"></i><div><b>Enquiry sent</b><span>Peninsula Heritage, 4 adults</span></div><em>Received</em></li>
+                                        <li><i class="fa fa-file-text-o" aria-hidden="true"></i><div><b>Quotation ready</b><span>RM180,000 for 4</span></div><em>Quotation</em></li>
+                                        <li><i class="fa fa-credit-card" aria-hidden="true"></i><div><b>Advance paid</b><span>Booking confirmed</span></div><em>Confirmed</em></li>
+                                        <li><i class="fa fa-gift" aria-hidden="true"></i><div><b>Earned 1,800 Tour Miles</b><span>Peninsula Heritage Tour</span></div><em>Earned</em></li>
+                                        <li><i class="fa fa-ticket" aria-hidden="true"></i><div><b>Redeemed 500 Tour Miles</b><span>RM500 off Langkawi Beach Escape</span></div><em>Redeemed</em></li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="owner-view" class="btt-owner" aria-labelledby="btt-owner-h">
+                    <div class="btt-wrap">
+                        <div class="btt-owner__head" data-reveal="">
+                            <div><p class="btt-eyebrow btt-eyebrow--light">The owner's view</p><h2 id="btt-owner-h" class="btt-h2 btt-h2--light">Every departure, <em>at a glance</em></h2></div>
+                            <p class="btt-owner__lead">The dashboard and reports: sales, how full each departure is, batch profitability and cancellation analysis, with suppliers that still owe an answer.</p>
+                        </div>
+                        <div class="btt-dash" data-dash="">
+                            <div class="btt-dash__kpis">
+                                <div class="btt-kpi btt-kpi--hero"><span>Bookings value, this season</span><b data-count="4860000" data-fmt="inr">0</b></div>
+                                <div class="btt-kpi"><span>Travellers</span><b data-count="1284" data-fmt="int">0</b></div>
+                                <div class="btt-kpi"><span>Average seat fill</span><b data-count="86.4" data-fmt="pct">0</b></div>
+                                <div class="btt-kpi"><span>Cancellation rate</span><b data-count="3.8" data-fmt="pct">0</b></div>
+                            </div>
+                            <div class="btt-dash__row">
+                                <div class="btt-dpanel"><p class="btt-dpanel__t">Batch profitability</p>
+                                    <ul class="btt-bars"><li><span>Peninsula Heritage · 12 Dec</span><i style="--w:100%"></i><b>31%</b></li><li><span>Penang & Highlands · 18 Dec</span><i style="--w:84%"></i><b>26%</b></li><li><span>Langkawi Beach · 12 Dec</span><i style="--w:71%"></i><b>22%</b></li></ul></div>
+                                <div class="btt-dpanel"><p class="btt-dpanel__t">Departures filling</p>
+                                    <ul class="btt-bars"><li><span>Langkawi · 30 seats</span><i style="--w:93%"></i><b>28</b></li><li><span>Penang · 20 seats</span><i style="--w:70%"></i><b>14</b></li><li><span>Peninsula · 25</span><i style="--w:44%"></i><b>11</b></li></ul></div>
+                                <div class="btt-dpanel"><p class="btt-dpanel__t">Needs attention</p>
+                                    <ul class="btt-alerts"><li><i></i><div><b>Hotel has not answered</b><small>reminder sent, 26 hours ago</small></div></li><li><i></i><div><b>3 holds expire today</b><small>waitlist ready to move up</small></div></li><li class="is-ok"><i></i><div><b>Penang departure confirmed</b><small>minimum group reached</small></div></li></ul></div>
+                            </div>
+                        </div>
+                        <p class="btt-owner__note">Illustrative figures for a mid-size tour operator.</p>
+                    </div>
+                </section>
+
+                
+                <section id="modules" class="btt-sec btt-sec--dark btt-modx" aria-labelledby="btt-mods-h">
+                    <div class="btt-wrap">
+                        <div class="btt-modx__head" data-reveal="">
+                            <p class="btt-eyebrow btt-eyebrow--light">What is inside</p>
+                            <h2 id="btt-mods-h" class="btt-h2 btt-h2--light">Eleven apps, <em>one journey</em></h2>
+                            <p class="btt-sec__lead">The core tours app, agencies, eight supplier apps with their own portals and dashboards, and the traveller's website.</p>
+                        </div>
+                        <div class="bsx-ring" data-bsx-ring="" tabindex="0" aria-roledescription="carousel" aria-label="Modules, use the arrow keys to turn">
+                            <div class="bsx-ring__stage">
+                                <div class="bsx-ring__wheel">
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">01</span><h3>Tours and bookings</h3><p>Packages, departures with seats and a minimum group, bookings, travellers, documents, seat locks, waitlist, itinerary and finance.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">02</span><h3>Agents and commission</h3><p>Agency portal, commission from the first payment, payouts, targets, a credit ledger, debit notes and automatic tiers.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">03</span><h3>Hotels</h3><p>Hotel suppliers with room types and extra services, room requests, quotes and a hotel dashboard.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">04</span><h3>Airlines</h3><p>Routes and fares, seat requests per departure, quotes and confirmations on the airline's portal.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">05</span><h3>Transport</h3><p>Fleet and drivers, transfer and touring requests, and a dashboard for the transport supplier.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">06</span><h3>Guides</h3><p>Guide profiles, languages and allocation to a departure, day by day.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">07</span><h3>Activities</h3><p>Entry tickets, shows and excursions, requested and confirmed per departure.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">08</span><h3>Visa</h3><p>Visa services, applications per traveller and their progress, tied to the booking's documents.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">09</span><h3>Insurance</h3><p>Insurance plans, cover per traveller and the requests to the insurer.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">10</span><h3>Photographers</h3><p>Photo shoots booked against a trip day, with requests, quotes and confirmation.</p></article>
+                                    <article class="bsx-ring__card"><span class="bsx-ring__no">11</span><h3>Tour website</h3><p>Enquiry-first website: tours with filters, destinations, departures, hotels, My Enquiries, My Trips, My Rewards and My History.</p></article>
+                                </div>
+                                <i class="bsx-ring__floor" aria-hidden="true"></i>
+                            </div>
+                            <div class="bsx-ring__ctl">
+                                <button type="button" class="bsx-ring__btn" data-ring-prev="" aria-label="Previous module"><i class="fa fa-arrow-left" aria-hidden="true"></i></button>
+                                <span class="bsx-ring__idx" data-ring-idx=""><b>01</b> / 11</span>
+                                <button type="button" class="bsx-ring__btn" data-ring-next="" aria-label="Next module"><i class="fa fa-arrow-right" aria-hidden="true"></i></button>
+                            </div>
+                            <div class="bsx-ring__dots" aria-hidden="true"></div>
+                            <p class="visually-hidden" data-ring-live="" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </section>
+
+                
+                <section id="faq" class="btt-faqx" data-btt-faq="" aria-labelledby="btt-faq-h">
+                    <div class="btt-wrap">
+                        <div class="btt-head2" data-reveal="">
+                            <div><p class="btt-eyebrow">What tour operators ask first</p><h2 id="btt-faq-h" class="btt-h2">Frequently asked <em>questions</em></h2></div>
+                            <p class="btt-head2__lead">Pick a stamp. The answer is stamped into the passport.</p>
+                        </div>
+                        <div class="btt-passport">
+                            <div class="btt-passport__left">
+                                <p class="btt-passport__cap">Questions · pick a stamp</p>
+                                <ol class="btt-stamps" role="tablist" aria-label="Questions">
+                                    <li><button type="button" role="tab" id="btt-faq-q1" aria-controls="btt-faq-a1" aria-selected="true" tabindex="0" class="btt-stamp is-on s0" data-f="0"><em>KUL</em><b>Enquiries</b><span>Can customers enquire and follow it online?</span></button></li>
+                                    <li><button type="button" role="tab" id="btt-faq-q2" aria-controls="btt-faq-a2" aria-selected="false" tabindex="-1" class="btt-stamp s1" data-f="1"><em>LGK</em><b>Seats</b><span>How do you stop a departure being overbooked?</span></button></li>
+                                    <li><button type="button" role="tab" id="btt-faq-q3" aria-controls="btt-faq-a3" aria-selected="false" tabindex="-1" class="btt-stamp s2" data-f="2"><em>PEN</em><b>Advance</b><span>What happens when the customer pays the advance?</span></button></li>
+                                    <li><button type="button" role="tab" id="btt-faq-q4" aria-controls="btt-faq-a4" aria-selected="false" tabindex="-1" class="btt-stamp s3" data-f="3"><em>JHB</em><b>Suppliers</b><span>How do suppliers quote and confirm?</span></button></li>
+                                    <li><button type="button" role="tab" id="btt-faq-q5" aria-controls="btt-faq-a5" aria-selected="false" tabindex="-1" class="btt-stamp s0" data-f="4"><em>BKI</em><b>Refunds</b><span>How are cancellations refunded?</span></button></li>
+                                    <li><button type="button" role="tab" id="btt-faq-q6" aria-controls="btt-faq-a6" aria-selected="false" tabindex="-1" class="btt-stamp s1" data-f="5"><em>MKZ</em><b>Agents</b><span>Can travel agencies sell our tours?</span></button></li>
+                                    <li><button type="button" role="tab" id="btt-faq-q7" aria-controls="btt-faq-a7" aria-selected="false" tabindex="-1" class="btt-stamp s2" data-f="6"><em>KCH</em><b>Tour Miles</b><span>Do travellers earn loyalty points?</span></button></li>
+                                </ol>
+                            </div>
+                            <div class="btt-passport__right">
+                                <div class="btt-visa" aria-hidden="true"><span>Visa · Entry</span><span data-f-no="">No. 01</span></div>
+                                <div class="btt-visa__panel is-on" role="tabpanel" id="btt-faq-a1" aria-labelledby="btt-faq-q1"><h3>Can customers enquire and follow it online?</h3><p>Yes. A website enquiry becomes a tour lead in CRM, and the customer follows it under My Enquiries: Received, Quotation ready, Confirmed and Booked. Once they pay, they get a login to see the trip under My Trips.</p></div>
+                                <div class="btt-visa__panel" role="tabpanel" id="btt-faq-a2" aria-labelledby="btt-faq-q2"><h3>How do you stop a departure being overbooked?</h3><p>With seat locks. A departure never holds more locked or confirmed seats than it has. A provisional hold has a deadline; when it passes, the hold expires and the waitlist is promoted by priority, then by time.</p></div>
+                                <div class="btt-visa__panel" role="tabpanel" id="btt-faq-a3" aria-labelledby="btt-faq-q3"><h3>What happens when the customer pays the advance?</h3><p>The first payment confirms the booking on its own. The lead is marked Won, the seats are locked, the supplier requests are built, any agent commission is recorded and the customer gets a website login. The balance stays due.</p></div>
+                                <div class="btt-visa__panel" role="tabpanel" id="btt-faq-a4" aria-labelledby="btt-faq-q4"><h3>How do suppliers quote and confirm?</h3><p>Each supplier answers its requests on its own portal with a quote, which you accept or reject. If there is no answer in 48 hours, or the supplier's own answer time, a reminder is emailed. A day later your team gets a task to call or find an alternate.</p></div>
+                                <div class="btt-visa__panel" role="tabpanel" id="btt-faq-a5" aria-labelledby="btt-faq-q5"><h3>How are cancellations refunded?</h3><p>By the package's cancellation policy, counted in days before departure: for example 90% back from 30 days, 50% from 15 days, 20% from 7 days and nothing after. A cancellation needs a reason, and its seats go back to the waitlist.</p></div>
+                                <div class="btt-visa__panel" role="tabpanel" id="btt-faq-a6" aria-labelledby="btt-faq-q6"><h3>Can travel agencies sell our tours?</h3><p>Yes. Agencies book through their own portal. Commission is worked out at the agent's rate from the first customer payment, with payouts, targets and a credit ledger. Tiers follow lifetime sales: Silver from RM300,000, Gold from RM1 million, Platinum from RM2 million.</p></div>
+                                <div class="btt-visa__panel" role="tabpanel" id="btt-faq-a7" aria-labelledby="btt-faq-q7"><h3>Do travellers earn loyalty points?</h3><p>Yes, Tour Miles. A tour earns one mile for every RM100 spent, and miles can be redeemed from 500, each worth RM1 off. Travellers move from Explorer to Voyager at 1,000 miles and Globetrotter at 5,000.</p></div>
+                                <div class="btt-visa__stamp" data-f-stamp="" aria-hidden="true"><b data-f-code="">KUL</b><span>Answered</span></div>
+                                <div class="btt-visa__mrz" aria-hidden="true">P‹MYSBizNav‹‹TOUR‹AND‹TRAVEL‹‹‹‹‹‹‹‹‹‹</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+        <section class="bsx-more" aria-labelledby="bsx-more-h">
+            <div class="bsx-wrap">
+                <div class="bsx-more__head">
+                    <p class="bsx-eyebrow">More from BizNav</p>
+                    <h2 id="bsx-more-h" class="bsx-h2">Other industries we run <em>on Odoo</em></h2>
+                    <p class="bsx-more__lead">Each one is built the same way: one system for the whole business, made for how that industry really works.</p>
+                </div>
+                <ul class="bsx-more__grid">
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-school.html">
+                                <i aria-hidden="true" class="fa fa-graduation-cap bsx-more__ic"></i>
+                                <b>School Management</b>
+                                <span>Admissions, fees, exams and hostels</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-hotel.html">
+                                <i aria-hidden="true" class="fa fa-bed bsx-more__ic"></i>
+                                <b>Hotel Management</b>
+                                <span>Reservations, front desk and guest folios</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-salon.html">
+                                <i aria-hidden="true" class="fa fa-scissors bsx-more__ic"></i>
+                                <b>Salon Management</b>
+                                <span>Bookings, stylists and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-attendance.html">
+                                <i aria-hidden="true" class="fa fa-id-badge bsx-more__ic"></i>
+                                <b>Smart Attendance</b>
+                                <span>Face scan and NFC check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-gym.html">
+                                <i aria-hidden="true" class="fa fa-heartbeat bsx-more__ic"></i>
+                                <b>Gym Management</b>
+                                <span>Members, classes and QR check-in</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-storeops.html">
+                                <i aria-hidden="true" class="fa fa-shopping-basket bsx-more__ic"></i>
+                                <b>StoreOps</b>
+                                <span>Petrol stations and convenience stores</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carwash.html">
+                                <i aria-hidden="true" class="fa fa-car bsx-more__ic"></i>
+                                <b>Car Wash Management</b>
+                                <span>Bays, live queue, QC and memberships</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-construction.html">
+                                <i aria-hidden="true" class="fa fa-building bsx-more__ic"></i>
+                                <b>Construction Management</b>
+                                <span>BOQ, tenders, site progress and progress claims</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-lawfirm.html">
+                                <i aria-hidden="true" class="fa fa-balance-scale bsx-more__ic"></i>
+                                <b>Law Firm Management</b>
+                                <span>Matters, hearings, billing and a client portal</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-carloan.html">
+                                <i aria-hidden="true" class="fa fa-credit-card bsx-more__ic"></i>
+                                <b>Car Loan Management</b>
+                                <span>Applications, credit checks, approval and instalments</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="bsx-more__card" data-spot="" href="app-restaurant.html">
+                                <i aria-hidden="true" class="fa fa-cutlery bsx-more__ic"></i>
+                                <b>Restaurant Management</b>
+                                <span>Tables, kitchen display and recipe stock</span>
+                                <i class="fa fa-arrow-right bsx-more__go" aria-hidden="true"></i>
+                            </a>
+                        </li>
+                </ul>
+            </div>
+        </section>
+
+                
+                <section id="contact" class="btt-cta">
+                    <div class="btt-wrap">
+                        <h2>See it running with your own tours</h2>
+                        <p>We set it up with your packages, departures, suppliers and agencies, and walk your sales and operations teams through a real enquiry.</p>
+                        <div class="btt-cta__row">
+                            <a class="btt-btn btt-btn--primary" href="contact.html">Book a walkthrough <i class="fa fa-arrow-right" aria-hidden="true"></i></a>
+                            <a class="btt-btn btt-btn--ghost" href="#departure-seats">Try the seat map</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        
+        <div id="o_shared_blocks" class="oe_unremovable"></div>
+                </div>
 <footer><div class="wrap"><div class="cols">
 <div><img src="assets/logo-white.svg" alt="BizNav"><p style="font-size:14px;max-width:280px">Business &amp; digital navigation. We help organisations find direction in digital chaos — business logic leads, technology follows.</p></div>
 <div><h6>Services</h6><a href="erp.html">ERP — Odoo</a><a href="osapp.html">OsApp</a><a href="apps.html">Industry apps</a><a href="services.html">AI &amp; Automation</a></div>
@@ -410,4 +1102,4 @@ if(sw){const msgs={sl:'Slovenska različica bo pripravljena v polni izvedbi — 
 document.querySelectorAll('.sched').forEach(s=>{const rows=s.querySelectorAll('.row');let i=0;
  setInterval(()=>{if(i<rows.length){rows[i++].classList.add('ok')}else{rows.forEach(r=>r.classList.remove('ok'));i=0}},1400)});
 });
-</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script></body></html>
+</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script><script src="assets/gren/js/gren_runtime.js"></script><script src="assets/gren/js/bsi_page_cursors.js"></script><script src="assets/gren/js/bsx_premium.js"></script><script src="assets/gren/js/bsi_tour_web_page.js"></script><script>GrenRuntime.mount()</script></body></html>
