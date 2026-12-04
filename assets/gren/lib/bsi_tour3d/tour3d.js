@@ -232,7 +232,7 @@ export async function mountTour(el, opts = {}) {
     g.fillStyle = '#C9D5DE'; g.font = '700 30px Work Sans, system-ui, sans-serif'; g.fillText(days, w / 2, 118);
     g.fillStyle = 'rgba(201,213,222,.7)'; g.fillRect(w / 2 - 40, 134, 80, 3);
   }).t;
-  const labels = [[DEL, 'KUALA LUMPUR', 'DAY 1 · DAY 6', 2.6], [AGR, 'MALACCA', 'DAYS 2 TO 3', 2.9], [JAI, 'PENANG', 'DAYS 4 TO 5', 2.5]].map(([[cx, cz], n, d, y]) => {
+  const labels = [[DEL, 'LJUBLJANA', 'DAY 1 · DAY 6', 2.6], [AGR, 'BLED', 'DAYS 2 TO 3', 2.9], [JAI, 'PIRAN', 'DAYS 4 TO 5', 2.5]].map(([[cx, cz], n, d, y]) => {
     const sp = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: cityLabel(n, d), transparent: true, depthWrite: false, toneMapped: false })));
     sp.position.set(cx, height(cx, cz) + y, cz); sp.scale.set(2.2, 0.64, 1); world.add(sp);
     const stem = mesh(new THREE.CylinderGeometry(0.006, 0.006, y - 0.6, 4), glow(P.plum2, 1.4, { transparent: true, opacity: 0.6 }), world, false); stem.position.set(cx, height(cx, cz) + (y - 0.6) / 2 + 0.1, cz);
@@ -242,8 +242,8 @@ export async function mountTour(el, opts = {}) {
   {
     const plaque = canvasTex(1600, 160, (g, w, h) => {
       g.fillStyle = 'rgba(0,0,0,0)'; g.fillRect(0, 0, w, h);
-      g.fillStyle = '#C9D5DE'; g.font = '700 58px "Work Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('PENINSULA HERITAGE TOUR', w / 2, 74);
-      g.fillStyle = 'rgba(201,213,222,.7)'; g.font = '600 30px Work Sans, system-ui, sans-serif'; g.fillText('KUALA LUMPUR · MALACCA · PENANG   ·   6 DAYS · 5 NIGHTS   ·   KUL-PKG-01', w / 2, 128);
+      g.fillStyle = '#C9D5DE'; g.font = '700 58px "Work Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('ALPS & ADRIATIC TOUR', w / 2, 74);
+      g.fillStyle = 'rgba(201,213,222,.7)'; g.font = '600 30px Work Sans, system-ui, sans-serif'; g.fillText('LJUBLJANA · BLED · PIRAN   ·   6 DAYS · 5 NIGHTS   ·   LJU-PKG-01', w / 2, 128);
     }).t;
     const pl = mesh(new THREE.PlaneGeometry(10, 1.0), keep(new THREE.MeshBasicMaterial({ map: plaque, transparent: true, toneMapped: false, color: C(0xffffff).multiplyScalar(1.3) })), world, false);
     pl.position.set(0, -1.15, SD / 2 + 0.13);
@@ -289,16 +289,16 @@ export async function mountTour(el, opts = {}) {
     const d = mesh(onion(0.075 * s, 0.11 * s), mat, g); d.position.y = 0.16 * s;
     return g;
   };
-  // Putra Mosque, Putrajaya: rose-granite prayer hall, arched iwans, a grand dome, minarets, on the lake
-  const mosque = std(0xd98fb0, { roughness: 0.55, emissive: C(0xd98fb0), emissiveIntensity: 0.05 });
-  const mosqueD = std(0xc06f94, { roughness: 0.5, emissive: C(0xc06f94), emissiveIntensity: 0.06 }); // deeper rose for the dome
+  // domed church: white hall, arched entrances, a grand dome and a bell tower, on the lake
+  const mosque = std(0xe9eef2, { roughness: 0.55, emissive: C(0xe9eef2), emissiveIntensity: 0.05 });
+  const mosqueD = std(0x54768e, { roughness: 0.5, emissive: C(0x54768e), emissiveIntensity: 0.06 }); // slate for the dome
   const taj = new THREE.Group(); world.add(taj);
   {
     const [x, z] = [AGR[0] + 0.35, AGR[1] + 0.05]; taj.position.set(x, height(x, z), z);
     const s = 1.35;
     mesh(new THREE.BoxGeometry(2.3 * s, 0.16 * s, 2.3 * s), mosque, taj).position.y = 0.08 * s;
     const hall = mesh(new THREE.CylinderGeometry(0.72 * s, 0.72 * s, 0.82 * s, 8), mosque, taj); hall.position.y = 0.57 * s; hall.rotation.y = Math.PI / 8;
-    // a pointed (ogee) arch for the iwans — reads as a mosque entrance
+    // a pointed (ogee) arch for the entrances
     const archShape = (w, h) => { const sh = new THREE.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(-w / 2, h * 0.62); sh.quadraticCurveTo(-w / 2, h * 0.9, 0, h); sh.quadraticCurveTo(w / 2, h * 0.9, w / 2, h * 0.62); sh.lineTo(w / 2, 0); sh.closePath(); return new THREE.ShapeGeometry(sh, 8); };
     const recess = std(0x2f485a, { roughness: 0.6, emissive: C(0xc9d5de), emissiveIntensity: 0.18 });
     for (let i = 0; i < 4; i++) {
@@ -311,26 +311,26 @@ export async function mountTour(el, opts = {}) {
         const sm2 = mesh(archShape(0.15 * s, 0.26 * s), recess, taj, false); sm2.position.copy(n.clone().multiplyScalar(0.64 * s)).add(side).add(V(0, 0.56 * s, 0)); sm2.rotation.y = a;
       });
     }
-    // the grand rose dome (bigger and rounder than an onion — Putra Mosque's signature)
+    // the grand rose dome (bigger and rounder than an onion)
     const drum = mesh(new THREE.CylinderGeometry(0.4 * s, 0.42 * s, 0.24 * s, 24), mosqueD, taj); drum.position.y = 1.08 * s;
     const dome = mesh(new THREE.SphereGeometry(0.46 * s, 24, 16, 0, Math.PI * 2, 0, Math.PI * 0.62), mosqueD, taj); dome.position.y = 1.2 * s;
     const fin = mesh(new THREE.CylinderGeometry(0.01 * s, 0.025 * s, 0.26 * s, 8), std(0xf0c24a, { metalness: 0.7, roughness: 0.3, emissive: C(0xf0c24a), emissiveIntensity: 0.2 }), taj); fin.position.y = 1.86 * s;
     // small flanking domes on the hall corners
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { const sd = mesh(new THREE.SphereGeometry(0.16 * s, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.6), mosqueD, taj); sd.position.set(a * 0.5 * s, 1.0 * s, b * 0.5 * s); });
-    // four minarets at the corners
-    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => {
+    // a bell tower at one corner
+    [[1, -1]].forEach(([a, b]) => {
       const m = new THREE.Group(); m.position.set(a * 1.02 * s, 0.16 * s, b * 1.02 * s); taj.add(m);
       mesh(new THREE.CylinderGeometry(0.05 * s, 0.07 * s, 1.3 * s, 10), mosque, m).position.y = 0.65 * s;
       [0.45, 0.85, 1.2].forEach((yy) => { mesh(new THREE.CylinderGeometry(0.085 * s, 0.085 * s, 0.03 * s, 12), mosqueD, m).position.y = yy * s; });
       mesh(new THREE.SphereGeometry(0.075 * s, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.6), mosqueD, m).position.y = 1.32 * s;
       mesh(new THREE.CylinderGeometry(0.006 * s, 0.012 * s, 0.1 * s, 6), std(0xf0c24a, { emissive: C(0xf0c24a), emissiveIntensity: 0.2 }), m).position.y = 1.44 * s;
     });
-    // the lake in front (Putrajaya), its surface catching the sky — no formal garden
+    // the lake in front, its surface catching the sky — no formal garden
     const lake = mesh(new THREE.PlaneGeometry(2.8 * s, 1.9 * s), keep(new THREE.MeshStandardMaterial({ color: 0x8fb2cf, emissive: C(0x7fa8c8), emissiveIntensity: 0.22, roughness: 0.12, metalness: 0.5 })), taj, false);
     lake.rotation.x = -Math.PI / 2; lake.position.set(0, 0.02, 2.35 * s);
     const plaza = mesh(new THREE.PlaneGeometry(2.6 * s, 0.5 * s), std(0xbcc6cd, { roughness: 0.9 }), taj, false); plaza.rotation.x = -Math.PI / 2; plaza.position.set(0, 0.03, 1.4 * s);
   }
-  // A Famosa (Porta de Santiago), Malacca: a weathered stone gateway with an arch, crest and fort walls
+  // castle gate: a weathered stone gateway with an arch, crest and fort walls
   const hawa = new THREE.Group(); world.add(hawa);
   {
     const [x, z] = [JAI[0], JAI[1] + 0.3]; hawa.position.set(x, height(x, z), z);
@@ -363,7 +363,7 @@ export async function mountTour(el, opts = {}) {
   const office = new THREE.Group(); world.add(office);
   let beam, halo;
   {
-    // Petronas Towers, KL: twin tapered steel towers with a skybridge and pinnacles
+    // one glass tower in the city centre (Slovenian localisation: no twin towers)
     const gx = DEL[0] - 0.9, gz = DEL[1] + 0.6; const gg = new THREE.Group(); gg.position.set(gx, height(gx, gz), gz); world.add(gg);
     const steel = keep(new THREE.MeshStandardMaterial({ color: 0x9fb2c4, metalness: 0.82, roughness: 0.3, emissive: 0xffffff, emissiveMap: winTex, emissiveIntensity: 0.45 }));
     const twin = (dx) => {
@@ -373,11 +373,8 @@ export async function mountTour(el, opts = {}) {
       mesh(new THREE.ConeGeometry(0.052, 0.3, 12), steel, t).position.y = 2.33;
       mesh(new THREE.CylinderGeometry(0.004, 0.012, 0.32, 6), std(0xf0c24a, { emissive: C(0xf0c24a), emissiveIntensity: 0.3 }), t).position.y = 2.64;
     };
-    twin(-0.3); twin(0.3);
+    twin(0);
     // the double-decker skybridge at mid-height
-    mesh(new THREE.BoxGeometry(0.6, 0.045, 0.09), steel, gg).position.set(0, 1.18, 0);
-    mesh(new THREE.BoxGeometry(0.6, 0.045, 0.09), steel, gg).position.set(0, 1.27, 0);
-    [-0.14, 0.14].forEach((bx) => mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.2, 6), steel, gg).position.set(bx, 1.13, 0));
     const fx = DEL[0] + 0.55, fz = DEL[1] + 0.65; const fg = new THREE.Group(); fg.position.set(fx, height(fx, fz), fz); fg.rotation.y = -0.4; world.add(fg);
     mesh(new THREE.BoxGeometry(1.4, 0.26, 0.12), sand, fg).position.y = 0.13;
     [-0.7, 0, 0.7].forEach((xx) => { const b = mesh(new THREE.CylinderGeometry(0.1, 0.12, 0.38, 10), sand, fg); b.position.set(xx, 0.19, 0); chhatri(fg, xx, 0.38, 0, 0.9, marble); });
@@ -447,7 +444,7 @@ export async function mountTour(el, opts = {}) {
     g.fillStyle = '#C9D5DE'; g.font = '500 28px Work Sans, system-ui, sans-serif'; g.fillText(line, 34, 196);
     g.fillStyle = 'rgba(201,213,222,.5)'; g.fillRect(34, 226, 440, 3);
   }).t;
-  const CARDS = [['Peninsula Heritage', '4 adults · 12 Dec'], ['Penang & Highlands', '2 adults · tea country'], ['Langkawi Beach Escape', 'family of 4'], ['Dubai & Maldives', '2 adults · visa help'], ['Peninsula Heritage', 'via Skyline Holidays'], ['China Panorama', '3 adults · Jan']];
+  const CARDS = [['Alps & Adriatic', '4 adults · 12 Dec'], ['Soča & Karst', '2 adults · cave tour'], ['Bled & Bohinj Escape', 'family of 4'], ['Rajasthan & Taj Mahal', '2 adults · visa help'], ['Alps & Adriatic', 'via Skyline Holidays'], ['Egypt & Nile Cruise', '3 adults · Jan']];
   const cards = CARDS.map(([t, l], i) => {
     const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.8, 0.98)), keep(new THREE.MeshBasicMaterial({ map: cardTex(t, l), transparent: true, depthWrite: false, toneMapped: false })));
     const a = -2.5 + i * 0.85, from = V(Math.cos(a) * 12, 3.2 + (i % 3) * 1.2, Math.sin(a) * 9 + 1);
@@ -459,7 +456,7 @@ export async function mountTour(el, opts = {}) {
   const board = new THREE.Group(); world.add(board);
   const BX = DEL[0] - 2.5, BZ = DEL[1] - 1.0, BY = height(BX, BZ);
   board.position.set(BX, BY, BZ); board.rotation.y = 0.28;
-  const ROWS = [['PENINSULA HERITAGE', '12 DEC', '18/25', 'BOARDING'], ['PENANG & HIGHLANDS', '18 DEC', '14/20', 'OPEN'], ['LANGKAWI BEACH', '12 DEC', '28/30', 'FINAL SEATS'], ['DUBAI & MALDIVES', '22 DEC', '09/16', 'OPEN'], ['CHINA PANORAMA', '05 JAN', '11/18', 'OPEN']];
+  const ROWS = [['ALPS & ADRIATIC', '12 DEC', '18/25', 'BOARDING'], ['SOCA & KARST', '18 DEC', '14/20', 'OPEN'], ['BLED & BOHINJ', '12 DEC', '28/30', 'FINAL SEATS'], ['RAJASTHAN & TAJ', '22 DEC', '09/16', 'OPEN'], ['EGYPT & NILE', '05 JAN', '11/18', 'OPEN']];
   const flapState = ROWS.map((r) => r.map((cell) => cell.split('').map(() => ' ')));
   const boardC = canvasTex(1200, 620, () => {});
   const drawBoard = () => {
@@ -571,14 +568,14 @@ export async function mountTour(el, opts = {}) {
   const passC = canvasTex(1024, 440, (g, w, h) => {
     const grd = g.createLinearGradient(0, 0, w, h); grd.addColorStop(0, '#ffffff'); grd.addColorStop(0.5, '#E9EEF2'); grd.addColorStop(1, '#C9D5DE');
     rr(g, 6, 6, w - 12, h - 12, 40); g.fillStyle = grd; g.fill();
-    g.fillStyle = '#54768E'; g.font = '800 26px Work Sans, system-ui, sans-serif'; g.fillText('BOARDING PASS · PENINSULA HERITAGE TOUR', 50, 72);
-    g.fillStyle = '#3E5A6E'; g.font = '700 84px "Work Sans", system-ui, sans-serif'; g.fillText('KUL · MKZ · PEN', 50, 170);
+    g.fillStyle = '#54768E'; g.font = '800 26px Work Sans, system-ui, sans-serif'; g.fillText('BOARDING PASS · ALPS & ADRIATIC TOUR', 50, 72);
+    g.fillStyle = '#3E5A6E'; g.font = '700 84px "Work Sans", system-ui, sans-serif'; g.fillText('LJU · BLD · PIR', 50, 170);
     g.font = '700 24px Work Sans, system-ui, sans-serif'; g.fillStyle = '#7F9AAE';
     [['DEPARTS', 50], ['DAYS', 300], ['TRAVELLERS', 450]].forEach(([a, x]) => { g.fillText(a, x, 236); });
     g.fillStyle = '#3E5A6E'; g.font = '700 46px "Work Sans", system-ui, sans-serif'; [['12 DEC', 50], ['6', 300], ['4', 450]].forEach(([b, x]) => g.fillText(b, x, 290));
     for (let i = 0; i < 90; i++) { g.fillStyle = i % 3 ? '#3E5A6E' : 'rgba(62,90,110,.4)'; g.fillRect(50 + i * 7, 330, i % 4 ? 3 : 5, 60); }
     g.save(); g.translate(820, 230); g.rotate(-0.25); g.strokeStyle = '#15803d'; g.lineWidth = 8; g.beginPath(); g.arc(0, 0, 120, 0, Math.PI * 2); g.stroke(); g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 104, 0, Math.PI * 2); g.stroke();
-    g.fillStyle = '#15803d'; g.textAlign = 'center'; g.font = '800 34px Work Sans, system-ui, sans-serif'; g.fillText('TRIP', 0, -20); g.fillText('COMPLETED', 0, 20); g.font = '800 22px Work Sans, system-ui, sans-serif'; g.fillText('+1,800 TOUR MILES', 0, 58); g.restore();
+    g.fillStyle = '#15803d'; g.textAlign = 'center'; g.font = '800 34px Work Sans, system-ui, sans-serif'; g.fillText('TRIP', 0, -20); g.fillText('COMPLETED', 0, 20); g.font = '800 22px Work Sans, system-ui, sans-serif'; g.fillText('+1,440 TOUR MILES', 0, 58); g.restore();
   });
   const pass = new THREE.Mesh(keep(new THREE.PlaneGeometry(3.6, 1.55)), keep(new THREE.MeshBasicMaterial({ map: passC.t, transparent: true, toneMapped: false, side: THREE.DoubleSide })));
   scene.add(pass); pass.visible = false;

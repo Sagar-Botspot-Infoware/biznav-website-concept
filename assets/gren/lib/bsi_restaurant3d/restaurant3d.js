@@ -4,12 +4,12 @@
 //   opts.getProgress() -> 0..1 (scroll)   opts.reduced -> no ambient motion
 //   opts.onFrame(info) -> screen anchors and live values for the page's labels
 //
-// Morgan Blake's party of four, on the product's demo data:
+// Ana Novak's party of four, on the product's demo data:
 //   p 0     the booking: party of 4, Patio, 19:30; the smallest free table that fits is P1 (4 seats)
-//   p .13   the host seats them at P1; Sam Rivera takes the order and fires it to the kitchen (one ticket)
+//   p .13   the host seats them at P1; Luka Kovač takes the order and fires it to the kitchen (one ticket)
 //   p .40   the kitchen display: New, In Progress, the nut-allergy line acknowledged, Ready, Served
 //   p .65   bill requested (P1 awaiting payment), paid in cash, invoice, loyalty, recipe stock drawn
-//   p .88   P1 goes to Cleaning, Taylor Brooks works the "Clean Table P1" task, the table is Free
+//   p .88   P1 goes to Cleaning, Nina Krajnc works the "Clean Table P1" task, the table is Free
 // The bar, the Main Hall and the other patio tables keep working around it; the lamps come on as it gets dark.
 // Core three.js only; bloom and the miniature (tilt-shift) focus are our own, with every pixel sanitised.
 export async function mountRestaurant(el, opts = {}) {
@@ -199,7 +199,7 @@ export async function mountRestaurant(el, opts = {}) {
       g.fillStyle = '#22303F'; g.fillRect(0, 0, w, h); g.strokeStyle = '#3E5A6E'; g.lineWidth = 14; g.strokeRect(7, 7, w - 14, h - 14);
       g.fillStyle = '#C9D5DE'; g.font = `700 44px ${FONT}`; g.textAlign = 'center'; g.fillText('TONIGHT', w / 2, 70);
       g.strokeStyle = 'rgba(201, 213, 222,.5)'; g.lineWidth = 2; g.beginPath(); g.moveTo(180, 90); g.lineTo(w - 180, 90); g.stroke();
-      const rows = [['Margherita Pizza', '18.00'], ['Grilled Chicken', '22.00'], ['Veggie Burger', '18.00'], ['Garlic Bread', '6.00'], ['Iced Tea', '6.50'], ['House Wine', '9.00']];
+      const rows = [['Margherita Pizza', '9.50'], ['Grilled Chicken', '14.50'], ['Veggie Burger', '11.50'], ['Garlic Bread', '4.00'], ['Iced Tea', '3.50'], ['House Wine', '4.50']];
       rows.forEach(([n, pr], i) => { const y = 142 + i * 42; g.font = `500 28px ${FONT}`; g.textAlign = 'left'; g.fillStyle = '#fff6fb'; g.fillText(n, 60, y); const nw = g.measureText(n).width; g.textAlign = 'right'; g.fillStyle = '#C9D5DE'; g.fillText(pr, w - 60, y); g.fillStyle = 'rgba(255,255,255,.2)'; for (let x = 76 + nw; x < w - 150; x += 12) { g.fillRect(x, y - 6, 3, 3); } });
     });
     const m = mesh(new THREE.PlaneGeometry(4.2, 2.62), keep(new THREE.MeshBasicMaterial({ map: t.t, toneMapped: false })), scene, false); m.position.set(-1.6, 2.55, -HZ + 0.32);
@@ -348,7 +348,7 @@ export async function mountRestaurant(el, opts = {}) {
       let yy = y + 70;
       lines.forEach((l, i) => { txt(g, l, x + 14, yy, F(600, 20), '#575757'); yy += 28; if (o.note && i === 1) { g.fillStyle = o.ack ? '#15803d' : '#dc2626'; rr(g, x + 14, yy - 20, tw - 28, 26, 6); g.fill(); txt(g, '⚠ Nut allergy · critical', x + 24, yy - 1, F(700, 17), '#ffffff'); yy += 30; } });
       if (o.banner) { g.fillStyle = 'rgba(220,38,38,.12)'; rr(g, x + 10, yy - 14, tw - 20, 90, 8); g.fill(); g.strokeStyle = '#dc2626'; g.lineWidth = 2; g.stroke(); wrap(g, 'Acknowledge critical allergen instructions on all lines before marking the ticket ready/served.', x + 20, yy + 8, tw - 40, 20, F(600, 15), '#b91c1c'); yy += 96; }
-      if (o.ack) { txt(g, '✓ Ack · Diego Fernandez', x + 14, yy + 4, F(700, 18), '#15803d'); }
+      if (o.ack) { txt(g, '✓ Ack · Marko Kos', x + 14, yy + 4, F(700, 18), '#15803d'); }
       return th;
     };
     const me = { me: true, note: true, banner: kst === 2, ack: kst >= 3 };
@@ -428,7 +428,7 @@ export async function mountRestaurant(el, opts = {}) {
   const sam = person({ color: P.plum, skin: 1, apron: true });
   const host = person({ color: P.ink3, skin: 0, hair: 0x4a555d });
   const party = [0, 1, 2, 3].map((i) => person({ color: [P.plum4, P.soft, P.rose, P.muted][i], skin: [2, 0, 3, 1][i], hair: [0x222a30, 0x4a555d, 0x22303f, 0x313a40][i] }));
-  // Sam's tray, the plates on the pass and on P1
+  // Luka's tray, the plates on the pass and on P1
   const foodCols = [P.rose, P.rose, P.plum4, P.plum2];
   const mkPlates = (parent, r) => { const g = new THREE.Group(); parent.add(g); foodCols.forEach((c, i) => { const a = Math.PI / 4 + i * Math.PI / 2; const pl = mesh(new THREE.CylinderGeometry(0.2, 0.16, 0.03, 18), whiteM, g, false); pl.position.set(Math.sin(a) * r, 0, Math.cos(a) * r); const fd = mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.035, 14), flat(c), g, false); fd.position.set(Math.sin(a) * r, 0.03, Math.cos(a) * r); }); return g; };
   const tray = new THREE.Group(); sam.up.add(tray); tray.position.set(0, 1.28, 0.42);
@@ -444,7 +444,7 @@ export async function mountRestaurant(el, opts = {}) {
     const b = mesh(new THREE.PlaneGeometry(0.46, 0.28), tm, tent, false); b.position.set(0, 0.13, -0.06); b.rotation.set(0.42, Math.PI, 0);
   }
   tent.visible = false;
-  // the cloth Taylor wipes P1 with
+  // the cloth Nina wipes P1 with
   const cloth = mesh(new THREE.BoxGeometry(0.3, 0.03, 0.22), flat(P.plum2), scene, false); cloth.visible = false;
 
   flush();
@@ -483,7 +483,7 @@ export async function mountRestaurant(el, opts = {}) {
   const drawBook = (g, w, h, st) => {
     glass(g, w, h, 48); g.fillStyle = 'rgba(201, 213, 222,.35)'; rr(g, w / 2 - 54, 20, 108, 12, 6); g.fill();
     txt(g, 'Reserve a table', 38, 96, G(700, 40), '#ffffff'); txt(g, 'Tonight · website booking', 38, 132, F(600, 22), '#C9D5DE');
-    [['Name', 'Morgan Blake'], ['Party size', '4 guests'], ['Floor', 'Patio'], ['Time', '19:30 · 1.5 h']].forEach(([a, b], i) => { const y = 164 + i * 62; rr(g, 38, y, w - 76, 52, 14); g.fillStyle = 'rgba(255,255,255,.06)'; g.fill(); txt(g, a, 56, y + 34, F(500, 20), 'rgba(201, 213, 222,.85)'); txt(g, b, w - 56, y + 35, G(700, 23), '#ffffff', 'right'); });
+    [['Name', 'Ana Novak'], ['Party size', '4 guests'], ['Floor', 'Patio'], ['Time', '19:30 · 1.5 h']].forEach(([a, b], i) => { const y = 164 + i * 62; rr(g, 38, y, w - 76, 52, 14); g.fillStyle = 'rgba(255,255,255,.06)'; g.fill(); txt(g, a, 56, y + 34, F(500, 20), 'rgba(201, 213, 222,.85)'); txt(g, b, w - 56, y + 35, G(700, 23), '#ffffff', 'right'); });
     tick(g, 40, 446, true); txt(g, 'PDPA consent recorded', 84, 441, F(600, 20), 'rgba(255,255,255,.8)');
     if (st === 0) { txt(g, 'Checking tables that fit 4 ...', 38, 524, F(600, 22), 'rgba(201, 213, 222,.9)'); }
     if (st >= 1) {
@@ -491,13 +491,13 @@ export async function mountRestaurant(el, opts = {}) {
       txt(g, 'Suggested for 4 guest(s):', 56, 508, F(600, 20), '#C9D5DE'); txt(g, 'P1 (4 seats) · Patio', 56, 546, G(700, 30), '#ffffff'); txt(g, 'Smallest free table that fits', 56, 576, F(500, 18), 'rgba(255,255,255,.7)');
     }
     rr(g, 38, 612, w - 76, 60, 30); g.fillStyle = st >= 2 ? '#15803d' : '#54768E'; g.fill(); txt(g, st >= 2 ? '✓ Confirmed · P1' : 'Confirm', w / 2, 652, G(800, 27), '#ffffff', 'center');
-    if (st >= 2) { txt(g, 'Deposit RM 20.00, as a sales order', 38, 708, F(600, 19), 'rgba(255,255,255,.85)'); txt(g, 'P1 held as Reserved from 19:00', 38, 738, F(600, 19), '#8fd8a6'); }
+    if (st >= 2) { txt(g, 'Deposit €10.00, as a sales order', 38, 708, F(600, 19), 'rgba(255,255,255,.85)'); txt(g, 'P1 held as Reserved from 19:00', 38, 738, F(600, 19), '#8fd8a6'); }
   };
   const orderHolo = holo(2.7, 3.5);
-  const ORDER = [['2× Margherita Pizza', '36.00'], ['1× Grilled Chicken', '22.00'], ['1× Veggie Burger', '18.00'], ['2× Iced Tea', '13.00']];
+  const ORDER = [['2× Margherita Pizza', '19.00'], ['1× Grilled Chicken', '14.50'], ['1× Veggie Burger', '11.50'], ['2× Iced Tea', '7.00']];
   const drawOrder = (g, w, h, st) => {
     const n = Math.min(4, st), fired = st >= 5;
-    glass(g, w, h); txt(g, 'ORDER · TABLE P1', 34, 62, F(800, 25), '#C9D5DE'); txt(g, 'Served by Sam Rivera · Waiter', 34, 94, F(500, 19), 'rgba(255,255,255,.7)');
+    glass(g, w, h); txt(g, 'ORDER · TABLE P1', 34, 62, F(800, 25), '#C9D5DE'); txt(g, 'Served by Luka Kovač · Waiter', 34, 94, F(500, 19), 'rgba(255,255,255,.7)');
     let y = 124;
     ORDER.forEach(([a], i) => {
       if (i >= n) { return; }
@@ -511,15 +511,15 @@ export async function mountRestaurant(el, opts = {}) {
     txt(g, 'Only unfired quantity is sent', w / 2, h - 52, F(500, 18), 'rgba(201, 213, 222,.8)', 'center');
   };
   const billHolo = holo(2.5, 4.0);
-  const BILLST = ['Bill requested · P1 awaiting payment', 'Cash RM 89.00 · order Paid', 'Invoice for Morgan Blake', '+8.9 points · Regulars Rewards', 'Kitchen stock drawn by the recipes'];
+  const BILLST = ['Bill requested · P1 awaiting payment', 'Cash €52.00 · order Paid', 'EOR from FURS · invoice for Ana Novak', '+5.2 points · Regulars Rewards', 'Kitchen stock drawn by the recipes'];
   const drawBill = (g, w, h, st) => {
     g.fillStyle = 'rgba(255,255,255,.97)'; rr(g, 5, 5, w - 10, h - 10, 18); g.fill();
-    txt(g, 'BILL · TABLE P1', w / 2, 62, G(800, 27), '#3E5A6E', 'center'); txt(g, 'Morgan Blake · 4 guests', w / 2, 92, F(500, 19), '#99A8B3', 'center');
+    txt(g, 'BILL · TABLE P1', w / 2, 62, G(800, 27), '#3E5A6E', 'center'); txt(g, 'Ana Novak · 4 guests', w / 2, 92, F(500, 19), '#99A8B3', 'center');
     g.strokeStyle = '#B5C3CE'; g.setLineDash([6, 6]); g.lineWidth = 2; g.beginPath(); g.moveTo(30, 112); g.lineTo(w - 30, 112); g.stroke();
     ORDER.forEach(([a, b], i) => { txt(g, a, 32, 152 + i * 38, F(600, 21), '#575757'); txt(g, b, w - 32, 152 + i * 38, G(700, 22), '#575757', 'right'); });
-    txt(g, 'Taxes as set on each dish', 32, 306, F(500, 17), '#99A8B3');
+    txt(g, 'Incl. VAT: 9.5% €3.90 · 22% €1.26', 32, 306, F(500, 17), '#99A8B3');
     g.beginPath(); g.moveTo(30, 324); g.lineTo(w - 30, 324); g.stroke(); g.setLineDash([]);
-    txt(g, 'Total', 32, 368, G(700, 26), '#141E2D'); txt(g, 'RM 89.00', w - 32, 370, G(800, 32), '#141E2D', 'right');
+    txt(g, 'Total', 32, 368, G(700, 26), '#141E2D'); txt(g, '€52.00', w - 32, 370, G(800, 32), '#141E2D', 'right');
     BILLST.forEach((s, i) => { const on = st > i, yy = 396 + i * 44; g.lineWidth = 3; g.strokeStyle = on ? '#15803d' : '#B5C3CE'; rr(g, 32, yy, 26, 26, 7); g.stroke(); if (on) { g.beginPath(); g.moveTo(38, yy + 13); g.lineTo(43, yy + 19); g.lineTo(53, yy + 6); g.stroke(); } txt(g, s, 70, yy + 20, F(600, 18), on ? '#575757' : 'rgba(153, 168, 179,.6)'); });
     if (st >= 2) { g.save(); g.translate(w - 122, 232); g.rotate(-0.22); g.strokeStyle = '#15803d'; g.lineWidth = 5; rr(g, -78, -32, 156, 64, 10); g.stroke(); txt(g, 'PAID', 0, 14, G(800, 40), '#15803d', 'center'); g.restore(); }
     if (st >= 5) { txt(g, 'Dough -2.15 · Mozzarella -0.45 · Tomato Sauce -0.30', 32, h - 112, F(600, 15), '#54768E'); }
@@ -527,7 +527,7 @@ export async function mountRestaurant(el, opts = {}) {
   const cleanHolo = holo(2.8, 2.7);
   const CLEAN = ['Clear dishes and glassware', 'Wipe table surface and chairs', 'Reset place settings', 'Check floor around table'];
   const drawClean = (g, w, h, n) => {
-    glass(g, w, h); txt(g, 'TASK · CLEAN TABLE P1', 34, 62, F(800, 25), '#C9D5DE'); txt(g, 'Table Cleaning · 8 min · Taylor Brooks', 34, 94, F(500, 19), 'rgba(255,255,255,.7)');
+    glass(g, w, h); txt(g, 'TASK · CLEAN TABLE P1', 34, 62, F(800, 25), '#C9D5DE'); txt(g, 'Table Cleaning · 8 min · Nina Krajnc', 34, 94, F(500, 19), 'rgba(255,255,255,.7)');
     CLEAN.forEach((s, i) => { tick(g, 36, 152 + i * 52, n > i); txt(g, s, 82, 147 + i * 52, F(600, 23), n > i ? '#ffffff' : 'rgba(255,255,255,.55)'); });
     if (n >= 4) { rr(g, 34, h - 150, w - 68, 58, 29); g.fillStyle = '#15803d'; g.fill(); txt(g, '✓ Done · Table P1 is Free', w / 2, h - 112, G(800, 24), '#ffffff', 'center'); }
     else { txt(g, 'P1 cannot be reseated yet', 34, h - 118, G(700, 23), '#C9D5DE'); }
@@ -666,7 +666,7 @@ export async function mountRestaurant(el, opts = {}) {
     const bookK = ss(0.02, 0.045, p) * (1 - ss(0.13, 0.16, p));
     tent.visible = P1S === 'reserved';
 
-    // 2. the host seats the party; Sam takes the order and fires it
+    // 2. the host seats the party; Luka takes the order and fires it
     const hostLead = ss(0.125, 0.205, p) - ss(0.215, 0.27, p), hostClean = ss(0.875, 0.9, p) * (1 - ss(0.965, 0.99, p));
     const hu = Math.max(hostLead * 0.8, hostClean);
     along(host, hostPath, hu, (hostLead > 0.01 && p > 0.21 && p < 0.28) || p > 0.965);

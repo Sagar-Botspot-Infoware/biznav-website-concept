@@ -1,4 +1,4 @@
-// BizNav School Management: procedural 3D hostel for the /school-management hero.
+// BizNav School Management: procedural 3D student residence (dijaški dom) for the /school-management hero.
 // Loaded as a native ES module (NOT part of an Odoo asset bundle). three.js is bundled locally in ../three/.
 // mountHostel(el, opts) → { setProgress(p), setMode('Dusk'|'Day'), setAmbient(b), setOffsets(hero, stage), setActive(b), dispose() }
 // Scroll progress p (0..1) drives: campus → Wing A → lift floors → cut-away floor 3 → room 304 → bed B allocated.
@@ -211,7 +211,7 @@ export async function mountHostel(el, opts = {}) {
   B(2.4, .2, .05, mClad, 0, PL + GH - .06, cz + 1.15, A.g, true);
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.1, .17), new THREE.MeshBasicMaterial({ map: canvasTex(1024, 84, (g, w, h) => {
     g.fillStyle = '#54768E'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; g.font = '700 56px "Work Sans", system-ui, sans-serif';
-    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BizNav  HOSTEL  ·  BLOCK A', w / 2, h / 2 + 3);
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('BizNav DIJAŠKI DOM · BLOCK A', w / 2, h / 2 + 3);
   }) }));
   sign.position.set(0, PL + GH - .06, cz + 1.18); A.g.add(sign);
   B(.06, GH - .06, .06, mFrame, -1.1, PL + (GH - .06) / 2, cz + 1.1, A.g, true);

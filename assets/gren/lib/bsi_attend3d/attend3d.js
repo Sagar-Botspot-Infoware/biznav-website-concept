@@ -181,7 +181,7 @@ export async function mountEntrance(el, opts = {}) {
     g.fillStyle = HEX(C.ink); g.font = '700 34px Work Sans, sans-serif'; g.textAlign = 'center';
     g.fillText(conf.toFixed(2), cx, cy + 12);
     g.fillStyle = HEX(C.plum6); g.font = '700 14px Work Sans, sans-serif'; g.fillText('CONFIDENCE', cx, cy + r + 30);
-    const label = state === 'ready' ? 'Ready' : state === 'scan' ? 'Matching' : 'Nurul A.';
+    const label = state === 'ready' ? 'Ready' : state === 'scan' ? 'Matching' : 'Ana N.';
     g.fillStyle = state === 'done' ? HEX(C.ok) : HEX(C.ink); g.font = '700 20px Work Sans, sans-serif';
     g.fillText(label, cx, 330); g.textAlign = 'left';
     scr.needsUpdate = true;
@@ -220,8 +220,8 @@ export async function mountEntrance(el, opts = {}) {
   const bScreen = new THREE.Mesh(geo(new THREE.PlaneGeometry(2.9, 2.02)), basic({ map: bTex }));
   bScreen.position.z = .055; board.add(bScreen);
   const ROWS = [
-    ['Nurul A.', 'FACE', '09:01'], ['Tan W.', 'CARD', '09:02'], ['Mei Ling', 'FACE', '09:02'],
-    ['Suresh P.', 'CARD', '09:03'], ['Siti R.', 'FACE', '09:04'], ['Ryan F.', 'CARD', '09:04'],
+    ['Ana N.', 'FACE', '09:01'], ['Luka K.', 'CARD', '09:02'], ['Maja H.', 'FACE', '09:02'],
+    ['Jan Z.', 'CARD', '09:03'], ['Nina K.', 'FACE', '09:04'], ['Marko K.', 'CARD', '09:04'],
   ];
   let boardN = -1;
   function drawBoard(n) {

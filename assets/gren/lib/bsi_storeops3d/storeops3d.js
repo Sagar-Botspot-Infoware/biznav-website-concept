@@ -1,4 +1,4 @@
-// StoreOps hero: a day at Juara Mart, the suite's demo store 101 in Kuala Lumpur,
+// StoreOps hero: a day at Hitri Market, the suite's demo store 101 in Ljubljana,
 // as a cutaway model on a floating base.
 //
 // mountStore(el, opts) -> { scene, camera, renderer, setActive(b), dispose() }
@@ -6,8 +6,8 @@
 //   opts.onFrame(info) -> screen anchors and live values for the page's labels
 //
 // The store, the forecourt and the fuel tanks under it, from opening to close:
-//   p 0    dawn: the store opens; one store or the four-store Malaysian chain
-//   p .25  the register: an IC scan clears an age-restricted sale, an e-wallet splits the basket
+//   p 0    dawn: the store opens; one store or the four-store Slovenian chain
+//   p .25  the register: an ID scan clears an age-restricted sale, an e-wallet splits the basket
 //   p .5   the forecourt: eight pumps, pump and member prices on the sign
 //   p .75  deliveries: the snack truck matched to its invoice, the tanker
 //          filling the tanks with the bill of lading checked
@@ -152,8 +152,8 @@ export async function mountStore(el, opts = {}) {
   for (let i = 0; i <= 8; i++) { box(0.06, S.h - 0.4, 0.08, trimMat, S.x0 + i * ((S.x1 - S.x0) / 8), (S.h - 0.4) / 2, S.z1); }
   const nameTex = canvasTex(1024, 128, (g, w, h) => {
     g.fillStyle = '#3E5A6E'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#ffffff'; g.font = '800 66px "Work Sans", system-ui, sans-serif'; g.textAlign = 'left'; g.fillText('JUARA MART', 40, 88);
-    g.fillStyle = '#C9D5DE'; g.font = '700 28px Work Sans, system-ui, sans-serif'; g.textAlign = 'right'; g.fillText('STORE 101 · KUALA LUMPUR', w - 36, 82);
+    g.fillStyle = '#ffffff'; g.font = '800 66px "Work Sans", system-ui, sans-serif'; g.textAlign = 'left'; g.fillText('HITRI MARKET', 40, 88);
+    g.fillStyle = '#C9D5DE'; g.font = '700 28px Work Sans, system-ui, sans-serif'; g.textAlign = 'right'; g.fillText('STORE 101 · LJUBLJANA', w - 36, 82);
   }).t;
   const fascia = box(S.x1 - S.x0 + 0.3, 0.5, 0.3, keep(new THREE.MeshStandardMaterial({ color: 0xffffff, map: nameTex, emissive: 0xffffff, emissiveMap: nameTex, emissiveIntensity: 0.4, roughness: 0.5 })), (S.x0 + S.x1) / 2, S.h - 0.2, S.z1 + 0.04);
   const openTex = canvasTex(256, 96, (g, w, h) => { rr(g, 6, 6, w - 12, h - 12, 20); g.fillStyle = '#15803d'; g.fill(); g.fillStyle = '#fff'; g.font = '800 54px Work Sans, system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('OPEN', w / 2, 68); }).t;
@@ -244,7 +244,7 @@ export async function mountStore(el, opts = {}) {
   const canopy = box(CAN.x1 - CAN.x0, 0.36, CAN.z1 - CAN.z0, std(0xe9eef2, { roughness: 0.6 }), (CAN.x0 + CAN.x1) / 2, CAN.y, (CAN.z0 + CAN.z1) / 2);
   canopy.castShadow = true;
   const ledMat = glow(P.plum2, 1.6);
-  const canTex = canvasTex(1024, 64, (g, w, h) => { g.fillStyle = '#3E5A6E'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.font = '800 40px "Work Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('JUARA MART  ·  FUEL', w / 2, 46); }).t;
+  const canTex = canvasTex(1024, 64, (g, w, h) => { g.fillStyle = '#3E5A6E'; g.fillRect(0, 0, w, h); g.fillStyle = '#ffffff'; g.font = '800 40px "Work Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('HITRI MARKET  ·  FUEL', w / 2, 46); }).t;
   const canFascia = box(CAN.x1 - CAN.x0 + 0.06, 0.38, 0.06, keep(new THREE.MeshStandardMaterial({ color: 0xffffff, map: canTex, emissive: 0xffffff, emissiveMap: canTex, emissiveIntensity: 0.5 })), (CAN.x0 + CAN.x1) / 2, CAN.y, CAN.z1 + 0.04, scene, false);
   box(CAN.x1 - CAN.x0 + 0.04, 0.08, 0.04, ledMat, (CAN.x0 + CAN.x1) / 2, CAN.y - 0.1, CAN.z1 + 0.01, scene, false);
   box(CAN.x1 - CAN.x0 + 0.04, 0.08, 0.04, ledMat, (CAN.x0 + CAN.x1) / 2, CAN.y - 0.1, CAN.z0 - 0.01, scene, false);
@@ -273,7 +273,7 @@ export async function mountStore(el, opts = {}) {
     const g = pm.tex.g, w = 128, h = 96;
     g.fillStyle = '#0b0a0e'; g.fillRect(0, 0, w, h);
     g.fillStyle = active ? '#C9D5DE' : 'rgba(201,213,222,.5)'; g.font = '700 14px Work Sans, sans-serif'; g.fillText(`PUMP ${pm.n}`, 8, 18);
-    g.font = '700 26px ui-monospace, Menlo, monospace'; g.fillStyle = '#ffffff'; g.fillText(`RM${sale.toFixed(2)}`, 8, 52);
+    g.font = '700 26px ui-monospace, Menlo, monospace'; g.fillStyle = '#ffffff'; g.fillText(`€${sale.toFixed(2)}`, 8, 52);
     g.font = '600 18px ui-monospace, Menlo, monospace'; g.fillStyle = '#C9D5DE'; g.fillText(`${gal.toFixed(3)} L`, 8, 80);
     pm.tex.t.needsUpdate = true;
   };
@@ -281,11 +281,11 @@ export async function mountStore(el, opts = {}) {
 
   // ---- the price sign by the road: cash and credit per grade -----------------------
   const signTex = canvasTex(512, 640);
-  const GR = [['RON95', 2.05, 2.05], ['RON97', 3.18, 3.18], ['RON100', 4.00, 4.00], ['DIESEL', 3.35, 3.35]];
+  const GR = [['UNL 95', 1.46, 1.49], ['UNL 100', 1.66, 1.69], ['DIESEL', 1.51, 1.54], ['DIESEL+', 1.65, 1.68]];
   const drawSign = (k) => {
     const g = signTex.g, w = 512, h = 640;
     g.fillStyle = '#3E5A6E'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#ffffff'; g.font = '800 54px "Work Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('JUARA MART', w / 2, 74);
+    g.fillStyle = '#ffffff'; g.font = '800 54px "Work Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('HITRI MARKET', w / 2, 74);
     g.fillStyle = '#C9D5DE'; g.font = '700 26px Work Sans, sans-serif'; g.fillText('PUMP        MEMBER', w / 2 + 90, 122); g.textAlign = 'left';
     GR.forEach(([n, cr, ca], i) => {
       const y = 150 + i * 116; g.fillStyle = '#0c0b10'; rr(g, 20, y, w - 40, 96, 12); g.fill();
@@ -302,7 +302,7 @@ export async function mountStore(el, opts = {}) {
   box(1.84, 2.26, 0.14, std(0x2a2630, { metalness: 0.5 }), 0, 3.3, 0, sign);
 
   // ---- the four fuel tanks in the vault, with their fuel levels ----------------------
-  const TANKS = [['T1 RON95', 12000, 0.2, 5.0, 6.3], ['T2 RON95', 10000, 0.48, 10.4, 6.3], ['T3 RON97', 8000, 0.55, 5.0, 9.0], ['T4 DIESEL', 10000, 0.4, 10.4, 9.0]];
+  const TANKS = [['T1 UNL 95', 12000, 0.2, 5.0, 6.3], ['T2 DIESEL+', 10000, 0.48, 10.4, 6.3], ['T3 UNL 100', 8000, 0.55, 5.0, 9.0], ['T4 DIESEL', 10000, 0.4, 10.4, 9.0]];
   const TY = -1.75, TR = 0.85, TL = 4.4;
   const tanks = TANKS.map(([name, cap, level, x, z], i) => {
     const g = new THREE.Group(); g.position.set(x, TY, z); scene.add(g);
@@ -330,7 +330,7 @@ export async function mountStore(el, opts = {}) {
     const g = tk.lab.g, w = 512, h = 128; g.clearRect(0, 0, w, h);
     rr(g, 4, 4, w - 8, h - 8, 26); g.fillStyle = 'rgba(15,17,21,.86)'; g.fill(); g.lineWidth = 3; g.strokeStyle = '#C9D5DE'; g.stroke();
     g.fillStyle = '#fff'; g.font = '700 40px "Work Sans", system-ui, sans-serif'; g.fillText(tk.name, 26, 56);
-    g.fillStyle = '#C9D5DE'; g.font = '700 30px Work Sans, sans-serif'; g.fillText(`${Math.round(tk.level * tk.cap).toLocaleString('en-MY')} L · ${Math.round(tk.level * 100)}%`, 26, 100);
+    g.fillStyle = '#C9D5DE'; g.font = '700 30px Work Sans, sans-serif'; g.fillText(`${Math.round(tk.level * tk.cap).toLocaleString('en-IE')} L · ${Math.round(tk.level * 100)}%`, 26, 100);
     tk.lab.t.needsUpdate = true;
   };
   const setTank = (tk, level) => {
@@ -416,7 +416,7 @@ export async function mountStore(el, opts = {}) {
   const card = (g, w, h, stroke = '#C9D5DE') => { rr(g, 6, 6, w - 12, h - 12, 28); g.fillStyle = 'rgba(15,17,21,.9)'; g.fill(); g.lineWidth = 5; g.strokeStyle = stroke; g.stroke(); };
   const txt = (g, s, x, y, font, color) => { g.font = font; g.fillStyle = color; g.fillText(s, x, y); };
   const idHolo = holo(2.0, 1.2, (g, w, h) => {
-    card(g, w, h); txt(g, 'IC SCAN · AGE CHECK', 34, 64, '800 30px Work Sans, sans-serif', '#C9D5DE');
+    card(g, w, h); txt(g, 'ID SCAN · AGE CHECK', 34, 64, '800 30px Work Sans, sans-serif', '#C9D5DE');
     g.fillStyle = 'rgba(201,213,222,.2)'; rr(g, 34, 90, 110, 140, 14); g.fill(); g.fillStyle = 'rgba(201,213,222,.55)'; g.beginPath(); g.arc(89, 140, 26, 0, Math.PI * 2); g.fill(); g.fillRect(57, 175, 64, 40);
     txt(g, 'Age 35', 170, 132, '700 42px "Work Sans", system-ui, sans-serif', '#ffffff');
     txt(g, 'Tobacco and vape need 18+', 170, 176, '500 26px Work Sans, sans-serif', '#C9D5DE');
@@ -425,14 +425,14 @@ export async function mountStore(el, opts = {}) {
   idHolo.position.set(-3.6, 2.5, -4.0); idHolo.scale.setScalar(0.9);
   const rcHolo = holo(1.45, 1.9, (g, w, h) => {
     g.fillStyle = 'rgba(255,255,255,.95)'; rr(g, 6, 6, w - 12, h - 12, 16); g.fill();
-    const L = [['Vape pod, mint', '9.99', 'IC ✓'], ['Mister Potato', '2.49', ''], ['Dutch Lady 1L', '4.49', '']];
-    txt(g, 'JUARA MART #101', 30, 54, '800 24px ui-monospace, monospace', '#3E5A6E');
+    const L = [['Vape pod, mint', '7.99', 'ID ✓'], ['Chio Chips', '2.49', ''], ['Alpsko mleko 1L', '1.29', '']];
+    txt(g, 'HITRI MARKET #101', 30, 54, '800 24px ui-monospace, monospace', '#3E5A6E');
     L.forEach(([a, b, c], i) => { txt(g, a, 30, 110 + i * 40, '600 21px ui-monospace, monospace', '#323a47'); txt(g, b, 236, 110 + i * 40, '700 21px ui-monospace, monospace', '#323a47'); txt(g, c, 30, 128 + i * 40, '700 13px ui-monospace, monospace', '#7F9AAE'); });
     g.fillStyle = '#B5C3CE'; g.fillRect(30, 236, w - 60, 2);
-    txt(g, 'TnG eWALLET', 30, 270, '700 22px ui-monospace, monospace', '#54768E'); txt(g, '-6.98', 222, 270, '700 22px ui-monospace, monospace', '#54768E');
-    txt(g, 'CARD', 30, 304, '600 20px ui-monospace, monospace', '#323a47'); txt(g, '-9.99', 236, 304, '600 20px ui-monospace, monospace', '#323a47');
-    txt(g, 'TOTAL', 30, 340, '800 24px ui-monospace, monospace', '#0f1115'); txt(g, '16.97', 222, 340, '800 24px ui-monospace, monospace', '#0f1115');
-    txt(g, 'incl. SST · e-wallet + card split', 30, 390, '600 15px Work Sans, sans-serif', '#63738b');
+    txt(g, 'FLIK', 30, 270, '700 22px ui-monospace, monospace', '#54768E'); txt(g, '-3.78', 222, 270, '700 22px ui-monospace, monospace', '#54768E');
+    txt(g, 'CARD', 30, 304, '600 20px ui-monospace, monospace', '#323a47'); txt(g, '-7.99', 236, 304, '600 20px ui-monospace, monospace', '#323a47');
+    txt(g, 'TOTAL', 30, 340, '800 24px ui-monospace, monospace', '#0f1115'); txt(g, '11.77', 222, 340, '800 24px ui-monospace, monospace', '#0f1115');
+    txt(g, 'incl. VAT · Flik + card split', 30, 390, '600 15px Work Sans, sans-serif', '#63738b');
   });
   rcHolo.position.set(-1.2, 2.2, -3.6); rcHolo.scale.setScalar(0.85);
   const bolHolo = holo(2.6, 1.2, (g, w, h) => {
@@ -443,20 +443,20 @@ export async function mountStore(el, opts = {}) {
   });
   bolHolo.position.set(7.8, 1.9, 9.6);
   const dsdHolo = holo(2.3, 1.1, (g, w, h) => {
-    card(g, w, h); txt(g, 'INVOICE MM-448812', 34, 62, '800 28px Work Sans, sans-serif', '#C9D5DE');
-    txt(g, 'Received RM92.40 · credits RM5.52', 34, 116, '500 26px Work Sans, sans-serif', 'rgba(255,255,255,.75)');
-    txt(g, 'Net RM86.88', 34, 160, '700 34px "Work Sans", system-ui, sans-serif', '#ffffff');
-    txt(g, '✓ MATCHED TO THE SEN', 34, 212, '800 28px Work Sans, sans-serif', '#8fd8a6');
+    card(g, w, h); txt(g, 'INVOICE IS-448812', 34, 62, '800 28px Work Sans, sans-serif', '#C9D5DE');
+    txt(g, 'Received €81.42 · credits €5.40', 34, 116, '500 26px Work Sans, sans-serif', 'rgba(255,255,255,.75)');
+    txt(g, 'Net €76.02', 34, 160, '700 34px "Work Sans", system-ui, sans-serif', '#ffffff');
+    txt(g, '✓ MATCHED TO THE CENT', 34, 212, '800 28px Work Sans, sans-serif', '#8fd8a6');
   });
   dsdHolo.position.set(0.9, 3.4, -5.2);
   const closeHolo = holo(2.4, 1.3, (g, w, h) => {
     card(g, w, h); txt(g, 'SHIFT CLOSE · REGISTER 1', 34, 62, '800 28px Work Sans, sans-serif', '#C9D5DE');
-    [['Safe drops', '3 · RM900.00'], ['Expected in drawer', 'RM412.50'], ['Counted', 'RM410.50']].forEach(([a, b], i) => { txt(g, a, 34, 112 + i * 40, '500 24px Work Sans, sans-serif', 'rgba(255,255,255,.72)'); txt(g, b, 330, 112 + i * 40, '700 26px ui-monospace, monospace', '#ffffff'); });
-    txt(g, 'Short RM2.00 · under the RM5 alert', 34, 250, '800 26px Work Sans, sans-serif', '#C9D5DE');
+    [['Safe drops', '3 · €900.00'], ['Expected in drawer', '€412.50'], ['Counted', '€410.50']].forEach(([a, b], i) => { txt(g, a, 34, 112 + i * 40, '500 24px Work Sans, sans-serif', 'rgba(255,255,255,.72)'); txt(g, b, 330, 112 + i * 40, '700 26px ui-monospace, monospace', '#ffffff'); });
+    txt(g, 'Short €2.00 · under the €5 alert', 34, 250, '800 26px Work Sans, sans-serif', '#C9D5DE');
   });
   closeHolo.position.set(-2.6, 3.3, -7.0);
   // the chain: four holographic pillars rising over the store, one per store
-  const STORES = [['101', 'Kuala Lumpur', 1.0], ['102', 'Petaling Jaya', 0.72], ['103', 'Johor Bahru', 0.86], ['104', 'Ipoh', 0.55]];
+  const STORES = [['101', 'Ljubljana', 1.0], ['102', 'Celje', 0.72], ['103', 'Koper', 0.86], ['104', 'Novo mesto', 0.55]];
   const chain = new THREE.Group(); scene.add(chain); chain.position.set(-7.6, 3.2, -6.4);
   const pillarMat = keep(new THREE.MeshBasicMaterial({ color: C(P.plum2).multiplyScalar(1.3), transparent: true, opacity: 0.35, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
   const pillars = STORES.map(([code, city, v], i) => {
@@ -533,10 +533,10 @@ export async function mountStore(el, opts = {}) {
   const drawRegister = (n, total) => {
     const g = regTex.g, w = 256, h = 160;
     g.fillStyle = '#0c0b10'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#C9D5DE'; g.font = '700 16px Work Sans, sans-serif'; g.fillText('REGISTER 1 · AMIR', 12, 24);
-    g.fillStyle = '#ffffff'; g.font = '700 30px ui-monospace, monospace'; g.fillText(`RM${total.toFixed(2)}`, 12, 80);
+    g.fillStyle = '#C9D5DE'; g.font = '700 16px Work Sans, sans-serif'; g.fillText('REGISTER 1 · LUKA', 12, 24);
+    g.fillStyle = '#ffffff'; g.font = '700 30px ui-monospace, monospace'; g.fillText(`€${total.toFixed(2)}`, 12, 80);
     g.fillStyle = 'rgba(201,213,222,.8)'; g.font = '600 16px Work Sans, sans-serif'; g.fillText(`${n} items`, 12, 110);
-    g.fillStyle = n >= 1 ? '#8fd8a6' : 'rgba(201,213,222,.4)'; g.fillText(n >= 1 ? 'IC 18+ verified' : 'scan an item', 12, 140);
+    g.fillStyle = n >= 1 ? '#8fd8a6' : 'rgba(201,213,222,.4)'; g.fillText(n >= 1 ? 'ID 18+ verified' : 'scan an item', 12, 140);
     regTex.t.needsUpdate = true;
   };
   drawRegister(0, 0);
@@ -572,10 +572,10 @@ export async function mountStore(el, opts = {}) {
     fascia.material.emissiveIntensity = lerp(0.15, 0.9, lights);
     openSign.material.color.setScalar(lerp(1.0, 1.6, lights));
 
-    // 1. the register: items ring up, the IC scan clears the age-restricted sale, the e-wallet splits the basket
+    // 1. the register: items ring up, the ID scan clears the age-restricted sale, the e-wallet splits the basket
     const regK = ss(0.18, 0.24, p) * (1 - ss(0.36, 0.42, p));
     const items = Math.min(3, Math.floor(ss(0.2, 0.32, p) * 4));
-    if (items !== lastReg) { lastReg = items; drawRegister(items, [0, 9.99, 12.48, 16.97][items]); }
+    if (items !== lastReg) { lastReg = items; drawRegister(items, [0, 7.99, 10.48, 11.77][items]); }
     idHolo.material.opacity = regK; idHolo.position.y = 2.5 + Math.sin(t * 1.2) * 0.05; idHolo.lookAt(camera.position);
     rcHolo.material.opacity = ss(0.26, 0.32, p) * (1 - ss(0.36, 0.42, p)); rcHolo.lookAt(camera.position);
     customer.rotation.y = Math.PI + Math.sin(t * 0.6) * 0.15;
@@ -584,11 +584,11 @@ export async function mountStore(el, opts = {}) {
     const arrive = ss(0.42, 0.52, p);
     { const pt = path911.getPointAt(Math.min(0.999, arrive)), tg = path911.getTangentAt(Math.min(0.999, arrive)); p911.position.copy(pt); p911.rotation.y = Math.atan2(tg.x, tg.z) - Math.PI / 2; }
     const pumpK = ss(0.46, 0.6, p);
-    const sale = pumpK * 28.99, gal = sale / 2.05;
+    const sale = pumpK * 28.99, gal = sale / 1.49;
     const pumpBucket = Math.round(sale * 10);
     if (pumpBucket !== lastPump) {
       lastPump = pumpBucket;
-      drawPump(pumps[2], 18.2 + ss(0.4, 0.62, p) * 6.4, (18.2 + ss(0.4, 0.62, p) * 6.4) / 2.05, true);
+      drawPump(pumps[2], 18.2 + ss(0.4, 0.62, p) * 6.4, (18.2 + ss(0.4, 0.62, p) * 6.4) / 1.49, true);
       drawPump(pumps[4], sale, gal, pumpK > 0.01);
     }
 
@@ -645,7 +645,7 @@ export async function mountStore(el, opts = {}) {
         pump: proj(pumps[4].g.position.clone().add(V(0, 1.6, 0))),
         delivery: proj(V(tanks[0].x - 1.6, 0.4, tanks[0].z - 0.6)),
         close: proj(closeHolo.position.clone().add(V(0, 0.75, 0))),
-        sale, gal, items, total: [0, 9.99, 12.48, 16.97][items], tank: Math.round(tanks[0].level * 12000),
+        sale, gal, items, total: [0, 7.99, 10.48, 11.77][items], tank: Math.round(tanks[0].level * 12000),
       });
     }
   };

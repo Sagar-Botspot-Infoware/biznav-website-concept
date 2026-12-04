@@ -4,13 +4,13 @@
 //   opts.getProgress() -> 0..1 (scroll)   opts.reduced -> no ambient motion
 //   opts.onFrame(info) -> screen anchors and live values for the page's labels
 //
-// The loan follows the product's demo data: the new 2025 Honda City 1.5 V listing at City Auto Hub.
-//   p 0    the apply form on the car's page: on-road RM88,650 is the ceiling, credit check consent, Lead Captured
-//   p .25  the five required documents reach the loan desk; the MyKad (IC) checked by the KYC API: Documents Verified
+// The loan follows the product's demo data: the new 2025 Škoda Kamiq 1.5 TSI listing at City Auto Hub.
+//   p 0    the apply form on the car's page: on-road €29,550 is the ceiling, credit check consent, Lead Captured
+//   p .25  the five required documents reach the loan desk; the ID card (EMŠO) checked by the KYC API: Documents Verified
 //   p .5   the bureau soft pull: 720 against the 650 threshold, then Eligibility Confirmed
-//   p .75  the bank submission is approved: RM70,920 at 5.5% for 60 months; the dealer's 1.5% commission;
+//   p .75  the bank submission is approved: €23,640 at 5.5% for 60 months; the dealer's 1.5% commission;
 //          Disburse sends the funds to the dealer and the car drives out
-//   p 1    the car is home; 60 instalments of RM1,354.65 are paid one by one and the loan closes at zero outstanding
+//   p 1    the car is home; 60 instalments of €451.55 are paid one by one and the loan closes at zero outstanding
 // Core three.js only; the glow is our own NaN-safe bloom, as on the other pages.
 export async function mountLoan(el, opts = {}) {
   const THREE = await import(new URL('../three/three.module.min.js', import.meta.url).href);
@@ -279,8 +279,8 @@ export async function mountLoan(el, opts = {}) {
   const forSale = makeHatch(0xe1e6e9); forSale.position.set(S.x - 2.4, 0.14, S.z - 1.9); forSale.rotation.y = 0.6; forSale.scale.setScalar(0.85);
   const traffic = [makeHatch(0x99a8b3), makeHatch(P.rose)];
 
-  // ---- documents that fly to the loan desk, and the ringgit from the bank ------------------------
-  const DOCS = ['LICENCE', 'MYKAD', 'ADDRESS', 'SALARY', 'BANK STMT'];
+  // ---- documents that fly to the loan desk, and the euros from the bank ------------------------
+  const DOCS = ['LICENCE', 'ID CARD', 'ADDRESS', 'SALARY', 'BANK STMT'];
   const docCards = DOCS.map((label) => {
     const t = canvasTex(160, 200, (g, w, h) => {
       rr(g, 4, 4, w - 8, h - 8, 14); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 4; g.strokeStyle = '#7F9AAE'; g.stroke();
@@ -291,7 +291,7 @@ export async function mountLoan(el, opts = {}) {
     const m = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: t.t, transparent: true, opacity: 0, depthWrite: false })));
     m.scale.set(0.62, 0.78, 1); scene.add(m); return m;
   });
-  const coinTex = canvasTex(64, 64, (g) => { g.fillStyle = '#C9D5DE'; g.beginPath(); g.arc(32, 32, 28, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#54768E'; g.lineWidth = 4; g.stroke(); g.fillStyle = '#3E5A6E'; g.font = G(800, 22); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('RM', 32, 33); }).t;
+  const coinTex = canvasTex(64, 64, (g) => { g.fillStyle = '#C9D5DE'; g.beginPath(); g.arc(32, 32, 28, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#54768E'; g.lineWidth = 4; g.stroke(); g.fillStyle = '#3E5A6E'; g.font = G(800, 22); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('€', 32, 33); }).t;
   const COINS = narrow ? 14 : 24;
   const coins = [];
   for (let i = 0; i < COINS; i++) { const s = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: coinTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }))); s.scale.setScalar(0.5); scene.add(s); coins.push(s); }
@@ -318,10 +318,10 @@ export async function mountLoan(el, opts = {}) {
     rr(g, 6, 6, w - 12, h - 12, 48); g.fillStyle = '#141E2D'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#C9D5DE'; g.stroke();
     g.fillStyle = 'rgba(201, 213, 222,.35)'; rr(g, w / 2 - 55, 20, 110, 12, 6); g.fill();
     txt(g, 'Apply for a loan', 34, 92, G(700, 38), '#ffffff');
-    txt(g, '2025 Honda City 1.5 V · New car', 34, 130, F(600, 22), '#C9D5DE');
+    txt(g, '2025 Škoda Kamiq 1.5 TSI · New car', 34, 130, F(600, 22), '#C9D5DE');
     rr(g, 34, 150, w - 68, 128, 18); g.fillStyle = 'rgba(127, 154, 174,.28)'; g.fill();
     txt(g, 'Loan amount requested', 54, 186, F(600, 19), 'rgba(201, 213, 222,.9)');
-    txt(g, 'RM88,650', 54, 230, G(800, 38), '#ffffff');
+    txt(g, '€29,550', 54, 230, G(800, 38), '#ffffff');
     txt(g, 'max = on-road price', 54, 262, F(500, 17), 'rgba(255,255,255,.6)');
     txt(g, 'Tenure', 34, 318, F(600, 19), 'rgba(201, 213, 222,.9)'); txt(g, '60 months', w - 34, 318, G(700, 24), '#ffffff', 'right');
     g.strokeStyle = 'rgba(201, 213, 222,.25)'; g.lineWidth = 2; g.beginPath(); g.moveTo(34, 338); g.lineTo(w - 34, 338); g.stroke();
@@ -339,11 +339,11 @@ export async function mountLoan(el, opts = {}) {
   listHolo.position.set(S.x - 1.2, 6.4, S.z);
   const drawList = (g, w, h) => {
     card(g, w, h); txt(g, 'LISTING · NEW · APPROVED', 32, 54, F(800, 22), '#C9D5DE');
-    txt(g, '2025 Honda City 1.5 V', 32, 96, G(700, 32), '#ffffff');
-    const rows = [['Ex-showroom', '79,200'], ['Road tax / registration', '6,300'], ['Insurance premium', '3,150']];
-    rows.forEach(([k, v], i) => { txt(g, k, 32, 146 + i * 40, F(600, 21), 'rgba(255,255,255,.72)'); txt(g, 'RM' + v, w - 32, 146 + i * 40, G(700, 22), '#ffffff', 'right'); });
+    txt(g, '2025 Škoda Kamiq 1.5 TSI', 32, 96, G(700, 32), '#ffffff');
+    const rows = [['Car price', '26,400'], ['Registration and taxes', '2,100'], ['Insurance premium', '1,050']];
+    rows.forEach(([k, v], i) => { txt(g, k, 32, 146 + i * 40, F(600, 21), 'rgba(255,255,255,.72)'); txt(g, '€' + v, w - 32, 146 + i * 40, G(700, 22), '#ffffff', 'right'); });
     g.strokeStyle = 'rgba(201, 213, 222,.4)'; g.lineWidth = 2; g.beginPath(); g.moveTo(32, 258); g.lineTo(w - 32, 258); g.stroke();
-    txt(g, 'On-road price', 32, 296, F(700, 22), '#C9D5DE'); txt(g, 'RM88,650', w - 32, 298, G(800, 28), '#ffffff', 'right');
+    txt(g, 'On-road price', 32, 296, F(700, 22), '#C9D5DE'); txt(g, '€29,550', w - 32, 298, G(800, 28), '#ffffff', 'right');
     txt(g, 'The loan ceiling for this car', 32, 340, F(500, 18), 'rgba(255,255,255,.55)');
   };
   redraw(listHolo, 0, drawList);
@@ -351,7 +351,7 @@ export async function mountLoan(el, opts = {}) {
   // (2) the document checklist over the loan desk
   const docHolo = holo(2.7, 3.2, 200);
   docHolo.position.set(O.x + 3.4, 5.2, O.z + 4.4);
-  const REQ = [['Driving Licence', 'KYC'], ['MyKad (IC)', 'KYC'], ['Address Proof', 'KYC'], ['Salary Slip', 'Financial'], ['Bank Statement', 'Financial']];
+  const REQ = [['Driving Licence', 'KYC'], ['ID Card', 'KYC'], ['Address Proof', 'KYC'], ['Salary Slip', 'Financial'], ['Bank Statement', 'Financial']];
   const drawDocs = (g, w, h, n) => {
     card(g, w, h); txt(g, 'DOCUMENTS · LOAN/2026/00042', 32, 58, F(800, 23), '#C9D5DE');
     txt(g, 'Required by default · PDF, JPG or PNG up to 5 MB', 32, 92, F(500, 18), 'rgba(201, 213, 222,.7)');
@@ -361,7 +361,7 @@ export async function mountLoan(el, opts = {}) {
       txt(g, on ? (i === 1 ? 'API verified' : 'Verified') : cat, w - 32, y - 4, F(700, 18), on ? '#C9D5DE' : 'rgba(201, 213, 222,.6)', 'right');
     });
     rr(g, 32, 430, w - 64, 70, 14); g.fillStyle = 'rgba(127, 154, 174,.3)'; g.fill();
-    txt(g, 'IC number check · practice mode', 50, 460, F(700, 18), '#C9D5DE'); txt(g, '900101-**-***8 · format 900101-14-5678 ✓', 50, 488, F(600, 18), '#ffffff');
+    txt(g, 'EMŠO check · practice mode', 50, 460, F(700, 18), '#C9D5DE'); txt(g, '0101990*****7 · 13 digits ✓', 50, 488, F(600, 18), '#ffffff');
     if (n >= 6) { rr(g, 32, 524, w - 64, 58, 29); g.fillStyle = '#15803d'; g.fill(); txt(g, '✓ DOCUMENTS VERIFIED', w / 2, 562, G(800, 24), '#ffffff', 'center'); }
     else { txt(g, 'Ops verify each file, then Verify Documents', w / 2, 562, F(600, 19), 'rgba(201, 213, 222,.7)', 'center'); }
   };
@@ -386,8 +386,8 @@ export async function mountLoan(el, opts = {}) {
     }
     g.fillStyle = '#C9D5DE'; g.beginPath(); g.arc(cx, cy, 14, 0, Math.PI * 2); g.fill();
     txt(g, score > 0 ? String(score) : '...', cx, cy - 56, G(800, 62), '#ffffff', 'center');
-    txt(g, score >= 650 ? 'above threshold · no escalation' : 'consent ✓ · IC ✓ · pulling', cx, cy + 82, F(600, 19), score >= 650 ? '#C9D5DE' : 'rgba(201, 213, 222,.8)', 'center');
-    if (elig) { rr(g, 32, h - 96, w - 64, 58, 29); g.fillStyle = '#15803d'; g.fill(); txt(g, '✓ ELIGIBILITY CONFIRMED · RM70,920', w / 2, h - 58, G(800, 21), '#ffffff', 'center'); }
+    txt(g, score >= 650 ? 'above threshold · no escalation' : 'consent ✓ · EMŠO ✓ · pulling', cx, cy + 82, F(600, 19), score >= 650 ? '#C9D5DE' : 'rgba(201, 213, 222,.8)', 'center');
+    if (elig) { rr(g, 32, h - 96, w - 64, 58, 29); g.fillStyle = '#15803d'; g.fill(); txt(g, '✓ ELIGIBILITY CONFIRMED · €23,640', w / 2, h - 58, G(800, 21), '#ffffff', 'center'); }
   };
   // (4) the bank submission and approval
   const bankHolo = holo(2.8, 3.4, 200);
@@ -396,12 +396,12 @@ export async function mountLoan(el, opts = {}) {
   const drawBank = (g, w, h, st) => {
     card(g, w, h); txt(g, 'BANK SUBMISSION · LENDER', 32, 56, F(800, 22), '#C9D5DE');
     BS.forEach((s, i) => { const on = st > i; pill(g, 32 + i * ((w - 64) / 3), 80, (w - 64) / 3 - 10, 44, on ? (i === 2 ? '#15803d' : '#7F9AAE') : 'rgba(255,255,255,.08)', s, on ? '#ffffff' : 'rgba(255,255,255,.5)', F(700, 17)); });
-    const rows = [['Approved amount', 'RM70,920'], ['Approved rate', '5.5% a year'], ['Approved tenure', '60 months']];
+    const rows = [['Approved amount', '€23,640'], ['Approved rate', '5.5% a year'], ['Approved tenure', '60 months']];
     rows.forEach(([k, v], i) => { const on = st >= 3; txt(g, k, 32, 184 + i * 46, F(600, 22), on ? 'rgba(255,255,255,.78)' : 'rgba(255,255,255,.35)'); txt(g, on ? v : '-', w - 32, 184 + i * 46, G(700, 24), '#ffffff', 'right'); });
     if (st >= 4) {
       rr(g, 32, 318, w - 64, 92, 16); g.fillStyle = 'rgba(127, 154, 174,.35)'; g.fill();
       txt(g, 'LENDER APPROVED · copied to the loan', 50, 352, F(800, 18), '#C9D5DE');
-      txt(g, 'Dealer commission 1.5% · RM1,063.80 · Draft', 50, 388, F(600, 19), '#ffffff');
+      txt(g, 'Dealer commission 1.5% · €354.60 · Draft', 50, 388, F(600, 19), '#ffffff');
     }
     if (st >= 5) { rr(g, 32, 430, w - 64, 58, 29); g.fillStyle = '#15803d'; g.fill(); txt(g, '✓ DISBURSED · 60 instalments scheduled', w / 2, 468, G(800, 22), '#ffffff', 'center'); }
     if (st >= 5) { txt(g, 'Funds to City Auto Hub', w / 2, 530, F(600, 19), 'rgba(201, 213, 222,.8)', 'center'); txt(g, 'Stage: Active Repayment', w / 2, 562, F(600, 19), '#C9D5DE', 'center'); }
@@ -410,7 +410,7 @@ export async function mountLoan(el, opts = {}) {
   const emiHolo = holo(3.2, 3.0, 200);
   emiHolo.position.set(Hs.x - 4.8, 4.9, Hs.z + 4.6);
   const drawEmi = (g, w, h, n) => {
-    card(g, w, h); txt(g, 'INSTALMENTS · 60 × RM1,354.65', 32, 56, F(800, 22), '#C9D5DE');
+    card(g, w, h); txt(g, 'INSTALMENTS · 60 × €451.55', 32, 56, F(800, 22), '#C9D5DE');
     txt(g, 'Reducing balance at 5.5% · invoiced 2 days before due', 32, 90, F(500, 17), 'rgba(201, 213, 222,.75)');
     const cols = 12, cw = (w - 64) / cols, chh = 46;
     for (let i = 0; i < 60; i++) {
@@ -420,7 +420,7 @@ export async function mountLoan(el, opts = {}) {
     }
     const left = Math.max(0, 60 - n);
     txt(g, n + ' paid', 32, 412, G(800, 28), '#ffffff'); txt(g, left + ' to go', w - 32, 412, G(700, 24), 'rgba(201, 213, 222,.85)', 'right');
-    if (n >= 60) { rr(g, 32, 440, w - 64, 70, 35); g.fillStyle = '#15803d'; g.fill(); txt(g, '✓ CLOSED · outstanding RM0', w / 2, 486, G(800, 26), '#ffffff', 'center'); }
+    if (n >= 60) { rr(g, 32, 440, w - 64, 70, 35); g.fillStyle = '#15803d'; g.fill(); txt(g, '✓ CLOSED · outstanding €0', w / 2, 486, G(800, 26), '#ffffff', 'center'); }
     else { txt(g, 'Close Loan unlocks at zero outstanding', w / 2, 486, F(600, 19), 'rgba(201, 213, 222,.75)', 'center'); }
   };
 

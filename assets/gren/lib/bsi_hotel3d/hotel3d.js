@@ -1,8 +1,8 @@
-// BizNav Hotel Management (Malaysia): procedural 3D scenes for the /hotel-management page.
+// BizNav Hotel Management (Slovenia): procedural 3D scenes for the /hotel-management page.
 // Loaded as a native ES module (NOT part of an Odoo asset bundle). three.js lives locally in ../three/.
 //
 // mountHotel(el, opts) → { setProgress(p), setMode('Day'|'Dusk'|'Monsoon'), setOffsets(h, s), setActive(b), dispose() }
-//   Scroll progress p (0..1) drives: resort + KL skyline → Tower A → Floor 9 lifts open → Room 904 → guest checked in.
+//   Scroll progress p (0..1) drives: resort + city skyline → Tower A → Floor 9 lifts open → Room 904 → guest checked in.
 //   opts.onFrame(anchors) receives screen-space {x, y, vis} for 'tower', 'floor', 'room', 'guest' every frame.
 //
 // mountRoom(el, opts) → { setType('deluxe'|'twin'|'suite'), setActive(b), dispose() }
@@ -119,7 +119,7 @@ function makeKit(THREE) {
         }
         g.strokeStyle = '#B5C3CE'; g.lineWidth = 12; g.strokeRect(6, 6, w - 12, h - 12);
     });
-    // Night-time Kuala Lumpur view for room windows (twin towers + tower silhouettes).
+    // Night-time city view for room windows (twin towers + tower silhouettes).
     const cityViewT = canvasTex(512, 256, (g, w, h) => {
         const gr = g.createLinearGradient(0, 0, 0, h);
         gr.addColorStop(0, '#0d1224'); gr.addColorStop(0.7, '#2C3C48'); gr.addColorStop(1, '#54768E');
@@ -222,7 +222,7 @@ function makePalmFactory(THREE, kit) {
 }
 
 // ---------------------------------------------------------------------------
-// Hero scene: Malaysian city resort hotel
+// Hero scene: city resort hotel
 // ---------------------------------------------------------------------------
 export async function mountHotel(el, opts = {}) {
     const THREE = await loadThree();
@@ -388,7 +388,7 @@ export async function mountHotel(el, opts = {}) {
     const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.1, 0.2), new THREE.MeshBasicMaterial({ map: canvasTex(1024, 50, (g, w, h) => {
         g.fillStyle = '#4A5E6D'; g.fillRect(0, 0, w, h); g.fillStyle = '#E9EEF2';
         g.font = '700 34px "Work Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.fillText('BizNav  GRAND  ·  KUALA  LUMPUR', w / 2, h / 2 + 2);
+        g.fillText('BizNav  GRAND  ·  LJUBLJANA', w / 2, h / 2 + 2);
     }) }));
     sign.position.set(0, canopyY, front + 2.26); root.add(sign);
     [-2, 2].forEach((x) => B(0.1, canopyY, 0.1, mFrame, x, canopyY / 2, front + 2.05, root, true));
@@ -448,7 +448,7 @@ export async function mountHotel(el, opts = {}) {
     const crownSign = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.36), new THREE.MeshBasicMaterial({ transparent: true, map: canvasTex(1024, 116, (g, w, h) => {
         g.clearRect(0, 0, w, h); g.fillStyle = '#E9EEF2';
         g.font = '700 86px "Work Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.fillText('PALM GRAND', w / 2, h / 2 + 4);
+        g.fillText('LIPA GRAND', w / 2, h / 2 + 4);
     }) }));
     crownSign.position.set(0, 0.62, D / 2 + 0.07); rg.add(crownSign);
     floors.push(rg);
@@ -599,7 +599,7 @@ export async function mountHotel(el, opts = {}) {
     car(-5.6, front + 8.8, 0x7f9aae, 0);
     car(8.6, front + 8.8, 0x33415a, 0);
 
-    // ---------- Kuala Lumpur skyline ----------
+    // ---------- city skyline ----------
     const city = new THREE.Group(); scene.add(city);
     const rnd = (a, b) => a + Math.random() * (b - a);
     for (let i = 0; i < 34; i++) {

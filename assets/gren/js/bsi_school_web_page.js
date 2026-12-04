@@ -29,7 +29,7 @@ recalc();window.addEventListener("resize",scheduleRecalc);window.addEventListene
 window.addEventListener("load",scheduleRecalc);var media=snapScroll.querySelectorAll("img, video");Array.prototype.forEach.call(media,function(el){var isImg=el.tagName==="IMG";if(isImg&&el.complete){return;}
 el.addEventListener(isImg?"load":"loadedmetadata",scheduleRecalc);el.addEventListener("error",scheduleRecalc);});}
 function initScenes(root){var scenes=Array.prototype.slice.call(root.querySelectorAll("[data-bsi-wa], [data-bsi-bio]"));if(!scenes.length){return;}
-var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;var WA_CYCLE=11000;var BIO_CYCLE=10000;function inr(n){return"RM"+n.toLocaleString("en-MY");}
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;var WA_CYCLE=11000;var BIO_CYCLE=10000;function inr(n){return"€"+n.toLocaleString("en-IE");}
 function countTo(el,target,ms,format){if(!el){return;}
 if(el._raf){window.cancelAnimationFrame(el._raf);}
 var startedAt=0;function frame(now){if(!startedAt){startedAt=now;}

@@ -4,9 +4,9 @@
 //   opts.getProgress() -> 0..1 (scroll)   opts.reduced -> no ambient motion
 //   opts.onFrame(info) -> screen anchors and live values for the page's labels
 //
-// PRJ-00001 Cyberjaya Commercial Tower, on the suite's demo structure:
+// PRJ-00001 Ljubljana Commercial Tower, on the suite's demo structure:
 //   p 0    estimate EST/00001: BOQ sections Civil Works and Finishing Works, total against the budget, approved
-//   p .25  tender TND-00001: approved estimate, SST registration no., company details, experience, documents; admin review; won
+//   p .25  tender TND-00001: approved estimate, VAT ID no., company details, experience, documents; admin review; won
 //   p .5   execution: SITE-00001 Block 1, Foundation, Superstructure, Finishing roll up into the project %
 //   p .75  progress bill RA/00001: BOQ claim, 5% retention, advance recovery, certified and invoiced
 //   p 1    handover HND-00001 at 100%: the contract closes and the project is Completed
@@ -18,7 +18,7 @@ export async function mountSite(el, opts = {}) {
   const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   const lerp = (a, b, t) => a + (b - a) * t;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-  const inr = (n) => Math.round(n).toLocaleString('en-MY');
+  const inr = (n) => Math.round(n).toLocaleString('en-IE');
 
   let W = el.clientWidth || 900, H = el.clientHeight || 600;
   const narrow = W < 760;
@@ -175,7 +175,7 @@ export async function mountSite(el, opts = {}) {
   signPlane(3.0, 1.7, (g, w, h) => {
     g.fillStyle = '#ffffff'; g.fillRect(0, 0, w, h); g.fillStyle = '#54768E'; g.fillRect(0, 0, w, 58);
     g.fillStyle = '#fff'; g.font = `800 30px ${FONT}`; g.textAlign = 'left'; g.fillText('PRJ-00001 · COMMERCIAL', 22, 40);
-    g.fillStyle = '#141E2D'; g.font = `800 44px ${FONT}`; g.fillText('Cyberjaya', 22, 116); g.fillText('Commercial Tower', 22, 164);
+    g.fillStyle = '#141E2D'; g.font = `800 44px ${FONT}`; g.fillText('Ljubljana', 22, 116); g.fillText('Commercial Tower', 22, 164);
     g.fillStyle = '#99A8B3'; g.font = `600 22px Work Sans, sans-serif`; g.fillText('Block 1 · Foundation, Superstructure, Finishing', 22, 206);
     g.fillStyle = '#7F9AAE'; g.fillRect(22, 222, w - 44, 4);
   }, 14.0, 2.4, 7.68, 0, 140);
@@ -217,7 +217,7 @@ export async function mountSite(el, opts = {}) {
   box(BW + 0.3, 0.32, 0.16, concrete, BX, 0.16, BZ + BD / 2 + 0.05, roof); box(BW + 0.3, 0.32, 0.16, concrete, BX, 0.16, BZ - BD / 2 - 0.05, roof);
   box(0.16, 0.32, BD + 0.3, concrete, BX + BW / 2 + 0.05, 0.16, BZ, roof); box(0.16, 0.32, BD + 0.3, concrete, BX - BW / 2 - 0.05, 0.16, BZ, roof);
   box(2.4, 0.9, 1.8, std(P.plum6, { roughness: 0.5 }), BX - 1.6, 0.45, BZ - 0.8, roof);
-  const roofSign = signPlane(7.0, 0.55, (g, w, h) => { g.clearRect(0, 0, w, h); rr(g, 2, 2, w - 4, h - 4, 10); g.fillStyle = '#3E5A6E'; g.fill(); g.fillStyle = '#F8FAFB'; g.font = `800 ${Math.round(h * 0.62)}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('CYBERJAYA COMMERCIAL TOWER', w / 2, h / 2 + 2); }, BX, 0.3 + NF * FH + 0.62, BZ + BD / 2 + 0.2, 0, 150);
+  const roofSign = signPlane(7.0, 0.55, (g, w, h) => { g.clearRect(0, 0, w, h); rr(g, 2, 2, w - 4, h - 4, 10); g.fillStyle = '#3E5A6E'; g.fill(); g.fillStyle = '#F8FAFB'; g.font = `800 ${Math.round(h * 0.62)}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('LJUBLJANA COMMERCIAL TOWER', w / 2, h / 2 + 2); }, BX, 0.3 + NF * FH + 0.62, BZ + BD / 2 + 0.2, 0, 150);
   roofSign.m.material.opacity = 0;
 
   // the planned building as a glowing wireframe: what the estimate measures
@@ -339,13 +339,13 @@ export async function mountSite(el, opts = {}) {
   const F = (wt, px) => `${wt} ${px}px Work Sans, system-ui, sans-serif`, G = (wt, px) => `${wt} ${px}px ${FONT}`;
 
   // 1. the estimate: two BOQ sections, four lines, a total against the budget
-  const BOQ = [['Civil Works', [['CIVIL-01', 'Earthwork', 180, 'cu m', 45], ['CIVIL-02', 'Concrete Works', 240, 'cu m', 75]]], ['Finishing Works', [['FINISH-01', 'Tiling', 310, 'sq m', 50], ['FINISH-02', 'Painting', 220, 'sq m', 40]]]];
+  const BOQ = [['Civil Works', [['CIVIL-01', 'Earthwork', 180, 'cu m', 10], ['CIVIL-02', 'Concrete Works', 240, 'cu m', 145]]], ['Finishing Works', [['FINISH-01', 'Tiling', 310, 'sq m', 36], ['FINISH-02', 'Painting', 220, 'sq m', 12]]]];
   const BUDGET = 55000, EST_TOTAL = 50400;
   const estHolo = holo(3.7, 4.1, 190);
   estHolo.position.set(-11.5, 6.2, 4.0); estHolo.scale.setScalar(1.75);
   const drawEst = (g, w, h, n) => {
     card(g, w, h); txt(g, 'ESTIMATE · EST/00001', 36, 60, F(800, 27), '#C9D5DE'); txt(g, 'REV 0', w - 36, 60, F(800, 22), 'rgba(201, 213, 222,.7)', 'right');
-    txt(g, 'PRJ-00001 · Cyberjaya Commercial Tower', 36, 98, F(600, 21), 'rgba(255,255,255,.7)');
+    txt(g, 'PRJ-00001 · Ljubljana Commercial Tower', 36, 98, F(600, 21), 'rgba(255,255,255,.7)');
     let y = 146, k = 0, sum = 0;
     BOQ.forEach(([sec, lines]) => {
       txt(g, sec.toUpperCase(), 36, y, F(800, 20), '#7F9AAE'); y += 40;
@@ -353,25 +353,25 @@ export async function mountSite(el, opts = {}) {
         const on = n > k; const amt = q * r; if (on) { sum += amt; }
         txt(g, code, 36, y, G(700, 21), on ? '#ffffff' : 'rgba(255,255,255,.35)');
         txt(g, d, 170, y, F(600, 21), on ? '#ffffff' : 'rgba(255,255,255,.35)');
-        txt(g, `${q} ${u} × RM${inr(r)}`, 170, y + 26, F(500, 18), on ? 'rgba(201, 213, 222,.85)' : 'rgba(255,255,255,.25)');
-        txt(g, on ? `RM${inr(amt)}` : '·', w - 36, y + 12, G(700, 23), on ? '#ffffff' : 'rgba(255,255,255,.3)', 'right');
+        txt(g, `${q} ${u} × €${inr(r)}`, 170, y + 26, F(500, 18), on ? 'rgba(201, 213, 222,.85)' : 'rgba(255,255,255,.25)');
+        txt(g, on ? `€${inr(amt)}` : '·', w - 36, y + 12, G(700, 23), on ? '#ffffff' : 'rgba(255,255,255,.3)', 'right');
         y += 66; k += 1;
       });
     });
     g.fillStyle = 'rgba(201, 213, 222,.3)'; g.fillRect(36, y - 18, w - 72, 2);
-    txt(g, 'Total', 36, y + 22, F(700, 22), '#C9D5DE'); txt(g, `RM${inr(sum)}`, w - 36, y + 24, G(800, 32), '#ffffff', 'right');
-    txt(g, `Project budget RM${inr(BUDGET)}`, 36, y + 62, F(600, 19), 'rgba(255,255,255,.62)');
+    txt(g, 'Total', 36, y + 22, F(700, 22), '#C9D5DE'); txt(g, `€${inr(sum)}`, w - 36, y + 24, G(800, 32), '#ffffff', 'right');
+    txt(g, `Project budget €${inr(BUDGET)}`, 36, y + 62, F(600, 19), 'rgba(255,255,255,.62)');
     txt(g, n >= 4 ? 'Within budget' : 'Measuring', w - 36, y + 62, F(700, 19), n >= 4 ? '#8fd8a6' : 'rgba(201, 213, 222,.7)', 'right');
     pill(g, 'Draft', 36, y + 116, n < 5); pill(g, n >= 5 ? '✓ Approved · locked' : 'Approved', 150, y + 116, n >= 5, n >= 5 ? '#15803d' : null);
   };
   // 2. the tender pack: the review checklist, then the states
-  const TCK = [['Approved estimate', 'EST/00001 · RM50,400'], ['SST registration no.', 'From the company profile'], ['Company details', 'Submitting company profile'], ['Previous project experience', 'Completed works'], ['Supporting documentation', '3 tender documents']];
+  const TCK = [['Approved estimate', 'EST/00001 · €50,400'], ['VAT ID no.', 'From the company profile'], ['Company details', 'Submitting company profile'], ['Previous project experience', 'Completed works'], ['Supporting documentation', '3 tender documents']];
   const T_STATES = ['Draft', 'Pending Admin Review', 'Submitted', 'Tender Won'];
   const tndHolo = holo(3.4, 3.9, 190);
   tndHolo.position.set(-16.2, 5.0, -2.6); tndHolo.scale.setScalar(1.05);
   const drawTnd = (g, w, h, n) => {
     card(g, w, h); txt(g, 'TENDER · TND-00001', 36, 60, F(800, 27), '#C9D5DE');
-    txt(g, 'Cyberjaya Commercial Tower Tender Package', 36, 98, F(600, 19), 'rgba(255,255,255,.7)');
+    txt(g, 'Ljubljana Commercial Tower Tender Package', 36, 98, F(600, 19), 'rgba(255,255,255,.7)');
     TCK.forEach(([a, b], i) => { const on = n > i; tick(g, 36, 160 + i * 64, on); txt(g, a, 84, 152 + i * 64, F(700, 21), on ? '#ffffff' : 'rgba(255,255,255,.5)'); txt(g, b, 84, 177 + i * 64, F(500, 17), on ? 'rgba(201, 213, 222,.85)' : 'rgba(255,255,255,.3)'); });
     const st = n < 5 ? 0 : n - 5 + 1; // 0 draft, 1 pending, 2 submitted, 3 won
     let x = 36, y = 500;
@@ -395,19 +395,19 @@ export async function mountSite(el, opts = {}) {
     txt(g, site >= 99.5 ? 'Ready for handover' : 'Lifecycle: Execution', 36, h - 40, F(600, 19), site >= 99.5 ? '#8fd8a6' : 'rgba(201, 213, 222,.75)');
   };
   // 4. the progress bill: claim lines, retention, recovery, net
-  const RA = [['CIVIL-01 Earthwork', 120, 45], ['CIVIL-02 Concrete Works', 60, 75]];
+  const RA = [['CIVIL-01 Earthwork', 120, 10], ['CIVIL-02 Concrete Works', 60, 145]];
   const raHolo = holo(3.5, 3.9, 190);
   raHolo.position.set(-10.4, 6.6, 3.2); raHolo.scale.setScalar(1.3);
   const drawRa = (g, w, h, st) => {
     card(g, w, h); txt(g, 'PROGRESS BILL · RA/00001', 36, 60, F(800, 27), '#C9D5DE');
     txt(g, 'CTR/00001 · BOQ / Measurement', 36, 98, F(600, 19), 'rgba(255,255,255,.7)');
     let y = 150, gross = 0;
-    RA.forEach(([d, q, r]) => { gross += q * r; txt(g, d, 36, y, F(700, 21), '#ffffff'); txt(g, `${q} this period × RM${inr(r)}`, 36, y + 26, F(500, 17), 'rgba(201, 213, 222,.8)'); txt(g, `RM${inr(q * r)}`, w - 36, y + 12, G(700, 22), '#ffffff', 'right'); y += 70; });
+    RA.forEach(([d, q, r]) => { gross += q * r; txt(g, d, 36, y, F(700, 21), '#ffffff'); txt(g, `${q} this period × €${inr(r)}`, 36, y + 26, F(500, 17), 'rgba(201, 213, 222,.8)'); txt(g, `€${inr(q * r)}`, w - 36, y + 12, G(700, 22), '#ffffff', 'right'); y += 70; });
     const ret = gross * 0.05, adv = 990, net = gross - ret - adv;
     const row = (a, b, col) => { txt(g, a, 36, y, F(600, 20), 'rgba(255,255,255,.75)'); txt(g, b, w - 36, y, G(700, 22), col || '#ffffff', 'right'); y += 40; };
     g.fillStyle = 'rgba(201, 213, 222,.3)'; g.fillRect(36, y - 22, w - 72, 2); y += 14;
-    row('Gross amount', `RM${inr(gross)}`); row('Retention 5%', `−RM${inr(ret)}`, '#C9D5DE'); row('Advance recovery', `−RM${inr(adv)}`, '#C9D5DE');
-    txt(g, 'Net payable', 36, y + 14, F(800, 22), '#ffffff'); txt(g, `RM${inr(net)}`, w - 36, y + 16, G(800, 34), '#ffffff', 'right');
+    row('Gross amount', `€${inr(gross)}`); row('Retention 5%', `−€${inr(ret)}`, '#C9D5DE'); row('Advance recovery', `−€${inr(adv)}`, '#C9D5DE');
+    txt(g, 'Net payable', 36, y + 14, F(800, 22), '#ffffff'); txt(g, `€${inr(net)}`, w - 36, y + 16, G(800, 34), '#ffffff', 'right');
     y += 66;
     let x = 36; ['Draft', 'Certified', 'Invoiced'].forEach((s, i) => { x += pill(g, s, x, y, i === st, i === st && i === 2 ? '#15803d' : null) + 10; });
     txt(g, st >= 2 ? 'Customer invoice posted, linked to the project' : st >= 1 ? 'Lifecycle: Financial Tracking' : 'Previously invoiced qty filled in', 36, h - 40, F(600, 18), st >= 2 ? '#8fd8a6' : 'rgba(201, 213, 222,.75)');

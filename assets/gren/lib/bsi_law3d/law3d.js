@@ -4,12 +4,12 @@
 //   opts.getProgress() -> 0..1 (scroll)   opts.reduced -> no ambient motion
 //   opts.onFrame(info) -> screen anchors and live values for the page's labels
 //
-// MAT/2026/0001, Faizal vs. Tan - Boundary Wall Dispute, on the suite's own workflow test:
+// MAT/2026/0001, Novak vs. Kralj - Boundary Wall Dispute, on the suite's own workflow test:
 //   p 0    the /law-firm contact form becomes a CRM lead; Ilana Intake opens the matter at Inquiry
 //   p .25  the conflict check runs four exact-match searches over the matter records: Cleared
-//   p .5   handoff: Leo Lawyer is the Responsible Lawyer, Priya Paralegal on the team, stage Active
-//   p .75  Sessions Court: First Hearing marked Held logs 1.00 h; a deadline 3 days out gets its To-Do
-//   p 1    3.00 h x 400.00 into a draft invoice, the retainer ledger, the client portal, then Closed
+//   p .5   handoff: Leo Lawyer is the Responsible Lawyer, Petra Paralegal on the team, stage Active
+//   p .75  District Court: First Hearing marked Held logs 1.00 h; a deadline 3 days out gets its To-Do
+//   p 1    3.00 h x 120.00 into a draft invoice, the retainer ledger, the client portal, then Closed
 // The office on the left is a cutaway (no roof); the courthouse on the right is open at the front.
 // Core three.js only; the glow is our own NaN-safe bloom, as on the other pages.
 export async function mountLaw(el, opts = {}) {
@@ -261,7 +261,7 @@ export async function mountLaw(el, opts = {}) {
     const tym = mesh(new THREE.ShapeGeometry(tri), std(0xe1e6e9, { roughness: 0.5 }), scene, false); tym.position.set(CT.x, CF + colH + 0.62, CT.z - 0.4 + (CT.d - 0.4) / 2 + 0.02);
   }
   // the court's name on the frieze
-  signPlane(7.4, 0.5, (g, w, h) => { g.fillStyle = '#3E5A6E'; g.font = `700 ${Math.round(h * 0.62)}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('SESSIONS COURT', w / 2, h / 2 + 2); }, CT.x, CF + colH + 0.32, CT.z - 0.4 + (CT.d - 0.4) / 2 + 0.03, 0, 170);
+  signPlane(7.4, 0.5, (g, w, h) => { g.fillStyle = '#3E5A6E'; g.font = `700 ${Math.round(h * 0.62)}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('DISTRICT COURT', w / 2, h / 2 + 2); }, CT.x, CF + colH + 0.32, CT.z - 0.4 + (CT.d - 0.4) / 2 + 0.03, 0, 170);
   // a medallion in the pediment: scales
   signPlane(1.1, 1.1, (g, w, h) => {
     g.strokeStyle = '#54768E'; g.lineWidth = 7; g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 8, 0, Math.PI * 2); g.stroke();
@@ -335,7 +335,7 @@ export async function mountLaw(el, opts = {}) {
   const tick = (g, x, y, on) => { g.lineWidth = 4; g.strokeStyle = on ? '#C9D5DE' : 'rgba(201, 213, 222,.45)'; rr(g, x, y - 26, 32, 32, 8); g.stroke(); if (on) { g.beginPath(); g.moveTo(x + 7, y - 10); g.lineTo(x + 14, y - 3); g.lineTo(x + 26, y - 19); g.stroke(); } };
   const pill = (g, s, x, y, bg, fg, font) => { g.font = font; const w = g.measureText(s).width + 28; rr(g, x, y - 26, w, 36, 18); g.fillStyle = bg; g.fill(); g.fillStyle = fg; g.textAlign = 'left'; g.fillText(s, x + 14, y); return w; };
   const F = (wt, px) => `${wt} ${px}px Work Sans, system-ui, sans-serif`, G = (wt, px) => `${wt} ${px}px ${FONT}`;
-  const MATTER = 'Faizal vs. Tan - Boundary Wall Dispute';
+  const MATTER = 'Novak vs. Kralj - Boundary Wall Dispute';
   const today = new Date();
   const dstr = (d) => String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
 
@@ -349,17 +349,17 @@ export async function mountLaw(el, opts = {}) {
     txt(g, '/law-firm  ·  Contact', 140, 56, F(600, 22), 'rgba(255,255,255,.75)');
     txt(g, 'Tell us about your case', 34, 120, G(700, 34), '#ffffff');
     const field = (lab, val, y) => { txt(g, lab, 34, y, F(700, 18), '#C9D5DE'); rr(g, 34, y + 10, w - 68, 46, 12); g.fillStyle = 'rgba(255,255,255,.07)'; g.fill(); txt(g, val, 50, y + 42, F(600, 22), '#ffffff'); };
-    field('NAME', 'Ahmad Faizal', 164); field('PHONE', '+60 12-xxx xx12', 240);
+    field('NAME', 'Ana Novak', 164); field('PHONE', '+386 41 xxx x12', 240);
     field('MESSAGE', 'New wall built two feet into my plot', 316);
     if (st === 0) { rr(g, 34, 404, w - 68, 58, 29); g.fillStyle = '#54768E'; g.fill(); txt(g, 'Send', w / 2, 442, G(800, 26), '#ffffff', 'center'); }
     if (st >= 1) {
       rr(g, 34, 400, w - 68, 70, 14); g.fillStyle = 'rgba(21,128,61,.28)'; g.fill();
-      txt(g, 'CRM lead created', 54, 428, F(800, 19), '#C9D5DE'); txt(g, 'Website inquiry - Ahmad Faizal', 54, 456, F(600, 21), '#ffffff');
+      txt(g, 'CRM lead created', 54, 428, F(800, 19), '#C9D5DE'); txt(g, 'Website inquiry - Ana Novak', 54, 456, F(600, 21), '#ffffff');
     }
     if (st >= 2) {
       rr(g, 34, 482, w - 68, 92, 14); g.fillStyle = 'rgba(127, 154, 174,.4)'; g.fill();
       txt(g, 'MAT/2026/0001  ·  opened by Ilana Intake', 54, 512, F(700, 19), '#C9D5DE');
-      txt(g, 'Faizal vs. Tan - Boundary Wall', 54, 542, F(700, 22), '#ffffff');
+      txt(g, 'Novak vs. Kralj - Boundary Wall', 54, 542, F(700, 22), '#ffffff');
       pill(g, 'Inquiry', 54, 572 - 2, '#E9EEF2', '#3E5A6E', F(800, 17));
     }
   };
@@ -367,12 +367,12 @@ export async function mountLaw(el, opts = {}) {
   // 2. the conflict check wizard
   const ccHolo = holo(3.6, 3.5, 190); holos.push(ccHolo);
   ccHolo.position.set(-8.4, 4.0, -5.0);
-  const CCL = [['Client on another matter', 'Ahmad Faizal'], ['Client is an opposing party', 'linked contact'], ['Same opposing party', 'Tan Chee Keong'], ['Opposing party is a client', 'linked contact']];
+  const CCL = [['Client on another matter', 'Ana Novak'], ['Client is an opposing party', 'linked contact'], ['Same opposing party', 'Rok Kralj'], ['Opposing party is a client', 'linked contact']];
   const drawCc = (g, w, h, n) => {
     card(g, w, h);
     txt(g, 'RUN CONFLICT CHECK', 34, 64, F(800, 24), '#C9D5DE');
-    txt(g, 'New Client', 34, 110, F(600, 19), 'rgba(201, 213, 222,.8)'); txt(g, 'Ahmad Faizal', 220, 110, F(700, 22), '#ffffff');
-    txt(g, 'Opposing Party', 34, 146, F(600, 19), 'rgba(201, 213, 222,.8)'); txt(g, 'Tan Chee Keong', 220, 146, F(700, 22), '#ffffff');
+    txt(g, 'New Client', 34, 110, F(600, 19), 'rgba(201, 213, 222,.8)'); txt(g, 'Ana Novak', 220, 110, F(700, 22), '#ffffff');
+    txt(g, 'Opposing Party', 34, 146, F(600, 19), 'rgba(201, 213, 222,.8)'); txt(g, 'Rok Kralj', 220, 146, F(700, 22), '#ffffff');
     g.strokeStyle = 'rgba(201, 213, 222,.25)'; g.lineWidth = 2; g.beginPath(); g.moveTo(34, 168); g.lineTo(w - 34, 168); g.stroke();
     txt(g, 'EXACT RECORD MATCHES', 34, 204, F(800, 17), '#B5C3CE');
     CCL.forEach(([a, b], i) => { const y = 252 + i * 58; const on = n > i; tick(g, 34, y, on); txt(g, a, 82, y - 8, F(700, 21), on ? '#ffffff' : 'rgba(255,255,255,.5)'); txt(g, b, 82, y + 16, F(500, 17), 'rgba(201, 213, 222,.7)'); txt(g, on ? '0' : '·', w - 40, y, G(800, 28), on ? '#C9D5DE' : 'rgba(255,255,255,.35)', 'right'); });
@@ -395,17 +395,17 @@ export async function mountLaw(el, opts = {}) {
     let x = 30; STG.forEach((s, i) => { g.font = F(700, 17); const tw = g.measureText(s).width + 26; rr(g, x, 26, tw, 38, 19); g.fillStyle = i === cur ? '#7F9AAE' : i < cur ? 'rgba(201, 213, 222,.18)' : 'rgba(255,255,255,.05)'; g.fill(); txt(g, s, x + 13, 51, F(700, 17), i <= cur ? '#ffffff' : 'rgba(255,255,255,.5)'); x += tw + 6; });
     txt(g, 'MAT/2026/0001', 34, 112, F(700, 19), '#C9D5DE'); txt(g, MATTER.slice(0, 30), 34, 146, G(700, 26), '#ffffff');
     const row = (lab, val, y, col) => { txt(g, lab, 34, y, F(600, 19), 'rgba(201, 213, 222,.8)'); txt(g, val, 270, y, F(700, 21), col || '#ffffff'); };
-    row('Practice Area', 'Real Estate', 194); row('Court', 'Sessions Court', 232);
+    row('Practice Area', 'Real Estate', 194); row('Court', 'District Court', 232);
     row('Responsible Lawyer', st >= 1 ? 'Leo Lawyer' : 'not set', 270, st >= 1 ? '#ffffff' : '#C9D5DE');
-    row('Matter Team', st >= 1 ? 'Priya Paralegal' : 'none', 308, st >= 1 ? '#ffffff' : 'rgba(255,255,255,.45)');
+    row('Matter Team', st >= 1 ? 'Petra Paralegal' : 'none', 308, st >= 1 ? '#ffffff' : 'rgba(255,255,255,.45)');
     if (st === 0) {
       rr(g, 30, 340, w - 60, 186, 14); g.fillStyle = 'rgba(220,38,38,.22)'; g.fill(); g.strokeStyle = 'rgba(220,38,38,.8)'; g.lineWidth = 2; g.stroke();
       txt(g, 'MOVE TO ACTIVE: BLOCKED', 48, 374, F(800, 17), '#C9D5DE');
-      ['Assign a Responsible Lawyer to', '"Faizal vs. Tan - Boundary Wall', 'Dispute" before moving it to Active', 'or a later stage.'].forEach((l, i) => txt(g, l, 48, 410 + i * 30, F(500, 20), '#ffffff'));
+      ['Assign a Responsible Lawyer to', '"Novak vs. Kralj - Boundary Wall', 'Dispute" before moving it to Active', 'or a later stage.'].forEach((l, i) => txt(g, l, 48, 410 + i * 30, F(500, 20), '#ffffff'));
     } else {
       rr(g, 30, 340, w - 60, 70, 14); g.fillStyle = st >= 2 ? 'rgba(21,128,61,.3)' : 'rgba(127, 154, 174,.3)'; g.fill();
       txt(g, st >= 2 ? 'Moved to Active' : 'Handoff done', 48, 384, G(800, 24), st >= 2 ? '#C9D5DE' : '#ffffff');
-      txt(g, 'Visible to Leo and Priya now', 48, 456, F(600, 19), 'rgba(201, 213, 222,.85)');
+      txt(g, 'Visible to Leo and Petra now', 48, 456, F(600, 19), 'rgba(201, 213, 222,.85)');
       txt(g, 'Conflict check: Cleared', 48, 490, F(600, 19), '#C9D5DE');
     }
   };
@@ -415,8 +415,8 @@ export async function mountLaw(el, opts = {}) {
   hrHolo.position.set(2.2, 4.6, 3.6);
   const drawHr = (g, w, h, st) => {
     card(g, w, h);
-    txt(g, 'HEARING  ·  SESSIONS COURT', 34, 62, F(800, 21), '#C9D5DE');
-    txt(g, 'First Hearing', 34, 112, G(700, 34), '#ffffff'); txt(g, 'MAT/2026/0001  ·  Faizal vs. Tan', 34, 148, F(600, 19), 'rgba(201, 213, 222,.85)');
+    txt(g, 'HEARING  ·  DISTRICT COURT', 34, 62, F(800, 21), '#C9D5DE');
+    txt(g, 'First Hearing', 34, 112, G(700, 34), '#ffffff'); txt(g, 'MAT/2026/0001  ·  Novak vs. Kralj', 34, 148, F(600, 19), 'rgba(201, 213, 222,.85)');
     let x = 34; ['Scheduled', 'Held'].forEach((s, i) => { const on = (st >= 1) === (i === 1); x += pill(g, s, x, 206, on ? (i ? '#15803d' : '#7F9AAE') : 'rgba(255,255,255,.07)', on ? '#ffffff' : 'rgba(255,255,255,.5)', F(800, 18)) + 10; });
     if (st === 0) { rr(g, w - 214, 176, 180, 44, 22); g.fillStyle = '#54768E'; g.fill(); txt(g, 'Mark Held', w - 124, 206, G(800, 20), '#ffffff', 'center'); }
     if (st >= 1) {
@@ -445,15 +445,15 @@ export async function mountLaw(el, opts = {}) {
     rr(g, 6, 6, w - 12, h - 12, 22); g.fillStyle = '#ffffff'; g.fill(); g.lineWidth = 8; g.strokeStyle = '#54768E'; g.stroke(); g.fillStyle = '#54768E'; g.fillRect(6, 6, w - 12, 14);
     txt(g, 'Customer Invoice', 34, 62, G(700, 30), '#141E2D');
     pill(g, st >= 2 ? 'Posted' : 'Draft', w - 150, 60, st >= 2 ? '#15803d' : '#E9EEF2', st >= 2 ? '#ffffff' : '#3E5A6E', F(800, 18));
-    txt(g, 'Ahmad Faizal', 34, 104, F(700, 21), '#575757'); txt(g, 'Matter: MAT/2026/0001', 34, 134, F(600, 18), '#99A8B3');
+    txt(g, 'Ana Novak', 34, 104, F(700, 21), '#575757'); txt(g, 'Matter: MAT/2026/0001', 34, 134, F(600, 18), '#99A8B3');
     txt(g, 'Invoice Date: latest time entry', 34, 162, F(600, 18), '#99A8B3');
     g.fillStyle = '#E9EEF2'; g.fillRect(28, 182, w - 56, 40); txt(g, 'Description', 40, 209, F(800, 16), '#3E5A6E'); txt(g, 'Amount', w - 40, 209, F(800, 16), '#3E5A6E', 'right');
-    txt(g, 'Legal services - Faizal vs. Tan -', 40, 254, F(600, 18), '#141E2D'); txt(g, 'Boundary Wall Dispute (3.00 h @ 400.00)', 40, 280, F(600, 18), '#141E2D');
-    txt(g, '3.00 x 400.00', 40, 308, F(500, 16), '#99A8B3'); txt(g, '1,200.00', w - 40, 266, G(700, 22), '#141E2D', 'right');
+    txt(g, 'Legal services - Novak vs. Kralj -', 40, 254, F(600, 18), '#141E2D'); txt(g, 'Boundary Wall Dispute (3.00 h @ 120.00)', 40, 280, F(600, 18), '#141E2D');
+    txt(g, '3.00 x 120.00', 40, 308, F(500, 16), '#99A8B3'); txt(g, '360.00', w - 40, 266, G(700, 22), '#141E2D', 'right');
     g.strokeStyle = '#E8E4DA'; g.lineWidth = 2; g.beginPath(); g.moveTo(28, 328); g.lineTo(w - 28, 328); g.stroke();
-    txt(g, 'Untaxed', 40, 364, F(600, 18), '#99A8B3'); txt(g, 'RM1,200.00', w - 40, 366, G(800, 26), '#141E2D', 'right');
+    txt(g, 'Untaxed', 40, 364, F(600, 18), '#99A8B3'); txt(g, '€360.00', w - 40, 366, G(800, 26), '#141E2D', 'right');
     rr(g, 28, 392, w - 56, 98, 14); g.fillStyle = '#E9EEF2'; g.fill();
-    txt(g, 'RETAINER LEDGER', 46, 424, F(800, 16), '#54768E'); txt(g, 'Funds received', 46, 462, F(600, 19), '#575757'); txt(g, 'RM5,000.00', w - 46, 462, G(800, 24), '#3E5A6E', 'right');
+    txt(g, 'RETAINER LEDGER', 46, 424, F(800, 16), '#54768E'); txt(g, 'Funds received', 46, 462, F(600, 19), '#575757'); txt(g, '€1,500.00', w - 46, 462, G(800, 24), '#3E5A6E', 'right');
     txt(g, 'Hours stamped with this invoice: WIP now 0.00', 34, 530, F(600, 17), st >= 1 ? '#15803d' : '#99A8B3');
     txt(g, 'Created as a draft; posting stays with you.', 34, 566, F(600, 17), '#99A8B3');
   };
@@ -463,10 +463,10 @@ export async function mountLaw(el, opts = {}) {
     rr(g, 6, 6, w - 12, h - 12, 50); g.fillStyle = 'rgba(20, 30, 45,.95)'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#C9D5DE'; g.stroke();
     g.fillStyle = 'rgba(201, 213, 222,.35)'; rr(g, w / 2 - 50, 22, 100, 12, 6); g.fill();
     txt(g, '/my  ·  Client Portal', 30, 80, F(600, 18), 'rgba(201, 213, 222,.8)');
-    txt(g, 'Welcome back,', 30, 124, G(700, 28), '#ffffff'); txt(g, 'Ahmad', 30, 160, G(700, 28), '#ffffff');
+    txt(g, 'Welcome back,', 30, 124, G(700, 28), '#ffffff'); txt(g, 'Ana', 30, 160, G(700, 28), '#ffffff');
     rr(g, 26, 184, w - 52, 70, 14); g.fillStyle = 'rgba(127, 154, 174,.32)'; g.fill(); txt(g, 'Your Matters', 44, 226, F(700, 20), '#ffffff'); txt(g, '1', w - 46, 228, G(800, 30), '#C9D5DE', 'right');
     rr(g, 26, 270, w - 52, 300, 16); g.fillStyle = 'rgba(255,255,255,.06)'; g.fill();
-    txt(g, 'MAT/2026/0001', 44, 304, F(700, 16), '#C9D5DE'); txt(g, 'Faizal vs. Tan -', 44, 334, F(700, 19), '#ffffff'); txt(g, 'Boundary Wall Dispute', 44, 360, F(700, 19), '#ffffff');
+    txt(g, 'MAT/2026/0001', 44, 304, F(700, 16), '#C9D5DE'); txt(g, 'Novak vs. Kralj -', 44, 334, F(700, 19), '#ffffff'); txt(g, 'Boundary Wall Dispute', 44, 360, F(700, 19), '#ffffff');
     pill(g, st >= 1 ? 'Closed' : 'Billing', 44, 404, st >= 1 ? '#E9EEF2' : '#7F9AAE', st >= 1 ? '#3E5A6E' : '#ffffff', F(800, 16));
     txt(g, 'First Hearing  ·  held', 44, 450, F(600, 17), 'rgba(255,255,255,.8)');
     txt(g, 'File Statement of Defence  ·  done', 44, 480, F(600, 17), 'rgba(255,255,255,.8)');

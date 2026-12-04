@@ -1,4 +1,4 @@
-// Car wash hero: one car through the Bangsar branch, as a cutaway model on a floating base.
+// Car wash hero: one car through the Bežigrad branch, as a cutaway model on a floating base.
 //
 // mountWash(el, opts) -> { scene, camera, renderer, setActive(b), dispose() }
 //   opts.getProgress() -> 0..1 (scroll)   opts.reduced -> no ambient motion
@@ -220,7 +220,7 @@ export async function mountWash(el, opts = {}) {
     [[fx - 1.75, fz], [fx + 1.75, fz]].forEach(([x, z]) => box(0.08, 2.6, 3.2, glassPane, x, 1.3, z, scene, false));
     box(3.6, 2.4, 0.06, glassPane, fx, 1.3, fz + 1.57, scene, false);
     box(3.9, 0.22, 3.5, std(0xedf0f3, { roughness: 0.6 }), fx, 2.72, fz); box(3.92, 0.32, 0.1, trimMat, fx, 2.72, fz + 1.75);
-    signPlane(3.2, 0.3, (g, w, h) => { g.fillStyle = '#F9FBFC'; g.font = `800 ${Math.round(h * 0.62)}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('FRONT DESK · BANGSAR', w / 2, h / 2 + 2); }, fx, 2.72, fz + 1.81, 0, 180);
+    signPlane(3.2, 0.3, (g, w, h) => { g.fillStyle = '#F9FBFC'; g.font = `800 ${Math.round(h * 0.62)}px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('FRONT DESK · BEŽIGRAD', w / 2, h / 2 + 2); }, fx, 2.72, fz + 1.81, 0, 180);
     box(2.2, 0.9, 0.6, std(P.plum6, { roughness: 0.5 }), fx, 0.45, fz - 0.2); box(0.5, 0.34, 0.04, glow(P.plum2, 1.2), fx + 0.5, 1.12, fz - 0.3, scene, false);
     person(P.plum, fx - 0.4, fz - 0.9, Math.PI * 0.5);
   }
@@ -235,7 +235,7 @@ export async function mountWash(el, opts = {}) {
     const g = board.g, w = 640, h = 390;
     g.fillStyle = '#0b0c10'; g.fillRect(0, 0, w, h);
     g.fillStyle = '#C9D5DE'; g.font = `700 30px ${FONT}`; g.textAlign = 'left'; g.fillText('LIVE QUEUE', 26, 46);
-    g.fillStyle = '#7F9AAE'; g.textAlign = 'right'; g.font = `600 22px ${FONT}`; g.fillText('BANGSAR · 4 BAYS', w - 26, 46);
+    g.fillStyle = '#7F9AAE'; g.textAlign = 'right'; g.font = `600 22px ${FONT}`; g.fillText('BEŽIGRAD · 4 BAYS', w - 26, 46);
     QUEUE.forEach(([tk, bay, s], i) => {
       const y = 70 + i * 62; const me = i === 3;
       g.fillStyle = me ? 'rgba(127,154,174,.6)' : 'rgba(255,255,255,.06)'; rr(g, 18, y, w - 36, 52, 12); g.fill();
@@ -266,7 +266,7 @@ export async function mountWash(el, opts = {}) {
   box(TL + 0.4, 0.62, 0.14, trimMat, 0, TU.h + 0.32, TU.z1 + 0.08);
   signPlane(TL, 0.5, (g, w, h) => {
     g.font = `800 ${Math.round(h * 0.6)}px ${FONT}`; g.textBaseline = 'middle'; g.fillStyle = '#F9FBFC'; g.textAlign = 'left'; g.fillText('BAY 2 · TUNNEL', 30, h / 2 + 2);
-    g.textAlign = 'right'; g.fillStyle = '#C9D5DE'; g.font = `700 ${Math.round(h * 0.42)}px ${FONT}`; g.fillText('BANGSAR BRANCH · CAR WASH', w - 30, h / 2 + 2);
+    g.textAlign = 'right'; g.fillStyle = '#C9D5DE'; g.font = `700 ${Math.round(h * 0.42)}px ${FONT}`; g.fillText('BEŽIGRAD BRANCH · CAR WASH', w - 30, h / 2 + 2);
   }, 0, TU.h + 0.32, TU.z1 + 0.16, 0, 120);
   // stations along the tunnel
   const XS = { pre: -4.6, foam: -3.0, side: -1.1, top: 0.9, rinse: 2.7, dry: 4.5 };
@@ -432,7 +432,7 @@ export async function mountWash(el, opts = {}) {
   const airMat = keep(new THREE.LineBasicMaterial({ color: C(0xf9fbfc).multiplyScalar(1.6), transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
   const air = new THREE.LineSegments(airGeo, airMat); air.frustumCulled = false; scene.add(air);
   // payouts: a coin flies to each of the crew once QC passes
-  const coinTex = canvasTex(64, 64, (g) => { g.fillStyle = '#C9D5DE'; g.beginPath(); g.arc(32, 32, 28, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#54768E'; g.lineWidth = 4; g.stroke(); g.fillStyle = '#3E5A6E'; g.font = `800 24px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('RM', 32, 34); }).t;
+  const coinTex = canvasTex(64, 64, (g) => { g.fillStyle = '#C9D5DE'; g.beginPath(); g.arc(32, 32, 28, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#54768E'; g.lineWidth = 4; g.stroke(); g.fillStyle = '#3E5A6E'; g.font = `800 24px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('€', 32, 34); }).t;
   const coins = [crewA, crewB, inspector].map(() => { const s = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: coinTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }))); s.scale.setScalar(0.42); scene.add(s); return s; });
 
   // ---- holograms: booking, check-in, job card, QC, the ready email ----------------------
@@ -454,9 +454,9 @@ export async function mountWash(el, opts = {}) {
   const drawBook = (g, w, h, st) => {
     rr(g, 6, 6, w - 12, h - 12, 54); g.fillStyle = 'rgba(15,17,21,.94)'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#C9D5DE'; g.stroke();
     g.fillStyle = 'rgba(201,213,222,.35)'; rr(g, w / 2 - 60, 22, 120, 14, 7); g.fill();
-    txt(g, 'Book a wash', 40, 100, G(700, 46), '#ffffff'); txt(g, 'Bangsar Branch · today', 40, 140, F(600, 25), '#C9D5DE');
+    txt(g, 'Book a wash', 40, 100, G(700, 46), '#ffffff'); txt(g, 'Bežigrad Branch · today', 40, 140, F(600, 25), '#C9D5DE');
     ['Hatchback', 'Sedan', 'SUV', 'Bike'].forEach((v, i) => { const x = 40 + i * 108; const on = i === 1; rr(g, x, 166, 98, 44, 22); g.fillStyle = on ? '#7F9AAE' : 'rgba(255,255,255,.07)'; g.fill(); txt(g, v, x + 49, 196, F(on ? 700 : 500, 19), on ? '#ffffff' : 'rgba(255,255,255,.7)', 'center'); });
-    const SV = [['Premium Wash', '45 min', 'RM599', 1], ['Tire and Rim Detailing', '18 min', 'RM249', 1], ['Waxing', '24 min', 'RM499', 0]];
+    const SV = [['Premium Wash', '45 min', '€29', 1], ['Tire and Rim Detailing', '18 min', '€12', 1], ['Waxing', '24 min', '€25', 0]];
     SV.forEach(([n, d, pr, on], i) => {
       const y = 236 + i * 74; rr(g, 40, y, w - 80, 62, 16); g.fillStyle = on ? 'rgba(127,154,174,.35)' : 'rgba(255,255,255,.05)'; g.fill();
       tick(g, 56, y + 46, on); txt(g, n, 104, y + 30, F(700, 23), '#ffffff'); txt(g, d, 104, y + 54, F(500, 18), 'rgba(201,213,222,.85)'); txt(g, pr, w - 58, y + 40, G(700, 26), '#ffffff', 'right');
@@ -470,7 +470,7 @@ export async function mountWash(el, opts = {}) {
     });
     txt(g, st >= 1 ? '13:00 to 14:03 · Bay 2 is free throughout' : 'Full slots are struck out, live', 40, 718, F(600, 20), st >= 1 ? '#ffffff' : 'rgba(201,213,222,.75)');
     rr(g, 40, 746, w - 80, 70, 35); g.fillStyle = st >= 2 ? '#15803d' : '#54768E'; g.fill();
-    txt(g, st >= 2 ? '✓ Confirmed · TCK00421' : 'Book · RM848', w / 2, 792, G(800, 28), '#ffffff', 'center');
+    txt(g, st >= 2 ? '✓ Confirmed · TCK00421' : 'Book · €41', w / 2, 792, G(800, 28), '#ffffff', 'center');
     txt(g, st >= 2 ? 'Booking confirmed email sent' : 'Pay at the branch or online', w / 2, 856, F(600, 21), st >= 2 ? '#8fd8a6' : 'rgba(201,213,222,.8)', 'center');
   };
   // the check-in checklist
@@ -515,7 +515,7 @@ export async function mountWash(el, opts = {}) {
   const QCL = ['Exterior clean and dry', 'Glass and lights streak-free', 'Wheels and tyres dressed', 'Interior vacuumed', 'No new damage vs pre-wash photos'];
   const drawQc = (g, w, h, n) => {
     card(g, w, h); txt(g, 'QC · POST-WASH INSPECTION', 34, 58, F(800, 25), '#C9D5DE');
-    txt(g, 'Inspector: Nur, not on the crew', 34, 96, F(600, 20), 'rgba(201,213,222,.8)');
+    txt(g, 'Inspector: Nina, not on the crew', 34, 96, F(600, 20), 'rgba(201,213,222,.8)');
     QCL.forEach((s, i) => { tick(g, 34, 150 + i * 46, n > i); txt(g, s, 80, 145 + i * 46, F(600, 23), n > i ? '#ffffff' : 'rgba(255,255,255,.5)'); });
     if (n >= 6) {
       rr(g, 34, 392, w - 68, 58, 29); g.fillStyle = '#15803d'; g.fill(); txt(g, '✓ QC PASSED · READY UNLOCKED', w / 2, 430, G(800, 23), '#ffffff', 'center');
@@ -529,12 +529,12 @@ export async function mountWash(el, opts = {}) {
     rr(g, 6, 6, w - 12, h - 12, 44); g.fillStyle = 'rgba(15,17,21,.94)'; g.fill(); g.lineWidth = 6; g.strokeStyle = '#C9D5DE'; g.stroke();
     g.fillStyle = 'rgba(201,213,222,.35)'; rr(g, w / 2 - 50, 20, 100, 12, 6); g.fill();
     txt(g, 'Car Wash: Vehicle', 30, 84, G(700, 27), '#ffffff'); txt(g, 'Ready for Pickup', 30, 118, G(700, 27), '#ffffff');
-    txt(g, 'Hi Siti, your Sedan', 30, 166, F(500, 21), 'rgba(255,255,255,.8)'); txt(g, '(TCK00421) is ready at', 30, 194, F(500, 21), 'rgba(255,255,255,.8)'); txt(g, 'Bangsar Branch.', 30, 222, F(500, 21), 'rgba(255,255,255,.8)');
-    rr(g, 30, 244, w - 60, 78, 16); g.fillStyle = 'rgba(127,154,174,.35)'; g.fill(); txt(g, 'Amount due', 50, 276, F(600, 19), '#C9D5DE'); txt(g, 'RM848', 50, 310, G(800, 30), '#ffffff');
+    txt(g, 'Hi Ana, your Sedan', 30, 166, F(500, 21), 'rgba(255,255,255,.8)'); txt(g, '(TCK00421) is ready at', 30, 194, F(500, 21), 'rgba(255,255,255,.8)'); txt(g, 'Bežigrad Branch.', 30, 222, F(500, 21), 'rgba(255,255,255,.8)');
+    rr(g, 30, 244, w - 60, 78, 16); g.fillStyle = 'rgba(127,154,174,.35)'; g.fill(); txt(g, 'Amount due', 50, 276, F(600, 19), '#C9D5DE'); txt(g, '€41', 50, 310, G(800, 30), '#ffffff');
     if (st >= 1) { txt(g, 'How was your wash?', 30, 370, F(700, 21), '#C9D5DE'); for (let i = 0; i < 5; i++) { txt(g, '★', 40 + i * 44, 414, G(700, 38), '#C9D5DE'); } }
     if (st >= 2) {
       rr(g, 30, 440, w - 60, 200, 18); const gr = g.createLinearGradient(30, 440, w - 30, 640); gr.addColorStop(0, '#7F9AAE'); gr.addColorStop(1, '#3E5A6E'); g.fillStyle = gr; g.fill();
-      txt(g, 'GOLD PLAN', 50, 480, F(800, 21), '#F9FBFC'); txt(g, '4 washes a month', 50, 520, G(700, 25), '#ffffff'); txt(g, '10% off everything else', 50, 554, F(600, 20), '#E9EEF2'); txt(g, 'RM999 a month', 50, 610, G(800, 26), '#ffffff');
+      txt(g, 'GOLD PLAN', 50, 480, F(800, 21), '#F9FBFC'); txt(g, '4 washes a month', 50, 520, G(700, 25), '#ffffff'); txt(g, '10% off everything else', 50, 554, F(600, 20), '#E9EEF2'); txt(g, '€50 a month', 50, 610, G(800, 26), '#ffffff');
     }
   };
 
