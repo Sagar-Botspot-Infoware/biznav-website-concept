@@ -284,12 +284,12 @@ footer{--ink:#EAF0F7;--mut:#99A8B3;--line:rgba(255,255,255,.12);background:#0F17
 .win{max-width:100%}
 @media(max-width:480px){.steps,.stats{grid-template-columns:1fr}.tiles{grid-template-columns:repeat(3,1fr)}}
 
-<!-- APPSMENU v1 -->
+/* APPSMENU v1 */
 /* APPSMENU v1 — industry apps mega menu (BizNav theme) */
-.navdd{position:relative;display:flex;align-items:center}
+.navdd{position:relative;display:flex;align-items:center;height:70px}
 .navdd>a .car{display:inline-block;margin-left:5px;font-size:9px;transform:translateY(-1px)}
 .mega{position:fixed;top:70px;left:50%;transform:translateX(-50%) translateY(10px);width:min(880px,calc(100vw - 28px));background:#fff;border:1px solid var(--line);border-radius:0 0 12px 12px;border-top:none;box-shadow:0 34px 80px rgba(20,30,45,.18);padding:26px 32px 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px 30px;opacity:0;visibility:hidden;transition:.22s;z-index:140;text-align:left;pointer-events:none}
-.navdd:hover .mega{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.navdd:hover .mega,.navdd.open .mega{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0);pointer-events:auto}
 .mega h5{margin:0 0 3px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:#54768E;font-weight:700}
 nav .links .mega a{display:block;padding:4px 0;font-size:14px;font-weight:500;color:#141E2D}
 nav .links .mega a:hover{color:#54768E}
@@ -393,4 +393,4 @@ if(sw){const msgs={sl:'Slovenska različica bo pripravljena v polni izvedbi — 
 document.querySelectorAll('.sched').forEach(s=>{const rows=s.querySelectorAll('.row');let i=0;
  setInterval(()=>{if(i<rows.length){rows[i++].classList.add('ok')}else{rows.forEach(r=>r.classList.remove('ok'));i=0}},1400)});
 });
-</script></body></html>
+</script><!-- APPSMENU tapfix v2 --><script>(function(){var dd=document.querySelector(".navdd");if(!dd)return;var a=dd.querySelector("a");var t=null;dd.addEventListener("mouseenter",function(){clearTimeout(t);dd.classList.add("open")});dd.addEventListener("mouseleave",function(){clearTimeout(t);t=setTimeout(function(){dd.classList.remove("open")},250)});var canHover=matchMedia("(hover: hover)").matches;a.addEventListener("click",function(e){if(!canHover&&!dd.classList.contains("open")){e.preventDefault();dd.classList.add("open")}});document.addEventListener("click",function(e){if(!dd.contains(e.target))dd.classList.remove("open")},true);})();</script></body></html>
